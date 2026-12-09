@@ -53,79 +53,40 @@
   /* =========================================================================
      LANDING - create / join
      ====================================================================== */
-  /* ---- Landing flavors -------------------------------------------------------
-     Someone planning a wedding and someone planning a golf trip want different
-     pages. Same product, same code: only the words and which screens we lead
-     with change. Picked from the path (/weddings) or ?for=, so a link can be
-     sent to the right person.
+  /* ---- The landing page -----------------------------------------------------
+     One product, one pitch: group trips. There were other flavours of this
+     page once, picked from the path or ?for=, and they are gone with the
+     wedding mode they were selling. One app, one pitch, one kind of trip.
      -------------------------------------------------------------------------- */
   const SHOTS = {
-    guest:   ["app-wedding.jpg", "Everything a guest needs", "What is next, where it is, what to wear, their table, their shuttle."],
-    live:    ["app-live.jpg",    "During the trip it changes", "One card: the next thing, when it starts, and how to get there."],
-    plan:    ["app-plan.jpg",    "One shared plan", "Times, places and notes. Tap I'm in and everyone knows who is coming."],
-    votes:   ["app-votes.jpg",   "Decisions that settle", "Ask the question once. The tally is the answer, and the thread is right there."],
-    money:   ["app-money.jpg",   "Money that closes", "Who owes who, worked out for you. Mark it paid and it disappears."],
-    ai:      ["app-ai.jpg",      "An assistant that knows the trip", "Ask it anything about your own plan. Send it a photo of a tee sheet and it reads it."],
-    seating: ["app-seating.jpg", "Seating, from the yeses", "Tables built from who accepted, plus-ones included, with the meal counts per table."],
-    dayof:   ["app-dayof.jpg",   "The day itself", "A run of show and every vendor's number. Hosts only, guests never see it."],
+    plan:   ["app-plan.jpg",  "One shared plan", "Times, places and notes. Tap I'm in and everyone knows who is coming."],
+    ideas:  ["app-votes.jpg", "Everything anyone fancies", "Paste a reel, type a restaurant, thumb up what you want. The good ones rise."],
+    live:   ["app-live.jpg",  "During the trip it changes", "One card: the next thing, when it starts, and how to get there."],
+    votes:  ["app-votes.jpg", "Decisions that settle", "Ask the question once. The tally is the answer, and the thread is right there."],
+    money:  ["app-money.jpg", "Money that closes", "Who owes who, worked out for you. Mark it paid and it disappears."],
+    ai:     ["app-ai.jpg",    "An assistant that knows the trip", "Ask it anything about your own plan. Send it a photo of a booking and it reads it."],
   };
-  const LANDINGS = {
-    general: {
-      eyebrow: "SquadTrip",
-      h1: "Ten people.<br>One plan.<br><em>No group chat.</em>",
-      lede: "Every trip has one person holding it together. This is for them. Share one link and the plan, the votes, the money and the flights live in the same place for everybody.",
-      shots: ["plan", "ai", "votes", "money", "live", "guest"],
-      caption: "Swipe. Nobody in any of these downloaded anything.",
-      what: [
-        ["One shared plan", "Every day and event, with locations, that anyone can add to."],
-        ["Decisions that settle", "Vote on anything, argue in the same place, see where the group landed."],
-        ["Money that closes", "Log who paid, see who owes who, mark it settled and it disappears."],
-        ["Everyone's flights", "Who lands when, so rides and arrivals plan themselves."],
-        ["An assistant that knows the trip", "Drafts the whole itinerary from your dates. Send it a photo of a tee sheet and it reads it."],
-        ["Nothing gets lost", "Works on a plane. Anything you change offline syncs the moment you land."],
-      ],
-      asideTitle: "Planning a wedding?",
-      aside: "There is a whole function for it. RSVPs with party sizes and meal choices, room blocks and who has actually booked, dress codes on every event, a seating chart built from the yeses, and a run of show your guests never see.",
-      asideLink: ["See the wedding version", "?for=weddings"],
-      heroLink: ["Planning a wedding?", "See the wedding version", "weddings/"],
-      createLabel: "Create a trip",
-    },
-    wedding: {
-      eyebrow: "SquadTrip for weddings",
-      h1: "Everyone knows<br>where to be.<br><em>Without asking you.</em>",
-      lede: "One link for your guests. The schedule, the dress codes, the room block, the shuttles and their table, all in the place they already have open. And a planning side they never see.",
-      shots: ["guest", "seating", "dayof", "ai", "live", "votes"],
-      caption: "Your guests see the first one. The rest is yours.",
-      what: [
-        ["RSVPs that actually count", "Party sizes capped by the invitation, meal choices and dietary notes per seat. Your caterer's numbers, ready to copy."],
-        ["Who has really booked", "Saying yes is not booking. See who has a room, who has not, and who never answered, before the block releases."],
-        ["A seating chart from the yeses", "Tables built from who accepted, plus-ones included, with the meal counts and allergies per table."],
-        ["The run of show", "Hair at nine, first look at three, and every vendor's number a tap away. Hosts only."],
-        ["Guests stop texting you", "Dress codes on every event, shuttle windows from their real flights, and an assistant that answers from what you filled in."],
-        ["Nothing gets lost", "Works with one bar at the venue. Anything you change offline syncs when you have signal."],
-      ],
-      asideTitle: "Not a wedding?",
-      aside: "The same app runs group trips: golf weekends, ski houses, beach weeks, bachelor parties and family reunions. The plan, the votes and the money work the same way.",
-      asideLink: ["See the group trip version", "/"],
-      heroLink: ["Not a wedding?", "See the group trip version", "/"],
-      createLabel: "Start your wedding",
-    },
+  const LANDING = {
+    eyebrow: "SquadTrip",
+    h1: "Ten people.<br>One plan.<br><em>No group chat.</em>",
+    lede: "Every trip has one person holding it together. This is for them. Share one link and the plan, the ideas, the votes, the money and the flights live in the same place for everybody.",
+    shots: ["plan", "ideas", "votes", "money", "live", "ai"],
+    caption: "Swipe. Nobody in any of these downloaded anything.",
+    what: [
+      ["One shared plan", "Every day and event, with locations, that anyone can add to."],
+      ["An ideas board", "Anyone posts what they want to do, a pasted reel included. Thumb up the good ones and drop them onto a day."],
+      ["Decisions that settle", "Vote on anything, argue in the same place, see where the group landed."],
+      ["Money that closes", "Log who paid, see who owes who, mark it settled and it disappears."],
+      ["Everyone's flights", "Who lands when, so rides and arrivals plan themselves."],
+      ["Nothing gets lost", "Works on a plane. Anything you change offline syncs the moment you land."],
+    ],
+    asideTitle: "Any kind of trip",
+    aside: "Golf weekends, ski houses, beach weeks, bachelor parties, family reunions and the big one you have been talking about for years. The plan, the ideas, the votes and the money work the same way for all of them.",
+    createLabel: "Create a trip",
   };
-  function whichLanding() {
-    const stamped = document.body.getAttribute("data-landing");
-    if (stamped && LANDINGS[stamped]) return stamped;
-    const q = (new URLSearchParams(location.search).get("for") || "").toLowerCase();
-    if (q === "weddings" || q === "wedding") return "wedding";
-    return "general";
-  }
-  /* /weddings/ and /golf/ sit one level down, so anything this file builds by
-     hand has to climb out. The markup is rewritten at build time; this is not. */
-  function assetBase() {
-    return /\/(weddings|golf)\/[^/]*$/.test(location.pathname) ? "../" : "";
-  }
   function renderLanding() {
-    const L = LANDINGS[whichLanding()] || LANDINGS.general;
-    const base = assetBase();
+    const L = LANDING;
+    const base = "";   // the only landing page there is now sits at the root
     const set = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
     set(".lp-eyebrow", esc(L.eyebrow));
     set(".lp-h1", L.h1);
@@ -143,20 +104,10 @@
     set(".lp-list", L.what.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join(""));
     set("#asideTitle", esc(L.asideTitle));
     set("#asideBody", esc(L.aside));
-    const hl = $("#lpHeroLink");
-    if (hl) {
-      const [lead, label, href] = L.heroLink;
-      hl.innerHTML = `<span>${esc(lead)}</span> <a href="${href === "/" ? (base || "./") : (base ? base + href : href)}">${esc(label)} \u203a</a>`;
-    }
-    const al = $("#asideLink");
-    if (al) { al.textContent = L.asideLink[0] + " \u203a"; al.setAttribute("href", L.asideLink[1] === "/" ? (base || "./") : L.asideLink[1]); }
+    // there is nowhere else to send anyone any more: one app, one page
+    const hl = $("#lpHeroLink"); if (hl) hl.hidden = true;
+    const al = $("#asideLink"); if (al) al.hidden = true;
     $$("#createBtn, #createBtn2").forEach((b) => { b.textContent = L.createLabel; });
-    // a generated page already carries a proper title and description, so only
-    // the query-string route needs one written for it
-    if (!document.body.getAttribute("data-landing")) {
-      document.title = L.eyebrow === "SquadTrip" ? "SquadTrip - plan trips together"
-        : L.eyebrow + " - SquadTrip";
-    }
   }
   function bootLanding() {
     $("#landing").style.display = "block";
@@ -184,8 +135,7 @@
 
     $("#joinBtn").addEventListener("click", joinTrip);
     $("#joinCode").addEventListener("keydown", (e) => { if (e.key === "Enter") joinTrip(); });
-    $$("#createBtn, #createBtn2").forEach((b) => b.addEventListener("click", () =>
-      openWizard(whichLanding() === "wedding" ? "wedding" : "trip")));
+    $$("#createBtn, #createBtn2").forEach((b) => b.addEventListener("click", () => openWizard()));
     $$('.lp-link[href="#join"]').forEach((a) => a.addEventListener("click", (e) => {
       e.preventDefault();
       const j = $("#join"); if (j) j.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -218,41 +168,29 @@
 
   /* ---- Create-trip wizard -------------------------------------------------- */
   const wiz = { step: 0, mode: "trip", name: "", destination: "", start: "", end: "", datesTbd: false, stops: [], travelers: [], tz: "", currency: "USD", home_currency: "USD", home_city: "", home_airport: "", trip_type: "general" };
-  function openWizard(mode) {
+  function openWizard() {
     wiz.step = 0;
     wiz.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-    /* Every open starts clean. Tapping Wedding, backing out and tapping Create
-       again used to leave the wizard still in wedding mode, so a group trip
-       came out the other end as a wedding. The wedding landing page still gets
-       what it asks for, because it says so explicitly. */
-    wiz.mode = mode === "wedding" ? "wedding" : "trip";
     wiz.datesTbd = false;
-    document.body.classList.toggle("theme-wedding", wiz.mode === "wedding");
     if (!wiz.travelers.length) wiz.travelers = [""];
     $("#wizModal").classList.add("open");
     renderWizard();
   }
-  function closeWizard() { $("#wizModal").classList.remove("open"); document.body.classList.remove("theme-wedding"); }
+  function closeWizard() { $("#wizModal").classList.remove("open"); }
 
   function renderWizard() {
     const B = $("#wizBody");
     const dots = `<div class="wiz-step-dots">${[0, 1, 2].map((i) => `<i class="${i <= wiz.step ? "on" : ""}"></i>`).join("")}</div>`;
     if (wiz.step === 0) {
-      const w = wiz.mode === "wedding";
       B.innerHTML = `${dots}
-        <label class="wiz-label">What are we planning?</label>
-        <div style="display:flex;gap:8px;margin-bottom:4px">
-          <button class="who-opt ${!w ? "sel" : ""}" id="wModeTrip" style="flex:1;justify-content:center;margin:0">🌍 Group trip</button>
-          <button class="who-opt ${w ? "sel" : ""}" id="wModeWed" style="flex:1;justify-content:center;margin:0">💍 Wedding</button>
-        </div>
-        ${w ? "" : `<label class="wiz-label">What kind of trip?</label>
+        <label class="wiz-label">What kind of trip?</label>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px">
           ${TRIP_TYPES.map((t) => `<button class="chip ${wiz.trip_type === t.id ? "active" : ""}" data-wtype="${t.id}">${t.emoji} ${t.label}</button>`).join("")}
-        </div>`}
-        <label class="wiz-label">${w ? "Wedding name" : "Trip name"}</label>
-        <input id="wName" class="wiz-in" placeholder="${w ? "e.g. Maya & Jordan in Tulum" : "e.g. Japan 2027"}" value="${esc(wiz.name)}" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:15px" />
+        </div>
+        <label class="wiz-label">Trip name</label>
+        <input id="wName" class="wiz-in" placeholder="e.g. Japan 2027" value="${esc(wiz.name)}" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:15px" />
         <label class="wiz-label">Destination</label>
-        <input id="wDest" data-suggest="city" autocomplete="off" placeholder="${w ? "Start typing, e.g. Tulum" : "Start typing, e.g. Tokyo"}" value="${esc(wiz.destination)}" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:15px" />
+        <input id="wDest" data-suggest="city" autocomplete="off" placeholder="Start typing, e.g. Tokyo" value="${esc(wiz.destination)}" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:15px" />
         ${cityListHTML()}
         <label class="wiz-label">When</label>
         <div class="wiz-tbd">
@@ -281,8 +219,6 @@
       $("#wDatesKnown").addEventListener("click", () => { keep(); wiz.datesTbd = false; renderWizard(); });
       $("#wDatesTbd").addEventListener("click", () => { keep(); wiz.datesTbd = true; renderWizard(); });
       $$("#wizBody [data-wtype]").forEach((b) => b.addEventListener("click", () => { keep(); wiz.trip_type = b.dataset.wtype; renderWizard(); }));
-      $("#wModeTrip").addEventListener("click", () => { keep(); wiz.mode = "trip"; document.body.classList.remove("theme-wedding"); renderWizard(); });
-      $("#wModeWed").addEventListener("click", () => { keep(); wiz.mode = "wedding"; document.body.classList.add("theme-wedding"); renderWizard(); });
       const syncDestTz = () => {
         const tz = tzForCity($("#wDest").value);
         if (tz) { wiz.tz = tz; wiz.tzAuto = true; }
@@ -300,7 +236,7 @@
     } else if (wiz.step === 1) {
       if (!wiz.stops.length) wiz.stops = [""];
       B.innerHTML = `${dots}
-        <label class="wiz-label">${wiz.mode === "wedding" ? "Where is it happening? (venue town; add more stops if events span places)" : "Stops / bases (in order): where you'll sleep"}</label>
+        <label class="wiz-label">Stops / bases (in order): where you'll sleep</label>
         ${wiz.stops.map((s, i) => `<div class="trav-row">
           <input data-stop="${i}" data-suggest="city" autocomplete="off" placeholder="Start typing a city" value="${esc(s)}" style="padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:15px" />
           ${wiz.stops.length > 1 ? `<button class="rm" data-rmstop="${i}">✕</button>` : ""}
@@ -325,7 +261,7 @@
       });
     } else {
       B.innerHTML = `${dots}
-        <label class="wiz-label">${wiz.mode === "wedding" ? "The hosts: the couple + anyone helping plan. Guests add themselves when they join." : "Who's coming? (everyone, including you)"}</label>
+        <label class="wiz-label">Who's coming? (everyone, including you)</label>
         ${wiz.travelers.map((t, i) => `<div class="trav-row">
           <input data-trav="${i}" placeholder="Name" value="${esc(t)}" style="padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:15px" />
           ${wiz.travelers.length > 1 ? `<button class="rm" data-rmtrav="${i}">✕</button>` : ""}
@@ -393,10 +329,9 @@
       home_tz: tzForCity(wiz.home_city) || wiz.home_tz || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
       travelers, stops,
     };
-    if (wiz.mode === "wedding") { row.mode = "wedding"; row.hosts = travelers.map((t) => t.id); row.links = {}; }
     // The person setting the trip up is the organiser. It changes nothing they
     // can do day to day, it just means locking the dates is theirs to call.
-    else if (travelers.length) row.hosts = [travelers[0].id];
+    if (travelers.length) row.hosts = [travelers[0].id];
     // Present the new code before inserting: the row is read back immediately,
     // and the policies only return a trip whose code the request carries.
     try { Backend.init(row.code); } catch (e) { console.warn("init", e); }
@@ -405,9 +340,7 @@
       const why = (Backend.lastError && Backend.lastError()) || "";
       $("#wErr").textContent = why
         ? `Couldn't create the trip: ${why}`
-        : (wiz.mode === "wedding"
-            ? "Couldn't create it. Wedding mode needs the latest database migration run in Supabase."
-            : "Couldn't create the trip. Check the backend setup and try again.");
+        : "Couldn't create the trip. Check the backend setup and try again.";
       return;
     }
     await seedUndecidedVotes(created);
@@ -550,17 +483,17 @@
   };
   const stopById = (id) => (TRIP.stops || []).find((s) => s.id === id) || { label: id };
   const stopPillClass = (id) => { const i = (TRIP.stops || []).findIndex((s) => s.id === id); return "pill " + (i >= 0 ? "s" + (i % 6) : "any"); };
-  // Wedding mode: one party plans (hosts), everyone else RSVPs and follows.
-  const isWedding = () => !!TRIP && TRIP.mode === "wedding";
-  const isHost = () => !isWedding() || (TRIP.hosts || []).includes(state.me);
-  /* A group trip is deliberately flat: anyone can add a day, post an update or
-     open a question. But a handful of actions change the trip for everybody at
-     once and are a pain to undo, above all locking in the dates. Those go
-     through the organiser. On a wedding that is the hosts. On a group trip it
-     is whoever set the trip up, and if nobody is on record yet the answer is
-     "nobody" until someone claims it, which is a tap. */
+  /* This app plans group trips and nothing else. There was a wedding mode once,
+     where one party planned and everyone else RSVPd and followed; it is gone,
+     and the two tiers of person went with it. Anyone on a trip can do anything,
+     so this stays as a plain yes and the permission checks still read right. */
+  const isHost = () => true;
+  /* Except for the few actions that change the trip for everybody at once and
+     are a pain to undo, above all locking in the dates. Those go through the
+     organiser: whoever set the trip up, and if nobody is on record yet then
+     nobody can, until someone claims it, which is a tap. */
   const organisers = () => (TRIP.hosts || []);
-  const canFinalize = () => (organisers().length ? organisers().includes(state.me) : (isWedding() ? isHost() : false));
+  const canFinalize = () => organisers().includes(state.me);
   const organiserNames = () => organisers().map((id) => (byId(id) || {}).name).filter(Boolean);
   const voterChips = (ids) => (ids || []).map((id) => { const t = byId(id); return t ? `<span class="avatar vchip" style="background:${t.color}" title="${esc(t.name)}">${initials(t.name)}</span>` : ""; }).join("");
 
@@ -593,7 +526,6 @@
       return;
     }
     SYNC.on = true;
-    document.body.classList.toggle("theme-wedding", isWedding());
     state.me = LS.get("me", null);
     state.packing = LS.get("packing", {});
     $("#brandName").textContent = TRIP.name;
@@ -704,7 +636,6 @@
     J("comments", Backend.list("comments", TRIP_CODE, "created_at", true).then((r) => state.comments = r));
     J("groups", Backend.list("groups", TRIP_CODE, "sort", true).then((r) => state.groups = r));
     J("fares", Backend.list("fares", TRIP_CODE, "created_at", true).then((r) => state.fares = r).catch(() => {}));
-    J("wedding_ops", Backend.list("wedding_ops", TRIP_CODE, "sort", true).then((r) => state.ops = r).catch(() => {}));
     await Promise.all(jobs);
   }
 
@@ -925,8 +856,6 @@
                  sub: [t.name, f.dir === "arrive" ? "Arrival" : "Departure", f.airport, f.date, f.time, f.note].filter(Boolean).join(" · ") }; }) },
     { screen: "budget", icon: "💰", label: "Budget", rows: () => (state.expenses || []).map((e) => ({
         title: e.label, sub: [e.amount && `${e.currency || ""} ${e.amount}`, (byId(e.paid_by) || {}).name].filter(Boolean).join(" · ") })) },
-    { screen: "dayof", icon: "⏱️", label: "Day of", rows: () => (isWedding() && isHost() ? (state.ops || []) : []).map((o) => ({
-        title: o.label || o.who, sub: [o.time, o.who, o.phone, o.note].filter(Boolean).join(" · ") })) },
     { screen: "booking", icon: "📋", label: "Booking", rows: () => (TRIP.start_date ? bookingItems() : []).map((i) => ({ title: i.label, sub: [i.due, i.note].filter(Boolean).join(" · ") })) },
     { screen: "crew", icon: "👥", label: "Crew", rows: () => (TRIP.travelers || []).map((t) => ({ title: t.name, sub: "" })) },
     { screen: "outfits", icon: "👗", label: "Outfits", rows: () => (outfitsOn() ? (state.allVotes || []) : []).filter((v) => v.kind === "outfit").map((v) => {
@@ -1084,23 +1013,8 @@
     { emoji: "\u{1F4B0}", title: "\u2026and the boring stuff, handled", body: () => `Split expenses in <b>Budget</b> (it computes who owes who), stash confirmations in the <b>Vault</b>, drop pics in <b>Photos</b>, sort out what you're wearing in <b>Outfits</b>, and ask the <b>\u2728 Assistant</b> anything about your trip.` },
     { emoji: "\u{1F4F1}", title: "Put it on your home screen", body: () => `It opens full screen and works with no signal, which is what you want once you're actually there. On iPhone: tap <b>Share</b> at the bottom of Safari, then <b>Add to Home Screen</b>. On Android: the <b>\u22EE</b> menu, then <b>Install app</b>. Have a great one.` },
   ];
-  const WEDDING_WELCOME = [
-    { emoji: "\u{1F48D}", title: "You're invited", body: () => `Welcome to <b>${esc(TRIP.name)}</b>. Everything about the wedding weekend lives here. Schedule, RSVP, where to stay, travel plans. No accounts, no downloads.` },
-    { emoji: "\u{1F44B}", title: "First: say who you are", body: () => `Pick your name from the guest list, or add yourself if you're not on it yet. Your RSVP gets tagged to you. That's the whole login.` },
-    { emoji: "\u{1F48C}", title: "RSVP on the Home screen", body: () => `Tap <b>Joyfully accept</b> (and how many are in your party) so the hosts can plan headcounts. You can change it any time.` },
-    { emoji: "\u{1F5D3}️", title: "The weekend, in one place", body: () => `The <b>Plan</b> tab has every event: times, dress codes, locations. Tap <b>＋ I'm in</b> on the optional stuff so the hosts know who's joining.` },
-    { emoji: "✈️", title: "Travel, handled", body: () => `Drop your flight into <b>Flights</b> so shuttle groups can be organized, check <b>Stays</b> for the room block, and put your pics in <b>Photos</b> all weekend.` },
-    { emoji: "\u{1F4F1}", title: "Put it on your home screen", body: () => `It opens full screen and works with no signal, which is what you want at the venue. On iPhone: tap <b>Share</b> at the bottom of Safari, then <b>Add to Home Screen</b>. On Android: the <b>\u22EE</b> menu, then <b>Install app</b>. See you there!` },
-  ];
-  const HOST_WELCOME = [
-    { emoji: "\u{1F48D}", title: "You're hosting", body: () => `<b>${esc(TRIP.name)}</b> is yours to run. Guests get the invitation side: schedule, RSVP, travel. You get the planning side, and they never see it.` },
-    { emoji: "\u{1F4E5}", title: "Get everyone in", body: () => `Paste your guest list in <b>Settings</b>, then share your trip code. As people accept, headcounts, meal counts and dietary notes fill themselves in on your Home screen.` },
-    { emoji: "\u23F1\uFE0F", title: "Day of is your document", body: () => `The <b>Day of</b> tab holds your run of show and every vendor number. Start from a typical wedding day and change what does not fit, then copy the whole thing to your coordinator.` },
-    { emoji: "\u{1FA91}", title: "Seating builds itself", body: () => `<b>Seating</b> turns the yeses into seats, plus-ones included, and totals the meals per table. Guests see only their own table.` },
-    { emoji: "\u{1F4CB}", title: "The timeline knows the order", body: () => `<b>Booking</b> is your planning calendar counted back from the date: venue, save the dates, vendors, invitations, final counts, seating, run of show. Have a great one.` },
-  ];
   let welcomeStep = 0;
-  const welcomeSteps = () => (isWedding() ? (isHost() ? HOST_WELCOME : WEDDING_WELCOME) : WELCOME_STEPS);
+  const welcomeSteps = () => WELCOME_STEPS;
   function openWelcome() {
     welcomeStep = 0;
     renderWelcome();
@@ -1302,7 +1216,7 @@
     }[st];
     s.innerHTML = `
       <div class="section-title">Updates</div>
-      <div class="section-sub">${canPost ? "Post an update and it lands on everyone's lock screen." : "Announcements from the " + (isWedding() ? "hosts" : "group") + "."}</div>
+      <div class="section-sub">${canPost ? "Post an update and it lands on everyone's lock screen." : "Announcements from the " + ("group") + "."}</div>
 
       <div class="card">
         <h3>🔔 Alerts on this phone</h3>
@@ -1329,7 +1243,7 @@
           <div style="font-size:14px;line-height:1.55;white-space:pre-wrap">${esc(a.body)}</div>
           <div class="r-sub" style="margin-top:8px;font-size:11.5px">${who ? esc(who.name.split(" ")[0]) + " · " : ""}${fmtWhen(a.created_at)}${canPost ? ` · <span style="color:var(--vermilion);cursor:pointer" data-anndel="${a.id}">Remove</span>` : ""}</div>
         </div>`;
-      }).join("") : emptyState("📣", "No updates yet", isHost() ? "Post one above and it lands on everyone's phone. Great for time changes, shuttle info, or a last-minute plan." : "When the " + (isWedding() ? "hosts" : "group") + " post something important, it shows up here and on your lock screen.")}`;
+      }).join("") : emptyState("📣", "No updates yet", isHost() ? "Post one above and it lands on everyone's phone. Great for time changes, shuttle info, or a last-minute plan." : "When the " + ("group") + " post something important, it shows up here and on your lock screen.")}`;
 
     const on = $("#pushOn"); if (on) on.addEventListener("click", async () => {
       $("#pushMsg").textContent = "Asking your phone…";
@@ -1386,7 +1300,6 @@
   }
   function openWho() {
     LS.set("sawWho", true);
-    if (isWedding()) { openWhoWedding(); return; }
     const travs = TRIP.travelers || [];
     /* Whoever set the trip up typed a list from memory, and that list is
        always missing someone: the plus one, the friend who got the link
@@ -1406,7 +1319,7 @@
     const am = $("#whoAddMe"); if (am) am.addEventListener("click", () => {
       $("#whoOptions").innerHTML = `
         <input id="whoNewName" placeholder="Your full name" autocomplete="name" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:15px;margin-bottom:10px" />
-        <button class="btn primary" id="whoNewSave" style="width:100%">That's me, add me to the ${isWedding() ? "guest list" : "trip"}</button>
+        <button class="btn primary" id="whoNewSave" style="width:100%">That's me, add me to the ${"trip"}</button>
         <div id="whoNewMsg" class="r-sub" style="margin-top:6px"></div>`;
       $("#whoNewName").focus();
       $("#whoNewName").addEventListener("keydown", (e) => {
@@ -1475,70 +1388,10 @@
     bachelor: [{ name: "Rooms", size: 2 }, { name: "Cars", size: 4 }, { name: "Teams", size: 4 }],
     reunion:  [{ name: "Rooms", size: 3 }, { name: "Cars", size: 5 }],
     outdoors: [{ name: "Tents", size: 2 }, { name: "Hiking groups", size: 4 }, { name: "Cars", size: 4 }],
-    wedding:  [{ name: "Shuttle runs", size: 8, note: "Match these to the arrival windows in Flights." }, { name: "Tables", size: 8 }],
     general:  [{ name: "Rooms", size: 2 }, { name: "Cars", size: 4 }, { name: "Teams", size: 4 }],
   };
-  const presetsForTrip = () => GROUP_PRESETS[isWedding() ? "wedding" : tripType()] || GROUP_PRESETS.general;
+  const presetsForTrip = () => GROUP_PRESETS[tripType()] || GROUP_PRESETS.general;
 
-  /* A wedding has two audiences. Guests say their own name and never see the
-     rest of the list. Hosts pick themselves from the short host list. */
-  function openWhoWedding(step) {
-    const box = $("#whoOptions");
-    const hosts = (TRIP.travelers || []).filter((t) => (TRIP.hosts || []).includes(t.id));
-    if (!step) {
-      box.innerHTML = `
-        <p class="section-sub" style="margin:-4px 0 12px">So we know who is who.</p>
-        <div class="who-opt" id="whoGuest" style="justify-content:center;font-weight:800">I'm a guest</div>
-        <div class="who-opt" id="whoHost" style="justify-content:center;font-weight:800">I'm hosting</div>`;
-      $("#whoGuest").addEventListener("click", () => openWhoWedding("guest"));
-      $("#whoHost").addEventListener("click", () => openWhoWedding("host"));
-    } else if (step === "host") {
-      box.innerHTML = (hosts.length
-        ? hosts.map((t) => `<div class="who-opt ${state.me === t.id ? "sel" : ""}" data-me="${t.id}">${avatarHTML(t, 34, 12)}${esc(t.name)}</div>`).join("")
-        : `<p class="section-sub">No hosts are set up yet.</p>`)
-        + `<div class="who-opt" id="whoBack" style="justify-content:center;color:var(--ink-2)">← Back</div>`;
-      $$("#whoOptions [data-me]").forEach((o) => o.addEventListener("click", () => {
-        const first = !state.me;
-        state.me = o.dataset.me; LS.set("me", state.me); renderWhoami(); renderCurrent();
-        $("#whoModal").classList.remove("open");
-        if (first) setTimeout(maybeOfferInstall, 450);
-      }));
-      $("#whoBack").addEventListener("click", () => openWhoWedding());
-    } else {
-      const mine = byId(state.me);
-      box.innerHTML = `
-        <p class="section-sub" style="margin:-4px 0 10px">Your name, so your RSVP is tagged to you. Only the hosts see the full list.</p>
-        <input id="whoName" placeholder="First and last name" value="${esc(mine ? mine.name : "")}" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:15px;margin-bottom:10px" />
-        <button class="btn primary" id="whoSave" style="width:100%">That's me</button>
-        <div id="whoMsg" class="r-sub" style="margin-top:6px"></div>
-        <div class="who-opt" id="whoBack" style="justify-content:center;color:var(--ink-2);margin-top:10px">← Back</div>`;
-      $("#whoName").focus();
-      $("#whoBack").addEventListener("click", () => openWhoWedding());
-      $("#whoSave").addEventListener("click", async () => {
-        const name = $("#whoName").value.trim();
-        if (!name) { $("#whoMsg").textContent = "Type your name first."; return; }
-        $("#whoMsg").textContent = "One moment…";
-        const fresh = await Backend.getTrip(TRIP_CODE); // never clobber other guests
-        if (fresh) TRIP = fresh;
-        const travs = TRIP.travelers || [];
-        const hit = travs.find((t) => t.name.trim().toLowerCase() === name.toLowerCase());
-        if (hit) {
-          state.me = hit.id; LS.set("me", state.me);
-        } else {
-          const me = { id: slug(name) + "-" + travs.length, name, color: PALETTE[travs.length % PALETTE.length] };
-          const ok = await Backend.updateTrip(TRIP_CODE, { travelers: [...travs, me] });
-          if (!ok) { $("#whoMsg").textContent = "Couldn't save. Try again."; return; }
-          TRIP.travelers = [...travs, me];
-          state.me = me.id; LS.set("me", state.me);
-        }
-        const first = true;
-        renderWhoami(); renderCurrent();
-        $("#whoModal").classList.remove("open");
-        if (first) setTimeout(maybeOfferInstall, 450);
-      });
-    }
-    $("#whoModal").classList.add("open");
-  }
 
   /* =========================================================================
      HOME
@@ -1552,80 +1405,7 @@
       <button class="btn act-btn" data-go="${go}">${cta}</button>
     </div>`;
   }
-  /* A host is not waiting to be asked anything. They are waiting on other
-     people, so their cards are about who has not answered and what is unbuilt. */
-  function hostNeedsYou() {
-    const cards = [];
-    const t = tally("wrsvp", "attend");
-    const responded = new Set(Object.values(t).flat());
-    const guests = (TRIP.travelers || []).filter((tr) => !(TRIP.hosts || []).includes(tr.id));
-    const waiting = guests.filter((tr) => !responded.has(tr.id));
-    const yes = [];
-    Object.entries(t).forEach(([choice, voters]) => {
-      if (String(choice).startsWith("yes")) voters.forEach((v) => yes.push({ id: v, n: parseInt(String(choice).split(":")[1], 10) || 1 }));
-    });
-    const heads = yes.reduce((a, y) => a + y.n, 0);
-
-    if (!guests.length) {
-      cards.push(actCard("rose", "Start here", "Nobody is invited yet",
-        "Import your guest list in Settings, then share the trip code. Everything else on this screen fills in as they reply.",
-        "⚙️ Add the guest list", "settings"));
-      return cards.join("");
-    }
-    if (waiting.length) {
-      cards.push(actCard("rose", "Waiting on guests", `${waiting.length} ${waiting.length === 1 ? "person has" : "people have"} not replied`,
-        waiting.slice(0, 4).map((w) => esc(w.name.split(" ")[0])).join(" · ") + (waiting.length > 4 ? " and more" : ""),
-        "💌 Nudge them", "booking"));
-    }
-    if (heads) {
-      const rooms = bookedStats("room");
-      if (rooms.total && rooms.done.length < rooms.total) {
-        const behind = rooms.total - rooms.done.length;
-        cards.push(actCard("rose", "Room block", `${behind} of ${rooms.total} ${rooms.total === 1 ? "guest" : "guests"} still ${behind === 1 ? "needs" : "need"} to book a room`,
-          rooms.quiet.length ? `${rooms.quiet.length} never answered. That is the group to call.` : "They said not yet. A nudge usually does it.",
-          "✅ See who has booked", "home"));
-      }
-      const seats = allSeats();
-      const noMeal = seats.filter((x) => !x.meal).length;
-      if (noMeal && mealOptions().length) {
-        cards.push(actCard("amber", "Catering", `${noMeal} ${noMeal === 1 ? "guest has" : "guests have"} not picked a meal`,
-          "Catering wants a number. The Host view below totals what you have and lists every dietary note.",
-          "📋 See the counts", "home"));
-      }
-      const placed = new Set(seatTables().flatMap((g) => g.members || []));
-      const unseated = seats.filter((x) => !placed.has(x.key)).length;
-      if (unseated) {
-        cards.push(actCard("green", "Seating", `${unseated} of ${seats.length} ${unseated === 1 ? "seat is" : "seats are"} unplaced`,
-          seatTables().length ? "Tables are started. Keep going while the yeses are fresh." : "No tables yet. They build themselves from the guests who accepted.",
-          "🪑 Open the seating chart", "seating"));
-      }
-    }
-    if (!opsOf("run").length) {
-      cards.push(actCard("amber", "Day of", "The run of show is empty",
-        "Start from a typical wedding day and change what does not fit. Your coordinator will ask for this.",
-        "⏱️ Build the run of show", "dayof"));
-    } else if (!opsOf("vendor").length) {
-      cards.push(actCard("green", "Day of", "No vendor numbers saved",
-        "Coordinator, photographer, catering. The ones you would need to call in a hurry.",
-        "📇 Add your vendors", "dayof"));
-    }
-    if (TRIP.start_date && !["live", "eve", "after"].includes(tripPhase())) {
-      const due = bookingItems().filter((i) => i.bucket === "now" && !(tally("booking", i.id).done || []).length);
-      if (due.length) {
-        cards.push(actCard("amber", "Worth doing now", `${due.length} thing${due.length === 1 ? "" : "s"} on the timeline`,
-          due.slice(0, 3).map((i) => esc(i.label)).join(" · "),
-          "📋 Open the planning timeline", "booking"));
-      }
-    }
-    if (!cards.length) {
-      cards.push(actCard("calm", "All caught up", "Everyone has answered and everything is built",
-        `${heads} coming, seated, and the day is mapped out. Nothing needs you right now.`,
-        "⏱️ Look over the day", "dayof"));
-    }
-    return cards.slice(0, 3).join("");
-  }
   function needsYou() {
-    if (isWedding() && isHost()) return hostNeedsYou();
     const cards = [];
     // votes you have not weighed in on
     // the dates picker is a question too, and the loudest one while it is open
@@ -1651,7 +1431,7 @@
       }
     }
     // stops still waiting on a decision about where to sleep
-    if (!isWedding()) {
+    {
       const unsettled = (TRIP.stops || []).filter((st) => {
         const opts = state.stayOptions.filter((o) => o.stop === st.id && o.kind !== "block");
         return opts.length && !opts.some((o) => o.booked) && !myVote("stay", st.id);
@@ -1671,6 +1451,17 @@
         cards.push(actCard("green", "Where we sleep", `Nowhere suggested yet for ${bare.map((x) => esc(x.label)).join(", ")}`,
           "Anyone can put places up and the group votes. Worth getting in early: the good places go first.",
           "🏨 Add a place", "stays"));
+      }
+      /* Early on there is nothing to vote on and nothing to book, and the
+         useful thing anyone can do is say what they want to do. Asking for it
+         by name beats "nothing needs you", which on a trip this young is both
+         true and useless. */
+      if (!state.ideas.some((i) => i.author === state.me)) {
+        const n = state.ideas.length;
+        cards.push(actCard("amber", "What do you want to do?",
+          n ? `${n} ideas up, none of them yours yet` : "The board is empty so far",
+          "Anything counts: a restaurant, a neighbourhood, a bar, a shop, a day trip. Put it up and we pin them to days once we see what everyone wants.",
+          "💡 Post an idea", "ideas"));
       }
     }
     /* Nothing outstanding is worth saying out loud too, but only when it is
@@ -1693,7 +1484,7 @@
         <span class="act-pill">All caught up</span>
         <h3>Nothing needs you right now</h3>
         <p>${stillOpen ? `You've answered every open question. ${stillOpen === 1 ? "One is" : `${stillOpen} are`} still waiting on other people.` : "Every vote is in and nothing is due."} Have a look around, or add something for the group.</p>
-        <button class="btn act-btn" data-go="${stillOpen ? "decisions" : "assistant"}">${stillOpen ? "🗳️ See the open votes" : "✨ Ask the assistant"}</button>
+        <button class="btn act-btn" data-go="${stillOpen ? "decisions" : "ideas"}">${stillOpen ? "🗳️ See the open votes" : "💡 Add another idea"}</button>
       </div>`;
     }
     return cards.join("");
@@ -1706,7 +1497,7 @@
     s.innerHTML = `
       <div class="hero compact" data-scene="${heroScene()}">
         <div class="sun"></div>
-        <div class="kicker">${isWedding() ? (isHost() ? "💍 You're hosting · " : "💍 You're invited · ") + esc(TRIP.destination || "") : esc(TRIP.destination || "The trip")}</div>
+        <div class="kicker">${esc(TRIP.destination || "The trip")}</div>
         <h1 style="font-size:32px">${esc(TRIP.name)}</h1>
         <div class="dates">${datesKnown()
           ? `${fmtRange(TRIP.start_date, TRIP.end_date)} · ${nightsBetween(TRIP.start_date, TRIP.end_date)} nights`
@@ -1717,7 +1508,6 @@
       ${tzWarningCard()}
       ${undecidedCard()}
       ${justSettledCard()}
-      ${isWedding() ? weddingRsvpCard() : ""}
       ${latestAnnouncementCard()}
 
       ${phase === "live" || phase === "eve" ? `
@@ -1732,26 +1522,22 @@
         ${needsYou()}
         <div class="countdown" id="countdown"></div>
         <div class="clocks" id="clocks"></div>
-        ${datesKnown() ? bookedAskCard() + bookedHostCard() : ""}
-        ${askedCard()}`}
-      ${isWedding() ? weddingYouCard() + weddingLinksCard() : ""}
+        ${datesKnown() ? bookedAskCard() : ""}`}
 
-      <div class="section-title" style="margin-top:20px">${isWedding() ? "Who's coming" : "The crew"}</div>
+      <div class="section-title" style="margin-top:20px">The crew</div>
       <div class="card">
-        ${isWedding() ? weddingAttendanceHTML() : `
         <div class="crew-strip">${(TRIP.travelers || []).map((t) => `<span class="avatar stack" style="background:${t.color}" title="${esc(t.name)}">${initials(t.name)}</span>`).join("")}</div>
-        <p style="margin:12px 0 0;font-size:13px;color:var(--ink-2)">${(TRIP.travelers || []).length} travelers${openCount ? ` · <b>${openCount} open vote${openCount === 1 ? "" : "s"}</b>` : ""}</p>`}
+        <p style="margin:12px 0 0;font-size:13px;color:var(--ink-2)">${(TRIP.travelers || []).length} travelers${openCount ? ` · <b>${openCount} open vote${openCount === 1 ? "" : "s"}</b>` : ""}</p>
       </div>
-      ${isWedding() ? weddingHostPanelHTML() + weddingCostCard() + weddingFaqCard() : ""}
 
       <div class="section-title">At a glance</div>
       <div class="quick-grid">
         <button class="quick-tile" data-go="itinerary"><div class="qi">🗓️</div><div class="qt">Plan</div><div class="qs">${state.days.length ? state.days.length + " days planned" : "Build the itinerary"}</div></button>
+        <button class="quick-tile" data-go="ideas"><div class="qi">💡</div><div class="qt">Ideas</div><div class="qs">${state.ideas.length ? state.ideas.length + " on the board" : "Post the first one"}</div></button>
         <button class="quick-tile" data-go="decisions"><div class="qi">🗳️</div><div class="qt">Votes</div><div class="qs">${openCount ? openCount + " open" : "Ask the group"}</div></button>
         <button class="quick-tile" data-go="stays"><div class="qi">🏨</div><div class="qt">Stays</div><div class="qs">Submit & vote</div></button>
         <button class="quick-tile" data-go="budget"><div class="qi">💰</div><div class="qt">Budget</div><div class="qs">Split & settle</div></button>
         <button class="quick-tile" data-go="photos"><div class="qi">📸</div><div class="qt">Photos</div><div class="qs">${state.photos.length || "Shared album"}</div></button>
-        <button class="quick-tile" data-go="vault"><div class="qi">🔐</div><div class="qt">Vault</div><div class="qs">Confirmations</div></button>
       </div>
 
       <div class="card" style="margin-top:16px">
@@ -1761,8 +1547,8 @@
       </div>
 
       <div class="card" style="margin-top:16px">
-        <h3>📍 ${isWedding() ? "Guest code" : "Trip code"}</h3>
-        <p class="section-sub" style="margin:4px 0 0">${isWedding() ? "Guests" : "Friends"} join with this code (or the link below).</p>
+        <h3>📍 Trip code</h3>
+        <p class="section-sub" style="margin:4px 0 0">Friends join with this code (or the link below).</p>
         <div class="code-big">${esc(TRIP.code)}</div>
         <div class="btn-row">
           <button class="btn primary" id="inviteBtn" style="flex:2">✉️ Send the invite</button>
@@ -1773,13 +1559,6 @@
 
       <div class="foot-note">SquadTrip · everything syncs live for the whole group</div>`;
     bindBookedCards(s);
-    bindAsked(s);
-    const hc = $("#hostCopy"); if (hc) hc.addEventListener("click", () => {
-      navigator.clipboard?.writeText(cateringList())
-        .then(() => { $("#hostMsg2").textContent = "Copied. Paste it straight into an email."; })
-        .catch(() => { $("#hostMsg2").textContent = "Couldn't copy on this device."; });
-    });
-    const hn = $("#hostNudge"); if (hn) hn.addEventListener("click", () => nudgeMissing());
     const tzf = $("#tzFixNow"); if (tzf) tzf.addEventListener("click", async () => {
       const guess = tzForCity(TRIP.destination) || tzForCity((TRIP.stops || [])[0] && TRIP.stops[0].label);
       $("#tzFixMsg").textContent = "Saving…";
@@ -1787,24 +1566,6 @@
       if (ok) { TRIP.tz = guess; renderHome(); } else $("#tzFixMsg").textContent = "Couldn't save. Try again.";
     });
     const ua = $("#undecidedAsk"); if (ua) ua.addEventListener("click", startUndecidedVote);
-    s.querySelectorAll("[data-wrsvp]").forEach((b) => b.addEventListener("click", () => setVote("wrsvp", "attend", b.dataset.wrsvp)));
-    s.querySelectorAll("[data-wparty]").forEach((b) => b.addEventListener("click", () => {
-      const cur = myVote("wrsvp", "attend");
-      if (cur !== "yes:" + b.dataset.wparty) setVote("wrsvp", "attend", "yes:" + b.dataset.wparty);
-    }));
-    const wds = $("#wrDetSave"); if (wds) wds.addEventListener("click", async () => {
-      if (!state.me) { openWho(); return; }
-      const party = $$("[data-seatname]").map((el, i) => ({
-        name: el.value.trim(),
-        meal: ($(`[data-seatmeal="${i}"]`) || {}).value || "",
-        diet: ($(`[data-seatdiet="${i}"]`) || {}).value.trim() || "",
-      })).filter((x) => x.name || x.meal || x.diet);
-      const choice = JSON.stringify({ party });
-      state.allVotes = state.allVotes.filter((v) => !(v.kind === "wrsvp" && v.topic === "details" && v.voter === state.me));
-      state.allVotes.push({ kind: "wrsvp", topic: "details", choice, voter: state.me });
-      const ok = await Backend.castVote(TRIP_CODE, "wrsvp", "details", choice, state.me);
-      $("#wrDetMsg").textContent = ok ? "Saved ✓ (the hosts can see this)" : "Couldn't save. Try again.";
-    });
     $("#copyLink").addEventListener("click", () => {
       const url = tripUrl();
       navigator.clipboard?.writeText(url).then(() => { $("#copyLink").textContent = "Copied ✓"; setTimeout(() => $("#copyLink").textContent = "Copy link", 1500); }).catch(() => {});
@@ -1880,20 +1641,17 @@
      because a numbered list survives a group chat and a paragraph does not. */
   function inviteText() {
     const L = TRIP.links || {};
-    const wed = isWedding();
     const when = datesKnown()
       ? `${fmtRange(TRIP.start_date, TRIP.end_date)}`
       : "Dates are not locked in yet, which is part of what we're sorting";
     const where = TRIP.destination || (TRIP.stops || []).map((x) => x.label).filter(Boolean).join(", ");
     const lines = [];
 
-    lines.push(wed ? `You're invited to ${TRIP.name}.` : `${TRIP.name} is happening.`);
+    lines.push(`${TRIP.name} is happening.`);
     lines.push("");
     lines.push(`${when}${where ? ` · ${where}` : ""}`);
     lines.push("");
-    lines.push(wed
-      ? `Everything for the weekend lives in one place. The schedule, the dress codes, where to stay, and your table when we get there. No app store, no account, no password. Open this and you're in:`
-      : `I put everything in one place so it isn't spread across six group chats. No app store, no account, no password. Open this and you're in:`);
+    lines.push(`I put everything in one place so it isn't spread across six group chats. No app store, no account, no password. Open this and you're in:`);
     lines.push("");
     lines.push(tripUrl());
     lines.push("");
@@ -1902,10 +1660,16 @@
     lines.push("Three things when you're in:");
     lines.push("");
     lines.push("1. Tap your name so everything you do is tagged to you.");
-    lines.push(wed ? "2. RSVP, and say who is coming with you." : "2. Vote on the open questions. That is how we actually decide anything.");
-    lines.push(wed
-      ? "3. Add your flights so we know when to expect you."
-      : (datesKnown() ? "3. Check the Booking tab. It says what to book and by when." : "3. Add the dates that work for you so we can pick a weekend."));
+    /* Step two has to be the thing that is actually waiting on them. A trip
+       with open questions needs votes. A trip that has none yet, which is how
+       one starts out, needs ideas on the board instead, and saying "vote on
+       the open questions" when there are none just reads as broken. */
+    lines.push((state.decisions || []).some((x) => x.status !== "decided")
+      ? "2. Vote on the open questions. That is how we actually decide anything."
+      : "2. Add what you want to do on the Ideas tab. Anything at all, a reel you saw included, sorted by touring, eating, drinking or shopping. We pin them to days from there.");
+    lines.push(datesKnown()
+      ? "3. Put your flights in so we know when everyone lands."
+      : "3. Add the dates that work for you so we can pick a week.");
     lines.push("");
     lines.push("Last thing, put it on your home screen. It opens full screen and works with no signal, which matters once we're there.");
     lines.push("");
@@ -1956,70 +1720,20 @@
     if ($("#screen-home").classList.contains("active")) renderHome();
   }
 
-  /* ---- Wedding mode: RSVP, links, attendance ------------------------------ */
-  /* How many seats a guest's invitation covers, and what is on the menu.
-     Both live on data we already store, so no migration is needed. */
-  const mealOptions = () => ((TRIP.links || {}).meals || []).filter(Boolean);
-  const defaultAllowance = () => Number((TRIP.links || {}).allowance ?? 2);
-  const allowanceFor = (id) => {
-    const t = byId(id);
-    const v = t && t.allow != null ? Number(t.allow) : defaultAllowance();
-    return Math.max(1, Math.min(8, v || 1));
-  };
-  function myParty() {
-    // [{name, meal, diet}] with graceful fallback to the older shape
-    const raw = myRsvpDetails();
-    if (Array.isArray(raw.party)) return raw.party;
-    if (raw.names || raw.dietary) {
-      return String(raw.names || "").split(/,|\n/).map((n) => n.trim()).filter(Boolean)
-        .map((n, i) => ({ name: n, meal: "", diet: i === 0 ? (raw.dietary || "") : "" }));
-    }
-    return [];
-  }
-  function partyOf(voterId) {
-    const rec = state.allVotes.find((v) => v.kind === "wrsvp" && v.topic === "details" && v.voter === voterId);
-    if (!rec) return [];
-    try {
-      const d = JSON.parse(rec.choice || "{}");
-      if (Array.isArray(d.party)) return d.party;
-      if (d.names) return String(d.names).split(/,|\n/).map((n) => n.trim()).filter(Boolean).map((n, i) => ({ name: n, meal: "", diet: i === 0 ? (d.dietary || "") : "" }));
-    } catch { /* ignore */ }
-    return [];
-  }
-
-  function myRsvpDetails() {
-    try { return JSON.parse(myVote("wrsvp", "details") || "{}") || {}; } catch { return {}; }
-  }
   /* ---- Booked yet? -----------------------------------------------------------
      The gap between "yes I am coming" and "I have actually booked" is where a
-     trip quietly falls apart, and for a wedding it costs the couple real money
-     when a room block releases unsold. Three states, not two: booked, not yet,
+     trip quietly falls apart. Three states, not two: booked, not yet,
      and never answered. The last one is the group that needs a phone call.
      -------------------------------------------------------------------------- */
   function bookables() {
-    const L = TRIP.links || {};
-    if (isWedding()) return [
-      { id: "room", emoji: "🛏️", label: "Your room",
-        note: L.deadline ? `The block releases ${esc(L.deadline)}.` : "Group rates are held for a limited time.",
-        link: L.roomblock || "" },
-      { id: "flight", emoji: "✈️", label: "Your flights",
-        note: `Fares to ${esc(TRIP.destination || "there")} climb as the date gets close.`, link: "" },
-    ];
     return [
       { id: "flight", emoji: "✈️", label: "Your flights", note: "So the group knows who is locked in.", link: "" },
       { id: "stay", emoji: "🏨", label: "Where you sleep", note: "Whatever the group settled on.", link: "" },
     ];
   }
   const bookedByMe = (id) => myVote("booked", id);
-  /* Who is expected to answer: the yeses at a wedding, everyone on a trip. */
-  function expectedToBook() {
-    const people = (TRIP.travelers || []).filter((t) => !(isWedding() && (TRIP.hosts || []).includes(t.id)));
-    if (!isWedding()) return people;
-    const t = tally("wrsvp", "attend");
-    const yes = new Set();
-    Object.entries(t).forEach(([choice, voters]) => { if (String(choice).startsWith("yes")) voters.forEach((v) => yes.add(v)); });
-    return people.filter((p) => yes.has(p.id));
-  }
+  // Everyone on the trip books for themselves.
+  const expectedToBook = () => (TRIP.travelers || []);
   function bookedStats(id) {
     const t = tally("booked", id);
     const done = new Set(t.yes || []), soon = new Set(t.no || []);
@@ -2033,18 +1747,12 @@
   }
   /* Asked of you at the moment it is relevant, not buried in a checklist. */
   function bookedAskCard() {
-    if (!state.me || isHost() && isWedding()) return "";
-    if (isWedding()) {
-      const mine = myVote("wrsvp", "attend");
-      if (typeof mine !== "string" || !mine.startsWith("yes")) return "";
-    }
+    if (!state.me) return "";
     const rows = bookables();
     if (rows.every((r) => bookedByMe(r.id) === "yes")) return "";
     return `<div class="card" style="border-color:var(--gold-soft)">
       <h3>✅ Have you booked?</h3>
-      <p class="section-sub" style="margin:4px 0 12px">${isWedding()
-        ? "The hosts are counting on these. It takes one tap and you can change it any time."
-        : "So nobody is guessing who is actually locked in."}</p>
+      <p class="section-sub" style="margin:4px 0 12px">${"So nobody is guessing who is actually locked in."}</p>
       ${rows.map((r) => {
         const mine = bookedByMe(r.id);
         return `<div style="margin-bottom:14px">
@@ -2059,36 +1767,6 @@
       }).join("")}
     </div>`;
   }
-  /* What the host actually needs: the number, and the names to chase. */
-  function bookedHostCard() {
-    if (isWedding() && !isHost()) return "";
-    const rows = bookables().map((r) => ({ ...r, st: bookedStats(r.id) }));
-    if (!rows.some((r) => r.st.total)) return "";
-    return `<div class="card" style="border-color:var(--gold-soft)">
-      <h3>✅ Who has actually booked</h3>
-      <p class="section-sub" style="margin:4px 0 12px">Saying yes is not the same as booking. ${isWedding()
-        ? "This is the number that decides whether the room block releases unsold." : "This is who is really locked in."}</p>
-      ${rows.map((r) => {
-        const { done, soon, quiet, total } = r.st;
-        const pct = total ? Math.round((done.length / total) * 100) : 0;
-        return `<div style="margin-bottom:16px">
-          <div style="display:flex;align-items:baseline;gap:8px">
-            <div class="r-title" style="font-size:14.5px;flex:1">${r.emoji} ${r.label}</div>
-            <div class="r-sub"><b>${done.length}</b> of ${total}</div>
-          </div>
-          <div class="progress" style="margin:8px 0 8px"><i style="width:${pct}%"></i></div>
-          <div style="display:flex;flex-wrap:wrap;gap:7px">
-            ${soon.length ? `<span class="when-chip">Not yet: ${soon.length}</span>` : ""}
-            ${quiet.length ? `<span class="when-chip" style="border-color:var(--sakura-deep);color:var(--vermilion-2)">No answer: ${quiet.length}</span>` : ""}
-            ${!soon.length && !quiet.length ? `<span class="when-chip" style="border-color:var(--matcha);color:var(--matcha)">Everyone is booked</span>` : ""}
-          </div>
-          ${quiet.length ? `<div class="r-sub" style="margin-top:8px">Waiting on ${quiet.slice(0, 8).map((p) => esc(p.name.split(" ")[0])).join(", ")}${quiet.length > 8 ? ` and ${quiet.length - 8} more` : ""}</div>` : ""}
-        </div>`;
-      }).join("")}
-      <button class="btn ghost" id="bkdNudge" style="width:100%">Nudge whoever has not booked</button>
-      <div id="bkdMsg" class="r-sub" style="margin-top:8px"></div>
-    </div>`;
-  }
   function bindBookedCards(root) {
     (root || document).querySelectorAll("[data-bkd]").forEach((b) => b.addEventListener("click", () => {
       const [id, val] = b.dataset.bkd.split(":");
@@ -2101,8 +1779,7 @@
         .forEach((p) => { if (!missing.some((x) => x.id === p.id)) missing.push(p); }));
       if (!missing.length) { say("Everyone is booked."); return; }
       const link = `${location.origin + location.pathname}?t=${TRIP.code}`;
-      const L = TRIP.links || {};
-      const msg = `Quick one about ${TRIP.name}: have you booked yet? ${isWedding() && L.deadline ? `The room block releases ${L.deadline}. ` : ""}Tap yes or not yet here so we know where we stand: ${link}`;
+      const msg = `Quick one about ${TRIP.name}: have you booked yet? Tap yes or not yet here so we know where we stand: ${link}`;
       if (navigator.share) {
         try { await navigator.share({ title: TRIP.name, text: `${msg}\n\nStill waiting on: ${missing.map((m) => m.name).join(", ")}` }); say("Sent."); return; }
         catch (e) { if (e && e.name === "AbortError") { say("Cancelled."); return; } }
@@ -2111,112 +1788,6 @@
         .then(() => say(`Copied a nudge for ${missing.length}.`))
         .catch(() => say("Couldn't copy on this device."));
     });
-  }
-  function weddingRsvpCard() {
-    if (isHost()) return "";   // you are throwing it, you do not RSVP to it
-    const mine = myVote("wrsvp", "attend");
-    const accepted = typeof mine === "string" && mine.startsWith("yes");
-    const party = accepted ? (parseInt(mine.split(":")[1], 10) || 1) : 1;
-    const deadline = (TRIP.links || {}).rsvp_deadline;
-    const det = myRsvpDetails();
-    const ghost = "background:rgba(255,255,255,.12);color:#f6f1e8;border-color:rgba(246,241,232,.35)";
-    return `<div class="card ai-card" style="margin-top:14px">
-      <h3>💌 Will you be there?</h3>
-      <p class="section-sub" style="margin:4px 0 12px">${deadline ? `Please RSVP by <b>${esc(deadline)}</b>. The hosts need headcounts.` : "RSVP so the hosts can plan headcounts."} You can change it any time.</p>
-      <div class="btn-row">
-        <button class="btn ${accepted ? "primary" : "ghost"}" data-wrsvp="yes:${party}" style="flex:1;${accepted ? "" : ghost}">Joyfully accept</button>
-        <button class="btn ${mine === "no" ? "primary" : "ghost"}" data-wrsvp="no" style="flex:1;${mine === "no" ? "" : ghost}">Can't make it</button>
-      </div>
-      ${accepted ? (() => {
-        const cap = allowanceFor(state.me);
-        const meals = mealOptions();
-        const seats = myParty();
-        return `<div style="display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap">
-          <span style="font-size:13px;font-weight:700">In my party:</span>
-          ${Array.from({ length: cap }, (_, i) => i + 1).map((n) => `<button class="rsvp-btn ${party === n ? "on" : ""}" data-wparty="${n}" style="${party === n ? "" : ghost}">${n}</button>`).join("")}
-        </div>
-        <div class="r-sub" style="margin-top:6px;font-size:11.5px;color:rgba(246,241,232,.8)">
-          ${cap === 1 ? "Your invitation is for one." : `Your invitation covers up to ${cap}.`}</div>
-        <div class="expense-add" style="margin-top:12px">
-          ${Array.from({ length: party }, (_, i) => {
-            const seat = seats[i] || {};
-            return `<div class="seat">
-              <input data-seatname="${i}" placeholder="${i === 0 ? "Your name" : "Guest " + (i + 1) + " name"}" value="${esc(seat.name || (i === 0 && byId(state.me) ? byId(state.me).name : ""))}" />
-              ${meals.length ? `<select data-seatmeal="${i}">
-                <option value="">Meal…</option>
-                ${meals.map((m) => `<option value="${esc(m)}" ${seat.meal === m ? "selected" : ""}>${esc(m)}</option>`).join("")}
-              </select>` : ""}
-              <input data-seatdiet="${i}" placeholder="Allergies or dietary notes (optional)" value="${esc(seat.diet || "")}" />
-            </div>`;
-          }).join("")}
-          <button class="btn ghost" id="wrDetSave" style="${ghost}">Save details</button>
-        </div>
-        <div id="wrDetMsg" class="r-sub" style="margin-top:4px"></div>`;
-      })() : ""}
-    </div>`;
-  }
-  /* One card that answers "where do I go and what do I wear", pulled from what
-     the hosts already filled in. Guests should not have to hunt five tabs. */
-  function weddingYouCard() {
-    if (!isWedding() || isHost() || !state.me) return "";
-    const mine = myVote("wrsvp", "attend");
-    if (typeof mine !== "string" || !mine.startsWith("yes")) return "";
-    const today = new Date().toISOString().slice(0, 10);
-    const next = (state.days || []).filter((d) => d.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
-    const ev = next && (next.items || [])[0];
-    const table = myTable();
-    const mineFlight = (state.flights || []).find((f) => f.traveler === state.me && f.dir === "arrive");
-    const shuttle = mineFlight && mineFlight.time
-      ? `${String(mineFlight.time).slice(0, 2)}:00 window${mineFlight.airport ? " from " + esc(mineFlight.airport) : ""}`
-      : "";
-    const seats = myParty().length || (parseInt(mine.split(":")[1], 10) || 1);
-    const rows = [];
-    if (next) {
-      const f = fmtDate(next.date);
-      rows.push(["🗓️", "Next up", `${f.wd} ${f.mon} ${f.day} · ${esc(next.title)}${ev && ev.time ? " at " + esc(ev.time) : ""}`]);
-      if (ev && ev.where) rows.push(["📍", "Where", esc(ev.where)]);
-      if (ev && ev.dress) rows.push(["👗", "Dress code", esc(ev.dress)]);
-    }
-    if (table) rows.push(["🪑", "Your table", esc(table)]);
-    if (shuttle) rows.push(["🚐", "Your shuttle", shuttle]);
-    rows.push(["🎟️", "Your party", `${seats} ${seats === 1 ? "seat" : "seats"}`]);
-    if (!rows.length) return "";
-    return `<div class="card" style="border-color:var(--gold-soft);background:linear-gradient(180deg,#fdfaf3,#fffdf8)">
-      <h3>✨ Your wedding at a glance</h3>
-      <div style="margin-top:10px">
-        ${rows.map(([emoji, label, val]) => `<div class="row" style="padding:7px 0">
-          <span style="font-size:17px;width:26px;text-align:center">${emoji}</span>
-          <div class="r-main"><div class="r-sub" style="font-size:11px;letter-spacing:.6px;text-transform:uppercase">${label}</div>
-            <div class="r-title" style="font-size:14.5px">${val}</div></div>
-        </div>`).join("")}
-      </div>
-    </div>`;
-  }
-  function weddingLinksCard() {
-    const L = TRIP.links || {};
-    const rows = [
-      L.roomblock ? `<a class="btn ghost" href="${esc(L.roomblock)}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px">🏨 Book the room block${L.deadline ? ` · by ${esc(L.deadline)}` : ""}</a>` : "",
-      L.registry ? `<a class="btn ghost" href="${esc(L.registry)}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px">🎁 Registry</a>` : "",
-      L.site ? `<a class="btn ghost" href="${esc(L.site)}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">💒 Wedding website</a>` : "",
-    ].filter(Boolean).join("");
-    if (!rows) return isHost() ? `<div class="card" style="margin-top:2px"><h3>💍 Wedding links</h3><p class="section-sub" style="margin:4px 0 0">Add the room block, registry, and website links in <b>More → Settings</b> so guests see them here.</p></div>` : "";
-    return `<div class="card" style="margin-top:2px"><h3>💍 The essentials</h3><div style="margin-top:10px">${rows}</div></div>`;
-  }
-  function weddingAttendanceHTML() {
-    const t = tally("wrsvp", "attend");
-    let parties = [], people = 0, declined = (t["no"] || []).length;
-    Object.entries(t).forEach(([choice, voters]) => {
-      if (choice.startsWith("yes")) { parties.push(...voters); people += voters.length * (parseInt(choice.split(":")[1], 10) || 1); }
-    });
-    if (!isHost()) {
-      return `<p style="margin:0;font-size:13px;color:var(--ink-2)">${people
-        ? `<b>${people}</b> people are coming so far. The guest list stays with the hosts.`
-        : "No RSVPs yet. Be the first."}</p>`;
-    }
-    return `${parties.length ? `<div class="crew-strip">${voterChips(parties)}</div>` : ""}
-      <p style="margin:${parties.length ? "12px" : "0"} 0 0;font-size:13px;color:var(--ink-2)">
-        ${parties.length ? `<b>${people}</b> attending across ${parties.length} ${parties.length === 1 ? "party" : "parties"}${declined ? ` · ${declined} can't make it` : ""}` : "No RSVPs yet. Be the first."}
-      </p>`;
   }
   function tzWarningCard() {
     const guess = tzForCity(TRIP.destination) || tzForCity((TRIP.stops || [])[0] && TRIP.stops[0].label);
@@ -2244,116 +1815,6 @@
       <div style="font-size:13.5px;line-height:1.55;white-space:pre-wrap">${esc(a.body)}</div>
       <div class="r-sub" style="margin-top:8px;font-size:11.5px">${who ? "from " + esc(who.name.split(" ")[0]) + " · " : ""}<span style="color:var(--ai-2);font-weight:800;cursor:pointer" data-go="announce">All updates ›</span></div>
     </div>`;
-  }
-  function weddingCostCard() {
-    const cost = (TRIP.links || {}).cost;
-    if (!cost) return "";
-    return `<div class="card"><h3>💵 What this weekend roughly costs</h3>
-      <p style="margin:8px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.6">${esc(cost)}</p></div>`;
-  }
-  function weddingFaqCard() {
-    const faq = (TRIP.links || {}).faq || [];
-    if (!faq.length) return "";
-    return `<div class="card"><h3>❓ Good to know</h3>
-      ${faq.map((f) => `<details style="margin-top:10px"><summary style="font-weight:700;font-size:13.5px;cursor:pointer">${esc(f.q)}</summary>
-        <p style="margin:6px 0 0;font-size:13px;color:var(--ink-2);line-height:1.55">${esc(f.a)}</p></details>`).join("")}
-    </div>`;
-  }
-  /* Buzz the phones that have alerts on, then hand the rest to the share sheet
-     so the nudge actually leaves the app instead of sitting on a clipboard. */
-  async function nudgeMissing() {
-    const say = (m) => { const el = $("#hostMsg2"); if (el) el.textContent = m; };
-    const t = tally("wrsvp", "attend");
-    const responded = new Set(Object.values(t).flat());
-    const waiting = (TRIP.travelers || []).filter((tr) => !responded.has(tr.id));
-    if (!waiting.length) { say("Everyone has answered."); return; }
-    const L = TRIP.links || {};
-    const link = `${location.origin + location.pathname}?t=${TRIP.code}`;
-    const msg = `Quick nudge about ${TRIP.name}: we still need your RSVP${L.rsvp_deadline ? ` by ${L.rsvp_deadline}` : ""}. It takes a minute here: ${link}`;
-    say("Nudging…");
-    let buzzed = 0;
-    try {
-      const cfg = window.CARAVAN_CONFIG;
-      const res = await fetch(`${cfg.url}/functions/v1/send-push`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cfg.anonKey, "apikey": cfg.anonKey },
-        body: JSON.stringify({ code: TRIP_CODE, title: "RSVP reminder", body: msg, author: state.me, silent: true }),
-      });
-      const data = await res.json().catch(() => ({}));
-      buzzed = (data && data.sent) || 0;
-    } catch (e) { /* push may not be deployed; the share sheet still works */ }
-    const names = waiting.map((w) => w.name).join(", ");
-    const buzzTxt = buzzed ? `Buzzed ${buzzed} phone${buzzed === 1 ? "" : "s"}. ` : "";
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: TRIP.name, text: `${msg}\n\nStill waiting on: ${names}` });
-        say(`${buzzTxt}Nudge sent.`);
-        return;
-      } catch (e) { if (e && e.name === "AbortError") { say(buzzTxt || "Cancelled."); return; } }
-    }
-    navigator.clipboard?.writeText(`${names}\n\n${msg}`)
-      .then(() => say(`${buzzTxt}Copied a nudge for ${waiting.length}. Paste it into your group chat.`))
-      .catch(() => say(buzzTxt || "Couldn't copy on this device."));
-  }
-  function weddingHostPanelHTML() {
-    if (!isHost()) return "";
-    const t = tally("wrsvp", "attend");
-    const responded = new Set(Object.values(t).flat());
-    const waiting = (TRIP.travelers || []).filter((tr) => !responded.has(tr.id));
-    const declined = (t["no"] || []).length;
-    const yes = [];
-    Object.entries(t).forEach(([choice, voters]) => {
-      if (choice.startsWith("yes")) voters.forEach((v) => yes.push({ id: v, n: parseInt(choice.split(":")[1], 10) || 1 }));
-    });
-    const heads = yes.reduce((a, y) => a + y.n, 0);
-    const meals = {}, diets = [];
-    let named = 0;
-    yes.forEach(({ id }) => partyOf(id).forEach((seat) => {
-      if (seat.name) named++;
-      if (seat.meal) meals[seat.meal] = (meals[seat.meal] || 0) + 1;
-      if (seat.diet) diets.push(`${seat.name || "Guest"}: ${seat.diet}`);
-    }));
-    const stat = (n, label) => `<div class="count-box"><div class="num">${n}</div><div class="lbl">${label}</div></div>`;
-    return `<div class="card" style="border-color:var(--gold-soft)">
-      <h3>📋 Host view</h3>
-      <div class="countdown" style="margin:10px 0 6px">
-        ${stat(heads, "Attending")}${stat(declined, "Can't come")}${stat(waiting.length, "No reply")}${stat(yes.length, "Parties")}
-      </div>
-      ${waiting.length ? `<p class="section-sub" style="margin:8px 0 0"><b>Waiting on:</b> ${waiting.slice(0, 12).map((w) => esc(w.name.split(" ")[0])).join(", ")}${waiting.length > 12 ? ` and ${waiting.length - 12} more` : ""}</p>` : `<p class="section-sub" style="margin:8px 0 0">Everyone on the list has answered ✓</p>`}
-      ${Object.keys(meals).length ? `<div class="check-cat" style="margin:16px 0 6px">Meal counts</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px">
-          ${Object.entries(meals).map(([m, n]) => `<span class="when-chip">${esc(m)}: <b>${n}</b></span>`).join("")}
-          ${named < heads ? `<span class="when-chip" style="color:var(--vermilion);border-color:var(--sakura-deep)">${heads - named} not chosen</span>` : ""}
-        </div>` : ""}
-      ${diets.length ? `<div class="check-cat" style="margin:16px 0 6px">Dietary notes</div>
-        ${diets.map((d) => `<div class="r-sub" style="padding:2px 0">${esc(d)}</div>`).join("")}` : ""}
-      <div class="btn-row" style="margin-top:14px">
-        <button class="btn ghost" id="hostCopy" style="flex:1">Copy list for the caterer</button>
-        ${waiting.length ? `<button class="btn ghost" id="hostNudge" style="flex:1">Nudge the ${waiting.length} missing</button>` : ""}
-      </div>
-      <div id="hostMsg2" class="r-sub" style="margin-top:8px"></div>
-    </div>`;
-  }
-  function cateringList() {
-    const t = tally("wrsvp", "attend");
-    const lines = [`${TRIP.name} - guest list`, ""];
-    Object.entries(t).forEach(([choice, voters]) => {
-      if (!choice.startsWith("yes")) return;
-      voters.forEach((v) => {
-        const who = byId(v);
-        const seats = partyOf(v);
-        const n = parseInt(choice.split(":")[1], 10) || 1;
-        lines.push(`${who ? who.name : "Guest"} (party of ${n})`);
-        if (seats.length) seats.forEach((sx) => lines.push(`   - ${sx.name || "unnamed"}${sx.meal ? " | " + sx.meal : ""}${sx.diet ? " | " + sx.diet : ""}`));
-        else lines.push("   - details not filled in");
-      });
-    });
-    const no = (t["no"] || []).map((v) => (byId(v) || {}).name).filter(Boolean);
-    if (no.length) { lines.push("", "Not attending:", ...no.map((n) => "   " + n)); }
-    const responded = new Set(Object.values(t).flat());
-    const waiting = (TRIP.travelers || []).filter((tr) => !responded.has(tr.id)).map((tr) => tr.name);
-    if (waiting.length) { lines.push("", "No reply yet:", ...waiting.map((n) => "   " + n)); }
-    return lines.join("\n");
   }
   /* ---- Phases ---------------------------------------------------------------
      A trip is used for a year and needs different things in each stretch of it.
@@ -2507,7 +1968,6 @@
      the plan has days on it, then it has done its job. */
   function justSettledCard() {
     if (!datesKnownPlace() || (state.days || []).length) return "";
-    if (isWedding()) return "";
     const where = TRIP.destination || ((TRIP.stops || [])[0] || {}).label || "";
     if (!where) return "";
     const noStays = !state.stayOptions.some((o) => o.kind !== "block");
@@ -2561,10 +2021,8 @@
   function renderItinerary() {
     const s = $("#screen-itinerary");
     s.innerHTML = `
-      <div class="section-title">${isWedding() ? "The weekend" : "The plan"}</div>
-      <div class="section-sub">${isWedding()
-        ? (isHost() ? "The event schedule your guests see. Add days and events; guests tap <b>＋ I'm in</b> to RSVP to each one." : "The schedule of events. Tap <b>＋ I'm in</b> on anything you'll join so the hosts can plan headcounts.")
-        : "Anyone can add days and activities. Hit <b>＋ I'm in</b> on anything you'd join."}</div>
+      <div class="section-title">${"The plan"}</div>
+      <div class="section-sub">${"Anyone can add days and activities. Hit <b>＋ I'm in</b> on anything you'd join."}</div>
       ${state.days.length < 2 && isHost() ? `<div class="card">
         <h3>📋 Already have a schedule?</h3>
         <p class="section-sub" style="margin:4px 0 12px">However you have it: tee times, a text from the group, notes from an email, or a photo of the confirmation. The assistant reads it and turns it into days here.</p>
@@ -2572,8 +2030,8 @@
         <button class="btn ghost" id="planPhoto" style="width:100%">📷 Upload a photo of it</button>
       </div>` : ""}
       ${state.days.length < 2 && isHost() ? `<div class="card ai-card">
-        <h3>✨ Set up my ${isWedding() ? "wedding weekend" : "trip"} with AI</h3>
-        <p class="section-sub" style="margin:4px 0 12px">Claude drafts the works for ${esc(TRIP.destination || "your destination")}: a full day-by-day ${isWedding() ? "schedule" : "itinerary"}, destination guide, neighborhood breakdowns${isWedding() ? "" : " for picking where to stay"}, and starter ${isWedding() ? "ideas" : "votes & ideas"} for the group. Everything stays editable.</p>
+        <h3>✨ Set up my ${"trip"} with AI</h3>
+        <p class="section-sub" style="margin:4px 0 12px">Claude drafts the works for ${esc(TRIP.destination || "your destination")}: a full day-by-day ${"itinerary"}, destination guide, neighborhood breakdowns${" for picking where to stay"}, and starter ${"votes & ideas"} for the group. Everything stays editable.</p>
         <button class="btn primary" id="aiBuild" style="width:100%">✨ Set it up</button>
         <div id="aiStatus" class="r-sub" style="margin-top:8px"></div>
       </div>` : ""}
@@ -2583,9 +2041,9 @@
         <h3>＋ Add a day</h3>
         <div class="expense-add">
           <input id="dDate" type="date" min="${esc(TRIP.start_date)}" max="${esc(TRIP.end_date)}" />
-          <input id="dTitle" placeholder="${isWedding() ? "Title (e.g. Welcome dinner day)" : "Title (e.g. Old-town day)"}" />
+          <input id="dTitle" placeholder="${"Title (e.g. Old-town day)"}" />
           <input id="dSummary" placeholder="One-line summary (optional)" />
-          <input id="dMeetup" placeholder="${isWedding() ? "Dress code / details (optional)" : "Meetup spot + time (optional)"}" />
+          <input id="dMeetup" placeholder="${"Meetup spot + time (optional)"}" />
           <button class="btn primary" id="dAdd">Add day</button>
         </div>
       </div>` : ""}`;
@@ -2695,89 +2153,9 @@
     return out;
   };
 
-  /* ---- Suggestions for a day -------------------------------------------
-     Adding to the Plan writes straight onto the shared itinerary, which is a
-     big move when the whole thing is still a proposal: people hesitate, so
-     nothing gets suggested at all. This is the step before that. Anyone floats
-     something for a given day, everyone thumbs it, and only then does it
-     become the plan.
-
-     It rides on ideas, which already carry a title, a note, an author and a
-     thumbs-up tally with faces. The tag field is already labelled "Where /
-     when", so a day's date is exactly what it was for; it just never connected
-     to the calendar. No new table, and an idea tagged with a city still
-     behaves as it always did.
-     ---------------------------------------------------------------------- */
-  const dayIdeas = (d) => (state.ideas || [])
-    .filter((i) => String(i.tag || "").trim() === d.date)
-    .map((i) => ({ i, up: (tally("idea", i.id)["up"] || []) }))
-    .sort((a, b) => b.up.length - a.up.length || String(a.i.created_at).localeCompare(String(b.i.created_at)));
-
-  function dayIdeasBlock(d) {
-    const list = dayIdeas(d);
-    return `<div class="day-ideas">
-      <div class="r-sub" style="font-weight:800;margin-bottom:${list.length ? "8" : "6"}px">
-        \u{1F4A1} Suggested for this day${list.length ? ` · ${list.length}` : ""}</div>
-      ${list.map(({ i, up }) => {
-        const on = myVote("idea", i.id) === "up";
-        const who = byId(i.author);
-        return `<div class="day-idea">
-          <button class="day-idea-vote ${on ? "voted" : ""}" data-dayidea="${i.id}">\u{1F44D}<span>${up.length || ""}</span></button>
-          <div style="flex:1;min-width:0">
-            <div class="day-idea-name">${esc(i.title)}</div>
-            ${i.note ? `<div class="r-sub">${esc(i.note)}</div>` : ""}
-            ${up.length ? `<div class="tally" style="margin-top:5px">${voterChips(up)}</div>` : ""}
-          </div>
-          <div class="day-idea-acts">
-            <span class="tl-map" data-ideatoplan="${i.id}#${d.id}">Add to plan</span>
-            ${i.author === state.me ? `<span class="tl-map" style="color:var(--vermilion)" data-ideadrop="${i.id}">\u2715</span>` : ""}
-          </div>
-        </div>`;
-      }).join("")}
-      <div style="display:flex;gap:8px;margin-top:${list.length ? "10" : "0"}px">
-        <input data-dayidin="${d.id}" placeholder="Something we could do this day\u2026" style="flex:1" />
-        <button class="btn ghost" data-dayidadd="${d.id}" style="flex:0 0 auto">Suggest</button>
-      </div>
-      <div class="r-sub" data-dayidmsg="${d.id}" style="margin-top:6px"></div>
-    </div>`;
-  }
-
-  async function addDayIdea(dayId) {
-    const d = (state.days || []).find((x) => x.id === dayId); if (!d) return;
-    const box = $(`[data-dayidin="${dayId}"]`);
-    const say = (m) => { const el = $(`[data-dayidmsg="${dayId}"]`); if (el) el.textContent = m; };
-    const title = (box && box.value || "").trim();
-    if (!title) { say("Type what you fancy doing first."); if (box) box.focus(); return; }
-    if (!state.me) { openWho(); return; }
-    say("Adding\u2026");
-    const row = await Backend.insert("ideas", { trip: TRIP_CODE, title, tag: d.date, note: "", author: state.me });
-    if (!row) { say("Couldn't save that. Check you're online."); return; }
-    state.ideas.push(row);
-    renderDayList();
-  }
-
-  /* A suggestion with the most thumbs is still only a suggestion until someone
-     puts it on the day. Promoting keeps the idea where it is, so the tally and
-     who wanted it are not thrown away by the act of agreeing. */
-  async function ideaToPlan(key) {
-    const [ideaId, dayId] = key.split("#");
-    const d = (state.days || []).find((x) => x.id === dayId);
-    const idea = (state.ideas || []).find((x) => String(x.id) === String(ideaId));
-    if (!d || !idea) return;
-    const say = (m) => { const el = $(`[data-dayidmsg="${dayId}"]`); if (el) el.textContent = m; };
-    if ((d.items || []).some((x) => x.title === idea.title)) { say("That is already on this day."); return; }
-    const before = d.items || [];
-    d.items = [...before, { time: "", type: "activity", title: idea.title, note: idea.note || "",
-      where: "", dress: "", groupSet: "" }];
-    renderDayList();
-    const ok = await Backend.update("days", dayId, { items: d.items });
-    if (!ok) { d.items = before; renderDayList(); say("Couldn't save that. Check you're online."); return; }
-    say("Added to the plan. Set a time on it whenever.");
-  }
-
   function renderDayList() {
     const list = $("#dayList"); if (!list) return;
-    if (!state.days.length) { list.innerHTML = emptyState("🗓️", "The plan is empty", isHost() ? "Add your first day below, or let ✨ AI draft the whole thing in about a minute. Everything stays editable." : "The " + (isWedding() ? "hosts haven't" : "group hasn't") + " added days yet. Check back soon."); return; }
+    if (!state.days.length) { list.innerHTML = emptyState("🗓️", "The plan is empty", isHost() ? "Add your first day below, or let ✨ AI draft the whole thing in about a minute. Everything stays editable." : "The " + ("group hasn't") + " added days yet. Check back soon."); return; }
     list.innerHTML = state.days.map((d) => {
       const f = fmtDate(d.date);
       const items = (d.items || []).map((it, ii) => {
@@ -2809,23 +2187,22 @@
           <div class="caret">▶</div>
         </div>
         <div class="day-body">
-          ${d.meetup ? `<div class="meetup">${isWedding() ? "👔" : "📍"} <span>${isWedding() ? esc(d.meetup) : "Meetup: " + esc(d.meetup)}</span></div>` : ""}
+          ${d.meetup ? `<div class="meetup">${"📍"} <span>${"Meetup: " + esc(d.meetup)}</span></div>` : ""}
           <div class="timeline">${items || ""}</div>
           ${outfitLine(d)}
-          ${dayIdeasBlock(d)}
           ${commentBlock("day:" + d.id)}
           ${isHost() ? `<div class="expense-add" style="margin:10px 0 8px">
             <div style="display:flex;gap:8px">
               <input data-itime="${d.id}" type="time" style="flex:1" />
               <select data-itype="${d.id}" style="flex:1.2">${typeOrder().map((k) => `<option value="${k}">${TYPE[k].emoji} ${TYPE[k].label}</option>`).join("")}</select>
             </div>
-            <input data-ititle="${d.id}" placeholder="${isWedding() ? "Add an event…" : (tripType() === "golf" ? "Add a round, e.g. Round 1" : "Add an activity…")}" />
-            <input data-iwhere="${d.id}" data-suggest="place" autocomplete="off" placeholder="${isWedding() ? "Where? e.g. Hacienda del Mar, beach club" : (tripType() === "golf" ? "Course, e.g. Grayhawk (Raptor)" : "Where? (optional)")}" />
+            <input data-ititle="${d.id}" placeholder="${(tripType() === "golf" ? "Add a round, e.g. Round 1" : "Add an activity…")}" />
+            <input data-iwhere="${d.id}" data-suggest="place" autocomplete="off" placeholder="${(tripType() === "golf" ? "Course, e.g. Grayhawk (Raptor)" : "Where? (optional)")}" />
             ${setsOf().length ? `<select data-igroup="${d.id}">
               <option value="">${tripType() === "golf" ? "Pairings (optional)" : "Groups (optional)"}</option>
               ${setsOf().map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}
             </select>` : ""}
-            ${isWedding() ? `<input data-idress="${d.id}" placeholder="Dress code for this event (optional)" />` : ""}
+            ${""}
             ${(() => { const opts = repeatOptions(d); return opts.length > 1
               ? `<select data-irepeat="${d.id}">${opts.map((o) => `<option value="${o.id}">${o.id ? "↻ " : ""}${esc(o.label)}</option>`).join("")}</select>`
               : ""; })()}
@@ -2847,18 +2224,6 @@
     list.querySelectorAll("[data-rsvp]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); setVote("rsvp", b.dataset.rsvp, "in"); }));
 
     list.querySelectorAll("[data-rmitem]").forEach((b) => b.addEventListener("click", () => removeItem(b.dataset.rmitem)));
-    list.querySelectorAll("[data-dayidadd]").forEach((b) => b.addEventListener("click", () => addDayIdea(b.dataset.dayidadd)));
-    list.querySelectorAll("[data-dayidin]").forEach((i) => i.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { e.preventDefault(); addDayIdea(i.dataset.dayidin); }
-    }));
-    list.querySelectorAll("[data-dayidea]").forEach((b) => b.addEventListener("click", () => setVote("idea", b.dataset.dayidea, "up")));
-    list.querySelectorAll("[data-ideatoplan]").forEach((b) => b.addEventListener("click", () => ideaToPlan(b.dataset.ideatoplan)));
-    list.querySelectorAll("[data-ideadrop]").forEach((b) => b.addEventListener("click", async () => {
-      const id = b.dataset.ideadrop;
-      state.ideas = (state.ideas || []).filter((x) => String(x.id) !== String(id));
-      renderDayList();
-      await Backend.remove("ideas", id);
-    }));
     list.querySelectorAll("[data-rmday]").forEach((b) => b.addEventListener("click", async () => {
       const row = state.days.find((x) => String(x.id) === String(b.dataset.rmday));
       if (!row) return;
@@ -2973,69 +2338,21 @@
     const photoRow = `<input id="crewPhoto" type="file" accept="image/*" style="display:none" />
       <div id="crewPhotoStatus" class="r-sub" style="margin:0 4px 12px"></div>`;
 
-    // A wedding guest sees the hosts and a headcount, never the full list.
-    if (isWedding() && !isHost()) {
-      const t = tally("wrsvp", "attend");
-      let people = 0;
-      Object.entries(t).forEach(([choice, voters]) => {
-        if (choice.startsWith("yes")) people += voters.length * (parseInt(choice.split(":")[1], 10) || 1);
-      });
-      const hosts = (TRIP.travelers || []).filter((x) => (TRIP.hosts || []).includes(x.id));
-      s.innerHTML = `
-        <div class="section-title">Who's who</div>
-        <div class="section-sub">The people putting this on, and how the headcount is shaping up.</div>
-        ${hosts.length ? `<div class="pair-card">
-          <div class="pair-name">Your hosts</div>
-          ${hosts.map((h) => `<div class="person">${avatarHTML(h, 52, 17)}
-            <div class="p-info"><div class="p-name">${esc(h.name)}</div></div></div>`).join("")}
-        </div>` : ""}
-        <div class="card">
-          <h3>🥂 ${people ? people + " coming so far" : "No RSVPs yet"}</h3>
-          <p class="section-sub" style="margin:4px 0 0">The full guest list stays with the hosts.</p>
-        </div>
-        ${me ? `<div class="card">
-          <h3>You</h3>
-          <div class="person" style="border:none;padding-top:6px">${avatarHTML(me, 52, 17)}
-            <div class="p-info"><div class="p-name">${esc(me.name)}<span class="badge-you">YOU</span></div>
-              <div class="p-sub"><label class="tl-map" for="crewPhoto" style="cursor:pointer">📷 ${me.photo ? "Change photo" : "Add your photo"}</label></div></div>
-          </div>
-        </div>` : `<div class="card"><h3>Tell us who you are</h3>
-          <p class="section-sub" style="margin:4px 0 12px">So your RSVP is tagged to you.</p>
-          <button class="btn primary" id="crewWho" style="width:100%">That's me</button></div>`}
-        ${photoRow}`;
-      const cw = $("#crewWho"); if (cw) cw.addEventListener("click", openWho);
-      bindCrewPhoto();
-      return;
-    }
 
-    const wed = isWedding();
-    const rsvp = tally("wrsvp", "attend");
-    const rsvpFor = (id) => {
-      const hit = Object.entries(rsvp).find(([, voters]) => voters.includes(id));
-      if (!hit) return "";
-      if (hit[0] === "no") return "Can't make it";
-      const n = parseInt(hit[0].split(":")[1], 10) || 1;
-      return `Coming, party of ${n}`;
-    };
     s.innerHTML = `
-      <div class="section-title">${wed ? "Guest list" : "The crew"}</div>
-      <div class="section-sub">${(TRIP.travelers || []).length} ${wed ? "on the list. Only hosts see this." : 'travelers. Tap "Who are you?" up top to tag yourself, then add a photo.'}</div>
+      <div class="section-title">The crew</div>
+      <div class="section-sub">${(TRIP.travelers || []).length} travelers. Tap "Who are you?" up top to tag yourself, then add a photo.</div>
       <div class="pair-card">
         ${(TRIP.travelers || []).map((t) => `<div class="person">
           ${avatarHTML(t, 52, 17)}
-          <div class="p-info"><div class="p-name">${esc(t.name)}${state.me === t.id ? '<span class="badge-you">YOU</span>' : ""}${wed && (TRIP.hosts || []).includes(t.id) ? ' <span class="pill any">Host</span>' : ""}</div>
-            ${wed && rsvpFor(t.id) ? `<div class="p-sub">${esc(rsvpFor(t.id))}</div>` : ""}
-            ${wed && isHost() ? `<div class="p-sub" style="margin-top:4px">Invitation covers
-              <select data-allow="${t.id}" style="padding:3px 6px;border:1px solid var(--line);border-radius:6px;font-size:12px">
-                ${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}" ${allowanceFor(t.id) === n ? "selected" : ""}>${n}</option>`).join("")}
-              </select></div>` : ""}
+          <div class="p-info"><div class="p-name">${esc(t.name)}${state.me === t.id ? '<span class="badge-you">YOU</span>' : ""}${(TRIP.hosts || []).includes(t.id) ? ' <span class="pill any">Organiser</span>' : ""}</div>
             ${state.me === t.id ? `<div class="p-sub"><label class="tl-map" for="crewPhoto" style="cursor:pointer">📷 ${t.photo ? "Change photo" : "Add your photo"}</label></div>` : ""}</div>
         </div>`).join("")}
       </div>
       ${photoRow}
       <div class="card">
         <h3>📍 Invite someone</h3>
-        <p class="section-sub" style="margin:4px 0 0">Share the code <b>${esc(TRIP.code)}</b> or copy the link from Home.${wed ? " Guests just type their name when they open it." : " New joiners pick their name from this list."}</p>
+        <p class="section-sub" style="margin:4px 0 0">Share the code <b>${esc(TRIP.code)}</b> or copy the link from Home. New joiners pick their name from this list, or add themselves if they are not on it.</p>
       </div>`;
     s.querySelectorAll("[data-allow]").forEach((sel) => sel.addEventListener("change", async () => {
       const t = (TRIP.travelers || []).find((x) => x.id === sel.dataset.allow);
@@ -3134,7 +2451,7 @@
         <div class="map-legend">
           <span><i class="dot" style="background:var(--vermilion)"></i> Events</span>
           <span><i class="dot" style="background:var(--matcha)"></i> Where we sleep</span>
-          ${isWedding() ? `<span><i class="dot" style="background:var(--gold)"></i> Venue</span>` : ""}
+          ${""}
         </div>
         ${missing.length ? `<div class="card" style="margin-top:14px">
           <h3>📍 ${missing.length} place${missing.length === 1 ? "" : "s"} to look up</h3>
@@ -3199,9 +2516,9 @@
   }
 
   /* =========================================================================
-     GROUPS - split the crew into foursomes, cars, bedrooms, shuttle runs.
-     One idea that covers golf pairings, ski ability groups, wedding
-     shuttles and who sleeps in which room of the house.
+     GROUPS - split the crew into foursomes, cars, bedrooms, dinner tables.
+     One idea that covers golf pairings, ski ability groups and who sleeps in
+     which room of the house.
      ====================================================================== */
   let groupPick = null; // {set, id} waiting for a person to be tapped
   function setsOf() {
@@ -3215,9 +2532,7 @@
     const people = TRIP.travelers || [];
     s.innerHTML = `
       <div class="section-title">Groups</div>
-      <div class="section-sub">${isWedding()
-        ? "Shuttle runs, tables, whatever needs splitting up. Everyone can see where they are."
-        : "Foursomes, cars, bedrooms, teams. Make a set, then tap a group and tap who goes in it."}</div>
+      <div class="section-sub">${"Foursomes, cars, bedrooms, teams. Make a set, then tap a group and tap who goes in it."}</div>
 
       ${sets.map((setName) => {
         const rows = state.groups.filter((g) => g.set_name === setName);
@@ -3257,9 +2572,7 @@
         </div>`;
       }).join("")}
 
-      ${!sets.length ? emptyState("👥", "No groups yet", isWedding()
-        ? "Split guests into shuttle runs or tables, and everyone can see which one they are in."
-        : "Split the crew into foursomes, cars, bedrooms or teams. Pick a starting point below.") : ""}
+      ${!sets.length ? emptyState("👥", "No groups yet", "Split the crew into foursomes, cars, bedrooms or teams. Pick a starting point below.") : ""}
 
       <div class="card">
         <h3>New set</h3>
@@ -3446,32 +2759,8 @@
   }
   function bookingItems() {
     const L = TRIP.links || {};
-    const wed = isWedding();
     const dest = TRIP.destination || "the destination";
-    // Hosts and guests are running two different races on the same calendar.
-    const list = wed && isHost() ? [
-      { id: "hvenue",   by: 300, label: "Lock the venue and the date", note: "Everything else hangs off this. Get the contract signed and the deposit down." },
-      { id: "hblock",   by: 240, label: "Hold the room block", note: `Hotels want a headcount early and release unsold rooms later.${L.deadline ? ` Yours releases ${L.deadline}.` : ""}`, hard: L.deadline },
-      { id: "hsave",    by: 210, label: "Send save the dates", note: "People book flights around this. The trip code and link are on your Home screen." },
-      { id: "hvendors", by: 180, label: "Book the vendors who only do one wedding a day", note: "Photographer, band or DJ, and whoever is feeding everyone. Put them in Day of as you sign them." },
-      { id: "hinvite",  by: 120, label: "Send the invitations", note: `Import the guest list in Settings, then share the link.${L.rsvp_deadline ? ` Ask for answers by ${L.rsvp_deadline}.` : ""}` },
-      { id: "hchase",   by: 60,  label: "Chase the people who have not replied", note: "There are always some. The Host view has a nudge button that opens your share sheet." },
-      { id: "hmeals",   by: 45,  label: "Final headcount and meal counts to catering", note: "Copy the caterer list from the Host view. It totals the meals and lists every dietary note." },
-      { id: "hseating", by: 30,  label: "Build the seating chart", note: "Tables come straight from the yeses in the Seating tab, plus-ones included." },
-      { id: "hrun",     by: 21,  label: "Run of show to the coordinator", note: "Build it in Day of and copy it out as text. Vendors want it about three weeks ahead." },
-      { id: "hpay",     by: 14,  label: "Final payments and tips", note: "Sort the envelopes now so nobody is at an ATM on the day." },
-      { id: "hbags",    by: 10,  label: "Welcome bags, signage, place cards", note: "The last of the physical stuff. Anything printed needs the final seating chart." },
-      { id: "hshuttle", by: 7,   label: "Confirm transport against arrivals", note: "The Flights tab groups everyone into arrival windows, so shuttle times write themselves." },
-    ] : wed ? [
-      { id: "rsvp",     by: 90, label: "RSVP", note: `Tell the hosts if you're coming and how many are in your party.${L.rsvp_deadline ? ` They asked for answers by ${L.rsvp_deadline}.` : ""}`, hard: L.rsvp_deadline },
-      { id: "rooms",    by: 75, label: "Book your room", note: `Group rates are held for a limited time, then the block releases.${L.deadline ? ` Book by ${L.deadline}.` : ""}`, hard: L.deadline },
-      { id: "flights",  by: 90, label: "Book flights", note: `Fares to ${dest} climb as the date gets close, and everyone booking at once makes it worse.` },
-      { id: "outfits",  by: 30, label: "Sort out what you're wearing", note: "Check the dress code on each event in the Plan tab. Alterations take a couple of weeks." },
-      { id: "gift",     by: 21, label: "Gift or registry", note: "Easier now than in the airport. Shipping to the couple beats carrying it." },
-      { id: "docs",     by: 30, label: "Passport and any visa", note: "Passports should be valid six months past your return date." },
-      { id: "transfer", by: 10, label: "Airport transfer", note: "Check the Flights tab for the shuttle windows, or arrange a ride." },
-      { id: "checkin",  by: 1,  label: "Check in for your flight", note: "24 hours before. Grab a seat while there are still good ones." },
-    ] : [
+    const list = [
       { id: "flights",  by: 120, label: "Book flights", note: `Fares to ${dest} are usually best two to four months out, and a group booking together needs the seats.` },
       { id: "lodging",  by: 110, label: "Lock in where you sleep", note: "The good places for a group go first. Settle the vote in Stays, then book." },
       ...(BOOKING_BY_TYPE[tripType()] || BOOKING_BY_TYPE.general),
@@ -3597,12 +2886,11 @@
   /* =========================================================================
      DECISIONS
      ====================================================================== */
-  /* A vote that cannot grow is a dead end when the whole point is "we have not
-     decided". On a trip anyone can put a candidate up; on a wedding the
-     questions belong to the couple, so only they can. */
-  const canAddOption = () => (isWedding() ? isHost() : true) && !!state.me;
-  /* Whoever asked it can reword it. So can a host, which on a group trip is
-     everyone, and which matters for the questions the app seeded itself with
+  /* A vote that cannot grow is a dead end when the whole point is "we have
+     not decided", so anyone on the trip can put a candidate up. */
+  const canAddOption = () => !!state.me;
+  /* Whoever asked it can reword it, and so can anyone else, which matters for
+     the questions the app seeded itself with
      since those have no author to claim them. */
   const canEditDecision = (d) => !!state.me && (isHost() || d.author === state.me);
   let decEditing = null;
@@ -3987,10 +3275,10 @@
     TRIP.hosts = hosts;
     renderAll();
   }
-  /* Two ways a group trip ends up with nobody minding the dates: it was made
-     before the app asked, so the list is empty, or it used to be a wedding, so
-     the list is literally everybody. Both mean one stray tap moves the trip
-     for all of you, and both are the same tap to fix. */
+  /* Two ways a trip ends up with nobody really minding the dates: it was made
+     before the app asked, so the list is empty, or the list is everybody.
+     Both mean one stray tap moves the trip for all of you, and both are the
+     same tap to fix. */
   const everyoneIsOrganiser = () => {
     const heads = (TRIP.travelers || []).length;
     return heads > 2 && organisers().length >= heads;
@@ -4004,7 +3292,6 @@
     return organisers().length > 0 && !organisers().some((id) => ids.has(id));
   };
   function organiserCard() {
-    if (isWedding()) return "";
     const loose = everyoneIsOrganiser();
     const gone = organiserMissing();
     if (organisers().length && !loose && !gone) return "";
@@ -4072,7 +3359,7 @@
     const s = $("#screen-decisions");
     s.innerHTML = `
       <div class="section-title">Votes</div>
-      <div class="section-sub">${isWedding() ? "Questions from the hosts. Tap your pick, tallies update live." : "Open questions for the group. Tap your pick, tallies update live. Anyone can add one."}</div>
+      <div class="section-sub">${"Open questions for the group. Tap your pick, tallies update live. Anyone can add one."}</div>
       ${organiserCard()}
       ${availCard()}
       ${!state.me ? `<div class="card" style="border-color:var(--sakura-deep);background:#fdf3f5"><b>Tag yourself first</b>. Tap "Who are you?" up top. <button class="btn primary" id="decWho" style="margin-top:10px;width:100%">Set who I am</button></div>` : ""}
@@ -4316,100 +3603,6 @@
   }
   function renderStays() {
     const s = $("#screen-stays");
-    if (isWedding()) {
-      const L = TRIP.links || {};
-      const blocks = state.stayOptions.filter((o) => o.kind === "block");
-      const myBlock = myVote("block", "staying");
-      const booked = state.stayOptions.filter((o) => o.booked);
-      s.innerHTML = `
-        <div class="section-title">Venue and rooms</div>
-        <div class="section-sub">Where it all happens, and where to sleep.</div>
-
-        ${L.venue_name ? `<div class="card ai-card">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span class="pill" style="background:rgba(255,255,255,.16);color:#f6f1e8">💒 The venue</span></div>
-          <h3 style="margin:0 0 4px">${esc(L.venue_name)}</h3>
-          ${L.venue_address ? `<div class="section-sub" style="margin:0 0 10px">${esc(L.venue_address)}</div>` : ""}
-          <div style="display:flex;gap:14px;flex-wrap:wrap">
-            <a class="tl-map" style="color:var(--gold-soft)" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(L.venue_name + " " + (L.venue_address || TRIP.destination || ""))}" target="_blank" rel="noopener">📍 Map</a>
-            ${L.venue_link ? `<a class="tl-map" style="color:var(--gold-soft)" href="${esc(L.venue_link)}" target="_blank" rel="noopener">🔗 Venue site</a>` : ""}
-          </div>
-        </div>` : (isHost() ? emptyState("💒", "No venue posted yet", "Add the venue in <b>More → Settings</b> and guests will see it here with a map.") : "")}
-
-        <div class="section-title" style="font-size:17px;margin-top:22px">Room blocks</div>
-        <div class="section-sub">${blocks.length ? "Reserved at group rates. Book whichever suits you, then tap <b>I'm staying here</b> so the hosts can plan shuttles." : ""}</div>
-        ${blocks.length ? blocks.map((b) => {
-          const staying = myBlock === b.id;
-          const others = (tally("block", "staying")[b.id] || []);
-          return `<div class="card" style="${staying ? "border-color:var(--matcha)" : ""}">
-            <div style="display:flex;align-items:flex-start;gap:10px">
-              <div style="flex:1;min-width:0">
-                <h3 style="margin:0 0 2px">${esc(b.name)}</h3>
-                <div class="stay-opt-tag">${esc(b.rate || "Group rate")}${b.deadline ? ` · book by ${esc(b.deadline)}` : ""}</div>
-                ${b.address ? `<div class="r-sub" style="margin-top:4px">${esc(b.address)}</div>` : ""}
-                ${b.note ? `<div class="stay-opt-note">${esc(b.note)}</div>` : ""}
-              </div>
-            </div>
-            ${others.length ? `<div class="tally" style="margin-top:8px">${voterChips(others)}<span class="tally-n">${others.length} staying here</span></div>` : ""}
-            <div class="btn-row" style="margin-top:12px">
-              ${b.link ? `<a class="btn primary" href="${esc(b.link)}" target="_blank" rel="noopener" style="flex:2;text-align:center;text-decoration:none">Book a room</a>` : ""}
-              <button class="btn ${staying ? "primary" : "ghost"}" data-block="${b.id}" style="flex:1">${staying ? "✓ You're here" : "I'm staying here"}</button>
-            </div>
-            ${isHost() ? `<div style="text-align:right;margin-top:8px"><span class="tl-map" style="color:var(--vermilion);cursor:pointer" data-blockdel="${b.id}">Remove</span></div>` : ""}
-          </div>`;
-        }).join("") : (L.roomblock ? `<div class="card">
-          <h3>🏨 Room block</h3>
-          <p class="section-sub" style="margin:4px 0 12px">Reserved at group rates${L.deadline ? `, <b>book by ${esc(L.deadline)}</b>` : ""}.</p>
-          <a class="btn primary" href="${esc(L.roomblock)}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Book a room</a>
-        </div>` : emptyState("🏨", "No room blocks yet", isHost()
-            ? "Add each hotel you've blocked rooms at, with the rate and booking deadline. Guests book from here and tell you where they're staying."
-            : "The hosts haven't posted where to stay yet. Once they do, you'll get booking links and deadlines right here."))}
-
-        ${isHost() ? `<div id="blockForm"></div>
-          <button class="btn ghost" id="addBlock" style="width:100%;margin-bottom:18px">＋ Add a room block</button>` : ""}
-
-        ${booked.length ? `<div class="section-title" style="font-size:17px;margin-top:22px">Already booked</div>` +
-          booked.map((o) => bookedCard(o, stopById(o.stop).label)).join("") : ""}
-        ${isHost() ? `<div id="wedBookedForm"></div>
-          <button class="btn ghost" id="wedAddBooked" style="width:100%">✓ Add a place that's already booked</button>` : ""}
-
-        ${(TRIP.stops || []).map((st) => {
-          const hoods = state.guides.filter((g) => g.kind === "hood" && g.stop === st.id);
-          return hoods.length ? `<div style="margin-top:24px">
-            <div class="section-title" style="font-size:17px">Booking your own?</div>
-            <div class="section-sub">Neighborhoods around ${esc(st.label)}.</div>
-            <div class="hood-scroll">${hoods.map((n) => `<div class="hood-card">
-              <div class="hood-name">${esc(n.emoji || "📍")} ${esc(n.title)}</div>
-              <div class="hood-tags">${(n.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-              <div class="hood-blurb">${esc(n.body)}</div>
-              ${n.base ? `<div class="hood-base">🛏️ ${esc(n.base)}</div>` : ""}
-            </div>`).join("")}</div>
-          </div>` : "";
-        }).join("")}`;
-
-      s.querySelectorAll("[data-block]").forEach((b) => b.addEventListener("click", () => setVote("block", "staying", b.dataset.block)));
-      s.querySelectorAll("[data-blockdel]").forEach((b) => b.addEventListener("click", async () => {
-        const id = b.dataset.blockdel;
-        state.stayOptions = state.stayOptions.filter((x) => x.id !== id); renderStays();
-        await Backend.remove("stay_options", id);
-      }));
-      const ab = $("#addBlock"); if (ab) ab.addEventListener("click", () => openBlockForm("#blockForm"));
-      const wab = $("#wedAddBooked");
-      if (wab) wab.addEventListener("click", () => openBookedForm((TRIP.stops || [{ id: "" }])[0].id, "#wedBookedForm"));
-      s.querySelectorAll("[data-unbook]").forEach((b) => b.addEventListener("click", async () => {
-        const id = b.dataset.unbook;
-        state.stayOptions = state.stayOptions.filter((x) => x.id !== id); renderStays();
-        await Backend.remove("stay_options", id);
-      }));
-    // An open form is part of the screen's state, so bring it back.
-    if (stayForm) {
-      try {
-        if (stayForm.kind === "propose") openProposeStay(stayForm.stop, true);
-        else if (stayForm.kind === "booked") openBookedForm(stayForm.stop, stayForm.container || "#proposeForm", true);
-        else if (stayForm.kind === "block") openBlockForm(stayForm.container || "#blockForm", true);
-      } catch (e) { console.warn("reopen form", e); }
-    }
-      return;
-    }
     s.innerHTML = `
       <div class="section-title">Where we sleep</div>
       <div class="section-sub">Everyone submits up to ${MAX_STAY} places per stop, then the group votes.</div>
@@ -4564,40 +3757,13 @@
         <div class="check-cat" style="margin:8px 0 8px">🛬 Arrival</div>${fields("fa", "arrive")}
         <div class="check-cat" style="margin:18px 0 8px">🛫 Departure</div>${fields("fd", "depart")}
       </div>`}
-      <div class="section-title" style="font-size:16px">🛬 Arrivals${isWedding() ? " · shuttle windows" : ""}</div>
-      ${isWedding() ? shuttleBoard(arr, flightRow) : `<div class="card">${arr.length ? arr.map(flightRow).join("") : emptyState("🛬", "No arrivals yet", "Add yours above. Once a few people do, everyone can see who lands when and share rides in.")}</div>`}
-      <div class="section-title" style="font-size:16px">🛫 Departures${isWedding() ? " · shuttle windows" : ""}</div>
-      ${isWedding() ? shuttleBoard(dep, flightRow) : `<div class="card">${dep.length ? dep.map(flightRow).join("") : emptyState("🛫", "No departures yet", "Add yours above so the group knows who leaves when.")}</div>`}`;
+      <div class="section-title" style="font-size:16px">🛬 Arrivals${""}</div>
+      ${`<div class="card">${arr.length ? arr.map(flightRow).join("") : emptyState("🛬", "No arrivals yet", "Add yours above. Once a few people do, everyone can see who lands when and share rides in.")}</div>`}
+      <div class="section-title" style="font-size:16px">🛫 Departures${""}</div>
+      ${`<div class="card">${dep.length ? dep.map(flightRow).join("") : emptyState("🛫", "No departures yet", "Add yours above so the group knows who leaves when.")}</div>`}`;
     const w = $("#flWho"); if (w) w.addEventListener("click", openWho);
     const fa = $("#faSave"); if (fa) fa.addEventListener("click", () => saveFlight("arrive"));
     const fd = $("#fdSave"); if (fd) fd.addEventListener("click", () => saveFlight("depart"));
-  }
-  // Wedding: group flights by date, then 3-hour windows - shuttle groups assemble themselves.
-  function shuttleBoard(list, flightRow) {
-    if (!list.length) return emptyState("✈️", "No flights entered yet", "As guests add their flights, they group into arrival windows here so you can plan shuttles.");
-    const byDate = {};
-    list.forEach((f) => { const d = f.date || "TBD"; (byDate[d] = byDate[d] || []).push(f); });
-    return Object.keys(byDate).sort().map((d) => {
-      const buckets = {};
-      byDate[d].forEach((f) => {
-        const h = f.time ? parseInt(f.time.slice(0, 2), 10) : NaN;
-        const key = Number.isNaN(h) ? "zz" : String(Math.floor(h / 3) * 3).padStart(2, "0");
-        (buckets[key] = buckets[key] || []).push(f);
-      });
-      const dh = d === "TBD" ? "Date TBD" : `${fmtDate(d).wd} ${fmtDate(d).mon} ${fmtDate(d).day}`;
-      return `<div class="card">
-        <h3 style="margin-bottom:2px">${dh}</h3>
-        ${Object.keys(buckets).sort().map((k) => {
-          const rows = buckets[k];
-          const label = k === "zz" ? "Time TBD" : `${k}:00–${String(+k + 3).padStart(2, "0")}:00`;
-          const airports = [...new Set(rows.map((f) => f.airport).filter(Boolean))].join("/");
-          return `<div style="margin-top:12px">
-            <div class="when-chip" style="display:inline-block">${label}${airports ? " · " + esc(airports) : ""} · ${rows.length}</div>
-            ${rows.map(flightRow).join("")}
-          </div>`;
-        }).join("")}
-      </div>`;
-    }).join("");
   }
   async function saveFlight(dir) {
     if (!state.me) { openWho(); return; }
@@ -4610,313 +3776,6 @@
     state.flights.push(row);
     renderFlights();
     await Backend.upsertFlight(row);
-  }
-
-  /* =========================================================================
-     SEATING - tables built from who actually said yes, plus-ones included.
-     Rides on the groups table under a reserved set name, so no new schema.
-     ====================================================================== */
-  const SEAT_SET = "__seating";
-  let seatPick = null;
-  /* Every seat that RSVP'd yes, as {key, name, meal, diet, host}. The key is
-     voter id plus seat index, because a plus-one is not a traveler. */
-  function allSeats() {
-    const out = [];
-    const t = tally("wrsvp", "attend");
-    Object.entries(t).forEach(([choice, voters]) => {
-      if (!String(choice).startsWith("yes")) return;
-      const claimed = parseInt(String(choice).split(":")[1], 10) || 1;
-      voters.forEach((v) => {
-        const who = byId(v) || { name: "Guest" };
-        const party = partyOf(v);
-        for (let i = 0; i < claimed; i++) {
-          const seat = party[i] || {};
-          out.push({
-            key: `${v}#${i}`,
-            name: seat.name || (i === 0 ? who.name : `Guest of ${who.name.split(" ")[0]}`),
-            meal: seat.meal || "", diet: seat.diet || "", host: v,
-          });
-        }
-      });
-    });
-    return out;
-  }
-  const seatTables = () => state.groups.filter((g) => g.set_name === SEAT_SET)
-    .slice().sort((a, b) => (a.sort || 0) - (b.sort || 0));
-  function renderSeating() {
-    const s = $("#screen-seating");
-    if (!isWedding() || !isHost()) {
-      s.innerHTML = `<div class="section-title">Seating</div>${emptyState("🪑", "Hosts only", "The table plan is yours to build. Guests will see their own table on the Home screen once you place them.")}`;
-      return;
-    }
-    const seats = allSeats();
-    const tables = seatTables();
-    const placed = new Set(tables.flatMap((g) => g.members || []));
-    const byKey = {}; seats.forEach((x) => byKey[x.key] = x);
-    const spare = seats.filter((x) => !placed.has(x.key));
-    // a seat can linger on a table after someone lowers their party size
-    const stale = [...placed].filter((k) => !byKey[k]).length;
-    const chip = (x, action) => `<span class="split-chip" data-${action}="${esc(x.key)}">${esc(x.name)}${x.meal ? ` · ${esc(x.meal)}` : ""}${action === "seatrm" ? " ✕" : ""}</span>`;
-    s.innerHTML = `
-      <div class="section-title">Seating</div>
-      <div class="section-sub">${seats.length} ${seats.length === 1 ? "seat" : "seats"} from the yeses, plus-ones included. ${placed.size ? `${Math.min(placed.size, seats.length)} placed.` : "None placed yet."}</div>
-
-      ${!seats.length ? emptyState("🪑", "Nobody has said yes yet", "Tables build themselves from the RSVPs. Once guests accept, every seat including plus-ones shows up here to be placed.") : ""}
-
-      ${tables.map((g) => {
-        const mem = (g.members || []).filter((k) => byKey[k]);
-        const picking = seatPick === g.id;
-        const meals = {}; mem.forEach((k) => { const m = byKey[k].meal; if (m) meals[m] = (meals[m] || 0) + 1; });
-        const diets = mem.filter((k) => byKey[k].diet);
-        const cap = parseInt(g.note, 10) || 0;
-        return `<div class="card" style="${picking ? "border-color:var(--ai)" : ""}">
-          <div style="display:flex;align-items:center;gap:8px">
-            <h3 style="margin:0;flex:1">${esc(g.label)}</h3>
-            <span class="r-sub" style="font-size:11.5px">${mem.length}${cap ? ` / ${cap}` : ""}</span>
-            <button class="btn danger" data-tabledel="${esc(g.id)}">✕</button>
-          </div>
-          ${cap && mem.length > cap ? `<div class="r-sub" style="color:var(--vermilion);margin-top:4px">${mem.length - cap} over the ${cap} seats at this table</div>` : ""}
-          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px">
-            ${mem.length ? mem.map((k) => chip(byKey[k], "seatrm")).join("") : `<span class="r-sub">Empty.</span>`}
-          </div>
-          ${Object.keys(meals).length ? `<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px">
-            ${Object.entries(meals).map(([m, n]) => `<span class="when-chip">${esc(m)}: <b>${n}</b></span>`).join("")}</div>` : ""}
-          ${diets.length ? `<div class="r-sub" style="margin-top:8px">⚠️ ${diets.map((k) => esc(byKey[k].name + ": " + byKey[k].diet)).join(" · ")}</div>` : ""}
-          <button class="btn ghost" data-tablepick="${esc(g.id)}" style="width:100%;margin-top:12px">${picking ? "Done" : "＋ Seat someone here"}</button>
-          ${picking ? `<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px">
-            ${spare.length ? spare.map((x) => chip(x, "seatadd")).join("") : `<span class="r-sub">Everyone has a seat.</span>`}
-          </div>` : ""}
-        </div>`;
-      }).join("")}
-
-      ${seats.length ? `<div class="card">
-        <h3>＋ Add a table</h3>
-        <div class="expense-add">
-          <div style="display:flex;gap:8px">
-            <input id="tblName" placeholder="Table ${tables.length + 1}" style="flex:2" />
-            <input id="tblCap" type="number" inputmode="numeric" placeholder="Seats" style="flex:1" />
-          </div>
-          <button class="btn primary" id="tblAdd">Add table</button>
-        </div>
-        <div id="tblMsg" class="r-sub" style="margin-top:8px"></div>
-      </div>` : ""}
-
-      ${spare.length ? `<div class="card" style="border-color:var(--sakura-deep)">
-        <h3>Not seated yet (${spare.length})</h3>
-        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px">${spare.map((x) => `<span class="split-chip">${esc(x.name)}</span>`).join("")}</div>
-      </div>` : (seats.length && tables.length ? `<div class="card" style="border-color:var(--matcha)">
-        <h3>✓ Everyone has a seat</h3>
-        <p class="section-sub" style="margin:6px 0 0">All ${seats.length} seats are placed${stale ? `. ${stale} old placement${stale === 1 ? " was" : "s were"} dropped when party sizes changed` : ""}.</p>
-      </div>` : "")}
-
-      ${tables.length ? `<button class="btn ghost" id="seatCopy" style="width:100%">Copy the seating chart</button>
-      <div id="seatMsg" class="r-sub" style="margin-top:8px;text-align:center"></div>` : ""}`;
-    const ta = $("#tblAdd"); if (ta) ta.addEventListener("click", addTable);
-    s.querySelectorAll("[data-tablepick]").forEach((b) => b.addEventListener("click", () => {
-      seatPick = seatPick === b.dataset.tablepick ? null : b.dataset.tablepick; renderSeating();
-    }));
-    s.querySelectorAll("[data-tabledel]").forEach((b) => b.addEventListener("click", async () => {
-      state.groups = state.groups.filter((g) => String(g.id) !== String(b.dataset.tabledel));
-      seatPick = null; renderSeating();
-      await Backend.remove("groups", b.dataset.tabledel);
-    }));
-    s.querySelectorAll("[data-seatadd]").forEach((b) => b.addEventListener("click", () => moveSeat(seatPick, b.dataset.seatadd, true)));
-    s.querySelectorAll("[data-seatrm]").forEach((b) => b.addEventListener("click", () => {
-      const g = seatTables().find((x) => (x.members || []).includes(b.dataset.seatrm));
-      if (g) moveSeat(g.id, b.dataset.seatrm, false);
-    }));
-    const sc = $("#seatCopy"); if (sc) sc.addEventListener("click", () => {
-      navigator.clipboard?.writeText(seatingText())
-        .then(() => { $("#seatMsg").textContent = "Copied. Send it to the venue."; })
-        .catch(() => { $("#seatMsg").textContent = "Couldn't copy on this device."; });
-    });
-  }
-  async function addTable() {
-    const label = ($("#tblName").value.trim() || `Table ${seatTables().length + 1}`).slice(0, 60);
-    const cap = $("#tblCap").value.trim();
-    const row = await Backend.insert("groups", { trip: TRIP_CODE, set_name: SEAT_SET, label, members: [], note: cap, sort: seatTables().length });
-    if (!row) { $("#tblMsg").textContent = "Couldn't add it. Has the groups table been added in Supabase?"; return; }
-    state.groups.push(row);
-    renderSeating();
-  }
-  async function moveSeat(tableId, seatKey, add) {
-    const g = state.groups.find((x) => String(x.id) === String(tableId));
-    if (!g) return;
-    // a seat belongs to one table, so clear it from any other first
-    if (add) seatTables().forEach((o) => { if (o !== g) o.members = (o.members || []).filter((k) => k !== seatKey); });
-    g.members = add ? [...new Set([...(g.members || []), seatKey])] : (g.members || []).filter((k) => k !== seatKey);
-    renderSeating();
-    await Backend.update("groups", g.id, { members: g.members });
-    if (add) for (const o of seatTables()) if (o !== g) await Backend.update("groups", o.id, { members: o.members });
-  }
-  function seatingText() {
-    const seats = {}; allSeats().forEach((x) => seats[x.key] = x);
-    const lines = [`${TRIP.name} - seating`, ""];
-    seatTables().forEach((g) => {
-      const mem = (g.members || []).filter((k) => seats[k]);
-      lines.push(`${g.label} (${mem.length})`);
-      mem.forEach((k) => lines.push(`  ${seats[k].name}${seats[k].meal ? " - " + seats[k].meal : ""}${seats[k].diet ? " (" + seats[k].diet + ")" : ""}`));
-      lines.push("");
-    });
-    return lines.join("\n");
-  }
-  /* A guest only needs one line: which table they are at. */
-  function myTable() {
-    const mine = seatTables().find((g) => (g.members || []).some((k) => String(k).split("#")[0] === state.me));
-    return mine ? mine.label : "";
-  }
-
-  /* =========================================================================
-     DAY OF - the run of show and the vendor list. Hosts only: this is the
-     couple's working document, not something guests should be reading.
-     ====================================================================== */
-  const opsOf = (kind) => state.ops.filter((o) => o.kind === kind)
-    .slice().sort((a, b) => (a.kind === "run" ? String(a.time || "~").localeCompare(String(b.time || "~")) : (a.sort || 0) - (b.sort || 0)));
-  const VENDOR_ROLES = ["Coordinator", "Venue", "Photographer", "Videographer", "Florist", "Band or DJ", "Catering", "Cake", "Hair", "Makeup", "Transport", "Officiant", "Rentals", "Other"];
-  /* A first draft beats a blank page, and every wedding runs roughly this shape. */
-  const RUN_TEMPLATE = [
-    { time: "09:00", label: "Hair and makeup starts", who: "Bridal party" },
-    { time: "12:00", label: "Lunch delivered", who: "Everyone getting ready" },
-    { time: "13:30", label: "Photographer arrives", who: "" },
-    { time: "14:00", label: "Getting-ready photos", who: "" },
-    { time: "15:00", label: "First look", who: "Couple" },
-    { time: "15:30", label: "Wedding party photos", who: "" },
-    { time: "16:00", label: "Guests arrive, music starts", who: "Ushers" },
-    { time: "16:30", label: "Ceremony", who: "" },
-    { time: "17:00", label: "Cocktail hour", who: "" },
-    { time: "17:15", label: "Family photos", who: "See the shot list" },
-    { time: "18:15", label: "Guests seated for dinner", who: "" },
-    { time: "18:30", label: "Entrances and first dance", who: "" },
-    { time: "19:00", label: "Dinner served", who: "Catering" },
-    { time: "19:45", label: "Toasts", who: "" },
-    { time: "20:30", label: "Cake and dancing", who: "" },
-    { time: "23:00", label: "Last song and send-off", who: "" },
-  ];
-  function renderDayOf() {
-    const s = $("#screen-dayof");
-    if (!isWedding()) {
-      s.innerHTML = `<div class="section-title">Day of</div>${emptyState("⏱️", "Wedding trips only", "This is the run of show and vendor list for a wedding. Switch the trip to wedding mode in Settings to use it.")}`;
-      return;
-    }
-    if (!isHost()) {
-      s.innerHTML = `<div class="section-title">Day of</div>${emptyState("⏱️", "Hosts only", "This is the couple's working timeline for the day, with vendor phone numbers. Your schedule is on the Plan tab.")}`;
-      return;
-    }
-    const run = opsOf("run"), vendors = opsOf("vendor");
-    s.innerHTML = `
-      <div class="section-title">Day of</div>
-      <div class="section-sub">Your run of show and everyone you need to call. Guests never see this.</div>
-
-      <div class="card">
-        <h3>⏱️ Run of show</h3>
-        ${run.length ? `<div style="margin-top:10px">${run.map((r) => `<div class="row">
-          <span class="when-chip" style="min-width:58px;text-align:center">${esc(r.time || "TBD")}</span>
-          <div class="r-main"><div class="r-title">${esc(r.label)}</div>
-            ${r.who || r.note ? `<div class="r-sub">${esc([r.who, r.note].filter(Boolean).join(" · "))}</div>` : ""}</div>
-          <button class="btn danger" data-opdel="${esc(r.id)}">✕</button>
-        </div>`).join("")}</div>`
-        : `<p class="section-sub" style="margin:6px 0 12px">Nothing yet. Start from the usual shape and change what does not fit, or add your own below.</p>
-           <button class="btn primary" id="runSeed" style="width:100%">Start from a typical day</button>`}
-      </div>
-
-      <div class="card">
-        <h3>＋ Add to the run of show</h3>
-        <div class="expense-add">
-          <div style="display:flex;gap:8px">
-            <input id="runTime" type="time" style="flex:1" />
-            <input id="runLabel" placeholder="What happens" style="flex:2" />
-          </div>
-          <input id="runWho" placeholder="Who it involves (optional)" />
-          <input id="runNote" placeholder="Note (optional)" />
-          <button class="btn primary" id="runAdd">Add</button>
-        </div>
-        <div id="runMsg" class="r-sub" style="margin-top:8px"></div>
-      </div>
-
-      <div class="section-title" style="margin-top:22px">Vendors</div>
-      <div class="section-sub">Tap a number to call it.</div>
-      ${vendors.length ? vendors.map((v) => `<div class="card">
-        <div style="display:flex;align-items:flex-start;gap:10px">
-          <div style="flex:1;min-width:0">
-            <div class="r-title">${esc(v.who || v.label)}</div>
-            <div class="r-sub">${esc(v.label)}${v.note ? " · " + esc(v.note) : ""}</div>
-            ${v.phone ? `<a class="tl-map" href="tel:${esc(String(v.phone).replace(/[^0-9+]/g, ""))}" style="margin-top:6px">📞 ${esc(v.phone)}</a>` : ""}
-          </div>
-          <button class="btn danger" data-opdel="${esc(v.id)}">✕</button>
-        </div>
-      </div>`).join("") : emptyState("📇", "No vendors yet", "Add the coordinator, photographer, and anyone else you would have to call in a hurry.")}
-
-      <div class="card">
-        <h3>＋ Add a vendor</h3>
-        <div class="expense-add">
-          <select id="venRole">${VENDOR_ROLES.map((r) => `<option>${r}</option>`).join("")}</select>
-          <input id="venName" placeholder="Name or company" />
-          <input id="venPhone" type="tel" inputmode="tel" placeholder="Phone" />
-          <input id="venNote" placeholder="Note (arrival time, what they need)" />
-          <button class="btn primary" id="venAdd">Add vendor</button>
-        </div>
-        <div id="venMsg" class="r-sub" style="margin-top:8px"></div>
-      </div>
-
-      ${run.length || vendors.length ? `<button class="btn ghost" id="opsCopy" style="width:100%">Copy the whole day as text</button>
-      <div id="opsMsg" class="r-sub" style="margin-top:8px;text-align:center"></div>` : ""}`;
-    const seed = $("#runSeed"); if (seed) seed.addEventListener("click", seedRunOfShow);
-    $("#runAdd").addEventListener("click", addRunItem);
-    $("#venAdd").addEventListener("click", addVendor);
-    const cp = $("#opsCopy"); if (cp) cp.addEventListener("click", () => {
-      navigator.clipboard?.writeText(dayOfText())
-        .then(() => { $("#opsMsg").textContent = "Copied. Paste it to the coordinator."; })
-        .catch(() => { $("#opsMsg").textContent = "Couldn't copy on this device."; });
-    });
-    s.querySelectorAll("[data-opdel]").forEach((b) => b.addEventListener("click", async () => {
-      state.ops = state.ops.filter((o) => String(o.id) !== String(b.dataset.opdel));
-      renderDayOf();
-      await Backend.remove("wedding_ops", b.dataset.opdel);
-    }));
-  }
-  async function seedRunOfShow() {
-    const btn = $("#runSeed"); if (btn) { btn.disabled = true; btn.textContent = "Building…"; }
-    for (let i = 0; i < RUN_TEMPLATE.length; i++) {
-      const t = RUN_TEMPLATE[i];
-      const row = await Backend.insert("wedding_ops", { trip: TRIP_CODE, kind: "run", time: t.time, label: t.label, who: t.who, phone: "", note: "", sort: i });
-      if (row) state.ops.push(row);
-      else { const m = $("#runMsg"); if (m) m.textContent = "Couldn't save. Has the wedding_ops table been added in Supabase?"; break; }
-    }
-    renderDayOf();
-  }
-  async function addRunItem() {
-    const label = $("#runLabel").value.trim();
-    if (!label) { $("#runMsg").textContent = "Say what happens."; return; }
-    const row = await Backend.insert("wedding_ops", { trip: TRIP_CODE, kind: "run",
-      time: $("#runTime").value, label: label.slice(0, 140), who: $("#runWho").value.trim().slice(0, 120),
-      phone: "", note: $("#runNote").value.trim().slice(0, 200), sort: state.ops.length });
-    if (!row) { $("#runMsg").textContent = "Couldn't save it. Has the wedding_ops table been added in Supabase?"; return; }
-    state.ops.push(row);
-    renderDayOf();
-  }
-  async function addVendor() {
-    const name = $("#venName").value.trim();
-    if (!name) { $("#venMsg").textContent = "Add a name."; return; }
-    const row = await Backend.insert("wedding_ops", { trip: TRIP_CODE, kind: "vendor", time: "",
-      label: $("#venRole").value, who: name.slice(0, 120), phone: $("#venPhone").value.trim().slice(0, 40),
-      note: $("#venNote").value.trim().slice(0, 200), sort: state.ops.length });
-    if (!row) { $("#venMsg").textContent = "Couldn't save it. Has the wedding_ops table been added in Supabase?"; return; }
-    state.ops.push(row);
-    renderDayOf();
-  }
-  function dayOfText() {
-    const lines = [`${TRIP.name} - day of`, ""];
-    const run = opsOf("run"), vendors = opsOf("vendor");
-    if (run.length) {
-      lines.push("RUN OF SHOW");
-      run.forEach((r) => lines.push(`${r.time || "TBD"}  ${r.label}${r.who ? " (" + r.who + ")" : ""}${r.note ? " - " + r.note : ""}`));
-      lines.push("");
-    }
-    if (vendors.length) {
-      lines.push("VENDORS");
-      vendors.forEach((v) => lines.push(`${v.label}: ${v.who}${v.phone ? " - " + v.phone : ""}${v.note ? " - " + v.note : ""}`));
-    }
-    return lines.join("\n");
   }
 
   /* =========================================================================
@@ -5421,35 +4280,185 @@
   /* =========================================================================
      IDEAS
      ====================================================================== */
+  /* ---- The ideas board --------------------------------------------------
+     The trip does not start with a written itinerary any more. It starts with
+     a pile of things people fancy, sorted by what kind of thing they are, and
+     days get filled from that pile when the group is ready.
+
+     The kind lives in ideas.tag, which was free text labelled "Where / when"
+     and never did anything useful. An idea written before today keeps whatever
+     was typed there and shows up under Everything else.
+     ---------------------------------------------------------------------- */
+  const IDEA_KINDS = [
+    { id: "tour",  emoji: "\u26E9\uFE0F", label: "Touring" },
+    { id: "eat",   emoji: "\u{1F35C}",     label: "Eating" },
+    { id: "drink", emoji: "\u{1F376}",     label: "Drinking" },
+    { id: "shop",  emoji: "\u{1F6CD}\uFE0F", label: "Shopping" },
+    { id: "do",    emoji: "\u{1F39F}\uFE0F", label: "Doing" },
+    { id: "chill", emoji: "\u2668\uFE0F",  label: "Chill" },
+  ];
+  const kindOf = (i) => IDEA_KINDS.find((k) => k.id === String(i.tag || "").trim()) || null;
+  let ideaKind = "";          // the filter across the top; "" is everything
+  let ideaNewKind = "tour";   // what the compose box is set to
+  let ideaComposeOpen = false;
+
+  /* How an idea usually arrives now: someone sees a reel of a place and sends
+     the link. So a pasted link is a first-class idea. The URL lives in the
+     note, which means no new column and it also picks up links on ideas that
+     were posted before this existed.
+
+     Each platform has a plain embed URL that needs no key and no script, so
+     the video plays in the app instead of throwing you out to another one.
+     Nothing loads until someone taps Watch: twenty autoloading iframes would
+     cost everybody data and make the board unscrollable. */
+  const VIDEO = [
+    { host: /(^|\.)instagram\.com$/, re: /\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/,
+      label: "Instagram", watch: "reel", emoji: "\u{1F4F8}", ratio: 125,
+      embed: (id) => `https://www.instagram.com/reel/${id}/embed/captioned/` },
+    { host: /(^|\.)tiktok\.com$/, re: /\/video\/(\d+)/,
+      label: "TikTok", watch: "TikTok", emoji: "\u{1F3B5}", ratio: 150,
+      embed: (id) => `https://www.tiktok.com/embed/v2/${id}` },
+    { host: /(^|\.)(youtube\.com|youtu\.be)$/, re: /(?:shorts\/|v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/,
+      label: "YouTube", watch: "video", emoji: "\u{1F3AC}", ratio: 56,
+      embed: (id) => `https://www.youtube.com/embed/${id}` },
+  ];
+  const firstUrl = (s) => (String(s || "").match(/https?:\/\/[^\s<>"']+/) || [null])[0];
+  /* What a link is, if anything. Parsed with the URL parser rather than a
+     regex over the whole string, so "notinstagram.com" is not Instagram. */
+  function linkInfo(text) {
+    const raw = firstUrl(text);
+    if (!raw) return null;
+    let u;
+    try { u = new URL(raw); } catch { return null; }
+    if (!/^https?:$/.test(u.protocol)) return null;
+    for (const v of VIDEO) {
+      if (!v.host.test(u.hostname)) continue;
+      const m = (u.pathname + u.search).match(v.re);
+      if (m) return { url: raw, kind: v, id: m[1], embed: v.embed(m[1]) };
+    }
+    return { url: raw, kind: null, id: "", embed: "" };
+  }
+  // the note minus the bare link, so the link is not printed twice
+  const noteWithoutUrl = (note, url) =>
+    String(note || "").replace(url, "").replace(/\s{2,}/g, " ").trim();
+
+  function linkBlockHTML(i) {
+    const L = linkInfo(i.note);
+    if (!L) return "";
+    if (!L.kind) {
+      return `<div class="i-link"><a href="${esc(L.url)}" target="_blank" rel="noopener">\u{1F517} ${esc(
+        (() => { try { return new URL(L.url).hostname.replace(/^www\./, ""); } catch { return "Open the link"; } })())}</a></div>`;
+    }
+    return `<div class="i-link" data-idvid="${i.id}" data-idsrc="${esc(L.embed)}" data-idratio="${L.kind.ratio}">
+      <button class="btn ghost" data-idplay="${i.id}">▶ Watch the ${esc(L.kind.watch)}</button>
+      <a class="i-link-out" href="${esc(L.url)}" target="_blank" rel="noopener">Open in ${esc(L.kind.label)}</a>
+    </div>`;
+  }
+  function playIdeaVideo(id) {
+    const box = $(`[data-idvid="${id}"]`);
+    if (!box || box.dataset.on) return;
+    box.dataset.on = "1";
+    box.innerHTML = `<div class="i-embed" style="padding-top:${esc(box.dataset.idratio)}%">
+      <iframe src="${esc(box.dataset.idsrc)}" loading="lazy" allowfullscreen allowtransparency
+        scrolling="no" frameborder="0" referrerpolicy="origin-when-cross-origin"
+        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"></iframe></div>`;
+  }
+
+  /* Putting an idea on a day copies it onto that day and leaves the idea in
+     the pool, so the thumbs and who wanted it are not spent by agreeing. */
+  async function ideaOntoDay(ideaId, dayId) {
+    const d = (state.days || []).find((x) => String(x.id) === String(dayId));
+    const idea = (state.ideas || []).find((x) => String(x.id) === String(ideaId));
+    const say = (m) => { const el = $(`[data-idmsg="${ideaId}"]`); if (el) el.textContent = m; };
+    if (!d || !idea) return;
+    if ((d.items || []).some((x) => x.title === idea.title)) { say("Already on " + fmtDate(d.date).wd + " " + fmtDate(d.date).day + "."); return; }
+    const k = kindOf(idea);
+    const before = d.items || [];
+    d.items = [...before, { time: "", type: k ? ({ tour: "sight", eat: "food", drink: "food",
+      shop: "activity", do: "activity", chill: "rest" })[k.id] : "activity",
+      title: idea.title, note: idea.note || "", where: "", dress: "", groupSet: "" }];
+    say("Adding\u2026");
+    const ok = await Backend.update("days", dayId, { items: d.items });
+    if (!ok) { d.items = before; say("Couldn't save that. Check you're online."); return; }
+    const f = fmtDate(d.date);
+    say(`On ${f.wd} ${f.mon} ${f.day}. Set a time on it in the Plan tab.`);
+  }
+
   function renderIdeas() {
     const s = $("#screen-ideas");
     s.innerHTML = `
       <div class="section-title">Ideas board</div>
-      <div class="section-sub">Things nobody's committed to yet. 👍 what you'd want to do; post your own.</div>
-      ${state.ideas.length ? state.ideas.map((i) => {
+      <div class="section-sub">Everything anyone fancies doing, in one pile. 👍 what you'd want, then drop the winners onto a day.</div>
+      ${/* The form is a screen tall and the board is the thing people came to
+             read, so it folds away once there is something to read. Open on an
+             empty board, because then posting is the only thing to do. */
+        ideaComposeOpen || !state.ideas.length ? `<div class="card">
+        <h3>Post an idea</h3>
+        <p class="section-sub" style="margin:4px 0 10px">A restaurant, a bar, a shop, a day trip. Half-formed is fine. Saw it on Instagram or TikTok? Paste the link and it plays here.</p>
+        <div class="expense-add">
+          <input id="ideaTitle" placeholder="Your idea, or paste a link" />
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px" id="ideaKinds">
+            ${IDEA_KINDS.map((k) => `<button class="chip ${ideaNewKind === k.id ? "active" : ""}" data-idnew="${k.id}">${k.emoji} ${esc(k.label)}</button>`).join("")}
+          </div>
+          <input id="ideaNote" placeholder="One line about it (optional)" />
+          <div class="r-sub" id="ideaHint" style="margin:2px 0 6px"></div>
+          <button class="btn primary" id="ideaAdd">Post idea</button>
+        </div>
+      </div>` : `<button class="btn primary" id="ideaOpen" style="width:100%;margin-bottom:14px">\uFF0B Post an idea</button>`}
+      ${state.ideas.length ? `<div class="filters">
+        <button class="chip ${ideaKind === "" ? "active" : ""}" data-idkind="">All · ${state.ideas.length}</button>
+        ${IDEA_KINDS.map((k) => {
+          const n = state.ideas.filter((i) => String(i.tag || "").trim() === k.id).length;
+          return n ? `<button class="chip ${ideaKind === k.id ? "active" : ""}" data-idkind="${k.id}">${k.emoji} ${k.label} · ${n}</button>` : "";
+        }).join("")}
+        ${(() => { const n = state.ideas.filter((i) => !kindOf(i)).length;
+          return n ? `<button class="chip ${ideaKind === "other" ? "active" : ""}" data-idkind="other">Everything else · ${n}</button>` : ""; })()}
+      </div>` : ""}
+      ${(() => {
+        /* The board says the good ones rise to the top, so they have to. Most
+           thumbs-up first; a tie keeps the order they came in, so a fresh idea
+           with no votes yet sits with the other fresh ones rather than sinking
+           out of sight. */
+        const ups = (i) => (tally("idea", i.id)["up"] || []).length;
+        const shown = state.ideas
+          .filter((i) => ideaKind === "" || (ideaKind === "other" ? !kindOf(i) : String(i.tag || "").trim() === ideaKind))
+          .map((i, n) => ({ i: i, n: n }))
+          .sort((a, b) => (ups(b.i) - ups(a.i)) || (a.n - b.n))
+          .map((x) => x.i);
+        return shown.length ? shown.map((i) => {
         const voters = tally("idea", i.id)["up"] || [];
         const on = myVote("idea", i.id) === "up";
         const author = i.author ? (byId(i.author) || { name: "" }).name.split(" ")[0] : "";
         return `<div class="idea">
           <div class="i-main">
-            <div class="i-title">${esc(i.title)}${i.tag ? ` <span class="pill any">${esc(i.tag)}</span>` : ""}</div>
-            <div class="i-note">${esc(i.note || "")}${author ? ` · <i>by ${esc(author)}</i>` : ""}</div>
+            <div class="i-title">${esc(i.title)}${(() => { const k = kindOf(i);
+              return k ? ` <span class="pill any">${k.emoji} ${esc(k.label)}</span>`
+                : (i.tag ? ` <span class="pill any">${esc(i.tag)}</span>` : ""); })()}</div>
+            ${(() => {
+              const L = linkInfo(i.note);
+              const words = L ? noteWithoutUrl(i.note, L.url) : (i.note || "");
+              return (words || author) ? `<div class="i-note">${esc(words)}${author ? `${words ? " · " : ""}<i>by ${esc(author)}</i>` : ""}</div>` : "";
+            })()}
+            ${linkBlockHTML(i)}
             ${voters.length ? `<div class="tally" style="margin-top:8px">${voterChips(voters)}</div>` : ""}
+            ${(state.days || []).length ? `<div class="idea-onto">
+              <select data-idday="${i.id}">
+                <option value="">Put it on a day\u2026</option>
+                ${(state.days || []).map((d) => { const f = fmtDate(d.date);
+                  const on = (d.items || []).some((x) => x.title === i.title);
+                  return `<option value="${d.id}">${f.wd} ${f.mon} ${f.day}${on ? " \u2713" : ""}</option>`; }).join("")}
+              </select>
+            </div>
+            <div class="r-sub" data-idmsg="${i.id}" style="margin-top:4px"></div>` : ""}
             ${i.author === state.me ? `<button class="btn danger" data-iddel="${i.id}" style="margin-top:8px">Remove</button>` : ""}
             ${commentBlock("idea:" + i.id)}
           </div>
           <div class="vote"><button class="${on ? "voted" : ""}" data-idea="${i.id}">👍</button><span class="vcount">${voters.length || ""}</span></div>
         </div>`;
-      }).join("") : emptyState("💡", "No ideas yet", "Drop anything the group might want to do, even half-formed. Others thumbs-up what they like, so the good ones rise to the top.")}
-      <div class="card">
-        <h3>Add an idea</h3>
-        <div class="expense-add">
-          <input id="ideaTitle" placeholder="Your idea" />
-          <input id="ideaTag" placeholder="Where / when (optional)" />
-          <input id="ideaNote" placeholder="One line about it (optional)" />
-          <button class="btn primary" id="ideaAdd">Post idea</button>
-        </div>
-      </div>`;
+      }).join("") : emptyState("\u{1F4A1}", ideaKind ? "Nothing under that one yet" : "No ideas yet",
+          "Drop anything the group might want to do, even half-formed. Others thumbs-up what they like, so the good ones rise to the top.");
+      })()}
+      `;
     bindComments(s);
     s.querySelectorAll("[data-idea]").forEach((b) => b.addEventListener("click", () => setVote("idea", b.dataset.idea, "up")));
     s.querySelectorAll("[data-iddel]").forEach((b) => b.addEventListener("click", async () => {
@@ -5459,10 +4468,55 @@
         () => { state.ideas = state.ideas.filter((x) => String(x.id) !== String(row.id)); },
         (back) => state.ideas.push(back));
     }));
-    $("#ideaAdd").addEventListener("click", async () => {
-      const title = $("#ideaTitle").value.trim(); if (!title) return alert("Give it a title.");
-      const row = await Backend.insert("ideas", { trip: TRIP_CODE, title, tag: $("#ideaTag").value.trim(), note: $("#ideaNote").value.trim(), author: state.me || "" });
-      if (row) { state.ideas.unshift(row); renderIdeas(); }
+    s.querySelectorAll("[data-idkind]").forEach((b) => b.addEventListener("click", () => { ideaKind = b.dataset.idkind; renderIdeas(); }));
+    s.querySelectorAll("[data-idnew]").forEach((b) => b.addEventListener("click", () => { ideaNewKind = b.dataset.idnew; renderIdeas(); }));
+    s.querySelectorAll("[data-idday]").forEach((sel) => sel.addEventListener("change", async () => {
+      const dayId = sel.value; if (!dayId) return;
+      sel.value = "";
+      await ideaOntoDay(sel.dataset.idday, dayId);
+      renderItinerary();
+    }));
+    const io = $("#ideaOpen");
+    if (io) io.addEventListener("click", () => {
+      ideaComposeOpen = true; renderIdeas();
+      const t = $("#ideaTitle"); if (t) t.focus();
+    });
+    s.querySelectorAll("[data-idplay]").forEach((b) =>
+      b.addEventListener("click", () => playIdeaVideo(b.dataset.idplay)));
+    /* Someone pasting a reel has nothing to type, so the link alone is enough
+       to post: it becomes the note and the title says what it is. Say so as
+       soon as the link lands, otherwise an empty title field looks like the
+       app is about to refuse it. */
+    const hint = () => {
+      const el = $("#ideaHint"), t = $("#ideaTitle"), n = $("#ideaNote");
+      if (!el || !t || !n) return;
+      const L = linkInfo(t.value + " " + n.value);
+      el.textContent = L && L.kind ? `${L.kind.emoji} ${L.kind.label} link spotted. Post it and it plays on the board.`
+        : (L ? "Link spotted. It will show on the idea." : "");
+    };
+    ["#ideaTitle", "#ideaNote"].forEach((sel) => {
+      const el = $(sel); if (!el) return;
+      el.addEventListener("input", hint);
+      el.addEventListener("paste", () => setTimeout(hint, 0));
+    });
+    hint();
+    const addBtn = $("#ideaAdd");
+    if (addBtn) addBtn.addEventListener("click", async () => {
+      let title = $("#ideaTitle").value.trim();
+      let note = $("#ideaNote").value.trim();
+      const L = linkInfo(title + " " + note);
+      if (L) {
+        // keep the link in the note, whichever box it was pasted into
+        if (title.includes(L.url)) {
+          const rest = noteWithoutUrl(title, L.url);
+          title = rest;
+          note = [note, L.url].filter(Boolean).join(" ").trim();
+        }
+        if (!title) title = L.kind ? `${L.kind.emoji} ${L.kind.label} find` : "A link worth a look";
+      }
+      if (!title) return alert("Give it a title, or paste a link.");
+      const row = await Backend.insert("ideas", { trip: TRIP_CODE, title, tag: ideaNewKind, note: note, author: state.me || "" });
+      if (row) { state.ideas.unshift(row); ideaKind = ""; ideaComposeOpen = false; renderIdeas(); }
     });
   }
 
@@ -5748,69 +4802,12 @@
     const dm = $("#chatDismiss"); if (dm) dm.addEventListener("click", () => { pendingDays = null; renderAssistant(); });
     const feed = $("#chatFeed"); if (feed && chatLog.length) window.scrollTo(0, document.body.scrollHeight);
   }
-  /* ---- What guests are asking ------------------------------------------------
-     Answering a guest is table stakes. The valuable part is that the hosts see
-     what keeps being asked and can answer it once, for everyone, instead of
-     guessing in advance what people will want to know. Rides on the comments
-     table under a reserved topic, so no migration.
-     -------------------------------------------------------------------------- */
-  const ASK_TOPIC = "askedq";
-  const askedQuestions = () => (state.comments || []).filter((c) => c.topic === ASK_TOPIC);
-  async function logQuestion(text) {
-    const body = String(text || "").trim();
-    if (!body || body.length > 300) return;
-    // only real questions, not "add this to the plan"
-    if (!/\?\s*$/.test(body) && !/^(what|when|where|who|how|can|is|are|do|does|should|will)\b/i.test(body)) return;
-    const row = await Backend.insert("comments", { trip: TRIP_CODE, topic: ASK_TOPIC, body: body.slice(0, 300), author: state.me || "" });
-    if (row) state.comments.push(row);
-  }
-  function askedCard() {
-    if (!isHost()) return "";
-    const qs = askedQuestions();
-    if (!qs.length) return "";
-    const L = TRIP.links || {};
-    const inFaq = new Set((L.faq || []).map((f) => String(f.q).toLowerCase()));
-    const open = qs.filter((q) => !inFaq.has(String(q.body).toLowerCase()));
-    if (!open.length) return "";
-    return `<div class="card" style="border-color:var(--gold-soft)">
-      <h3>💬 What people are asking</h3>
-      <p class="section-sub" style="margin:4px 0 12px">Questions guests put to the assistant. Answer one here and every guest gets it from then on, without you being asked again.</p>
-      ${open.slice(0, 6).map((q) => {
-        const who = byId(q.author);
-        return `<div style="padding:10px 0;border-top:1px solid var(--line-2)">
-          <div class="r-title" style="font-size:14px">${esc(q.body)}</div>
-          <div class="r-sub" style="margin:2px 0 8px">${who ? esc(who.name.split(" ")[0]) : "A guest"}${q.created_at ? " · " + fmtWhen(q.created_at) : ""}</div>
-          <div style="display:flex;gap:8px">
-            <input data-ansq="${esc(q.id)}" placeholder="Your answer, once, for everyone" style="flex:1;padding:10px 11px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:14px" />
-            <button class="btn primary" data-ansgo="${esc(q.id)}" style="flex:none">Answer</button>
-          </div>
-        </div>`;
-      }).join("")}
-      <div id="askMsg" class="r-sub" style="margin-top:10px"></div>
-    </div>`;
-  }
-  function bindAsked(root) {
-    (root || document).querySelectorAll("[data-ansgo]").forEach((b) => b.addEventListener("click", async () => {
-      const id = b.dataset.ansgo;
-      const inp = (root || document).querySelector(`[data-ansq="${id}"]`);
-      const a = inp && inp.value.trim();
-      if (!a) { const m = $("#askMsg"); if (m) m.textContent = "Type the answer first."; return; }
-      const q = askedQuestions().find((x) => String(x.id) === String(id));
-      if (!q) return;
-      const faq = [...((TRIP.links || {}).faq || []), { q: q.body, a }].slice(-20);
-      const ok = await saveLinks({ faq }, []);
-      const m = $("#askMsg");
-      if (m) m.textContent = ok ? "Added to the FAQ. Guests see it now, and so does the assistant." : "Saved here, will sync when you're back online.";
-      renderCurrent();
-    }));
-  }
   async function sendChat() {
     const inp = $("#chatInput"), st = $("#chatStatus");
     const text = inp.value.trim();
     const img = pendingImage;
     if (!text && !img) return;
     chatLog.push({ role: "user", content: text || "Here is our schedule. Please read it and add it to the plan.", photo: !!img });
-    if (isWedding() && !isHost() && text) logQuestion(text);
     // The base64 never goes into storage; it would fill the quota in a few sends.
     LS.set("chat", chatLog.slice(-30));
     inp.value = "";
@@ -6039,10 +5036,8 @@
      the dress code is that nobody turns up in the wrong thing.
      ====================================================================== */
   const OUTFIT = "outfit";
-  /* Trips only. A wedding guest list turns "what is everyone wearing" into a
-     wall of eighty strangers, and what a guest actually wants there is the
-     host's dress code, which the Plan tab already carries. */
-  const outfitsOn = () => !isWedding();
+  // Kept as a switch because the screen reads better with one named reason.
+  const outfitsOn = () => true;
   const outfitsFor = (dayId) => state.allVotes.filter((v) => v.kind === OUTFIT && v.topic === dayId);
   const outfitCount = () => (state.days || []).filter((d) => myOutfit(d.id).text || myOutfit(d.id).img).length;
 
@@ -6093,11 +5088,6 @@
   function renderOutfits() {
     const s = $("#screen-outfits");
     const days = state.days || [];
-    if (!outfitsOn()) {
-      s.innerHTML = `<div class="section-title">Outfits</div>${emptyState("👗", "Not for weddings",
-        "Every event already carries its dress code on the Plan tab, which is what a guest actually needs. Comparing outfits across a whole guest list would be noise.", "Go to the Plan tab", "itinerary")}`;
-      return;
-    }
     if (!days.length) {
       s.innerHTML = `<div class="section-title">Outfits</div>${emptyState("👗", "No days yet",
         "Once the plan has days on it, this is where you work out what you are wearing to each one. Weather and dress codes included.", "Go to the Plan tab", "itinerary")}`;
@@ -6126,7 +5116,7 @@
             <div style="flex:1;min-width:0">
               <h3 style="margin:0">${esc(d.title)}</h3>
               ${codes.length ? `<div class="of-codes">${codes.map((c) => `<span class="of-code">👔 ${esc(c)}</span>`).join("")}</div>`
-                : isWedding() ? `<div class="r-sub">No dress code on this one</div>` : ""}
+                : ""}
             </div>
           </div>
           <div class="of-wx" data-wx="${d.id}">Checking the weather…</div>
@@ -6467,54 +5457,6 @@
   /* =========================================================================
      SETTINGS - edit the trip after creation
      ====================================================================== */
-  /* Accepts a pasted list or CSV text. Takes the first column, skips a header
-     row, strips quotes and stray numbering, and ignores blanks. */
-  function parseGuestList(text) {
-    const lines = String(text || "").split(/\r?\n/);
-    const out = [];
-    lines.forEach((line, i) => {
-      let v = line.trim();
-      if (!v) return;
-      // first CSV column, respecting simple quoting
-      const m = v.match(/^\s*"([^"]*)"\s*(?:,|$)/);
-      v = m ? m[1] : v.split(",")[0];
-      v = v.replace(/^\s*\d+[.)]\s*/, "").replace(/\s+/g, " ").trim();
-      if (!v) return;
-      if (i === 0 && /^(name|guest|guests?|full name|first|attendee)$/i.test(v)) return; // header
-      if (v.length > 80) v = v.slice(0, 80);
-      out.push(v);
-    });
-    return out;
-  }
-  /* A trip created in the wrong mode used to be stuck that way, which meant
-     living with a seating chart and a run of show on a golf weekend. Nothing
-     is destroyed either way: wedding data sits dormant in trip mode and comes
-     straight back if they switch back. */
-  async function switchMode() {
-    const toWedding = !isWedding();
-    const msg = $("#stModeMsg");
-    const say = (t) => { if (msg) msg.textContent = t; };
-    const warn = toWedding
-      ? "Turn this into a wedding? Guests will be asked to RSVP, and only the hosts will be able to edit."
-      : "Turn this into a group trip? The RSVPs, seating chart and Day of run sheet all disappear from the menu, and everyone can edit again. Nothing is deleted.";
-    if (!confirm(warn)) return;
-    say("Switching…");
-    const patch = { mode: toWedding ? "wedding" : "trip" };
-    // a wedding with no hosts is a wedding nobody can administer
-    if (toWedding && !((TRIP.hosts || []).length)) patch.hosts = state.me ? [state.me] : (TRIP.travelers || []).map((t) => t.id);
-    /* A wedding lists every host, which on a group trip would mean everyone
-       can lock the dates for everyone. Coming back the other way it narrows to
-       whoever is doing the switching, which is the person running the trip. */
-    if (!toWedding && state.me && (TRIP.hosts || []).length > 1) patch.hosts = [state.me];
-    const ok = await Backend.updateTrip(TRIP_CODE, patch);
-    if (!ok) { say("Couldn't switch it. Check you're online."); return; }
-    Object.assign(TRIP, patch);
-    document.body.classList.toggle("theme-wedding", isWedding());
-    renderAll();
-    renderCurrent();
-    show("home");
-  }
-
   /* Ask the worker that is actually serving the page, rather than trusting a
      constant in a file that might itself be the stale one. */
   function showBuild() {
@@ -6547,64 +5489,24 @@
     const s = $("#screen-settings");
     const inp = (id, val, ph, type = "text") =>
       `<input id="${id}" type="${type}" value="${esc(val ?? "")}" placeholder="${esc(ph)}" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:14px;background:#fffdfa;color:var(--ink)" />`;
-    if (!isHost()) {
-      s.innerHTML = `
-        <div class="section-title">Settings</div>
-        <div class="card">
-          <h3>📱 App on your phone</h3>
-          <p class="section-sub" style="margin:2px 0 10px">Put this wedding on your home screen: opens in one tap, works without signal, and gets alerts when plans change.</p>
-          <button class="btn ghost" id="stInstall" style="width:100%">Show me how</button>
-        </div>
-        <div class="card"><h3>💍 Hosts only</h3>
-        <p class="section-sub" style="margin:4px 0 0">Only the hosts can change this wedding's setup. If you should be a host, ask them to add you in Settings → Hosts.</p></div>`;
-      $("#stInstall").addEventListener("click", () => maybeOfferInstall(true));
-      return;
-    }
     s.innerHTML = `
       <div class="section-title">Trip settings</div>
       <div class="section-sub">Changes apply for everyone on the trip.</div>
 
-      ${isWedding() ? `<div class="card">
-        <h3>💍 Wedding links</h3>
-        <p class="section-sub" style="margin:2px 0 10px">Shown to every guest on Home and in Stays.</p>
-        <label class="wiz-label">Venue name</label>${inp("wlVenue", (TRIP.links || {}).venue_name, "e.g. Hacienda del Mar")}
-        <label class="wiz-label">Venue address</label>${inp("wlVenueAddr", (TRIP.links || {}).venue_address, "Street, city")}
-        <label class="wiz-label">Venue website</label>${inp("wlVenueLink", (TRIP.links || {}).venue_link, "https://…")}
-        <div class="r-sub" style="margin:10px 2px 0;font-size:11.5px">Room blocks are added on the <b>Stays</b> screen, one per hotel, so guests can pick.</div>
-        <label class="wiz-label">Fallback room block link (if you only have one)</label>${inp("wlRoom", (TRIP.links || {}).roomblock, "https://…")}
-        <label class="wiz-label">Room block deadline</label>${inp("wlDeadline", (TRIP.links || {}).deadline, "e.g. March 1")}
-        <label class="wiz-label">Registry link</label>${inp("wlReg", (TRIP.links || {}).registry, "https://…")}
-        <label class="wiz-label">Wedding website</label>${inp("wlSite", (TRIP.links || {}).site, "https://…")}
-        <label class="wiz-label">RSVP deadline (shown on the RSVP card)</label>${inp("wlRsvpBy", (TRIP.links || {}).rsvp_deadline, "e.g. March 1")}
-        <label class="wiz-label">Meal choices, comma separated (leave blank for none)</label>${inp("wlMeals", ((TRIP.links || {}).meals || []).join(", "), "Beef, Fish, Vegetarian")}
-        <label class="wiz-label">Default seats per invitation</label>
-        <select id="wlAllow" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:14px;background:#fffdfa;color:var(--ink)">
-          ${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}" ${defaultAllowance() === n ? "selected" : ""}>${n} ${n === 1 ? "seat (no plus ones)" : "seats"}</option>`).join("")}
-        </select>
-        <div class="r-sub" style="margin:4px 2px 0;font-size:11.5px">Guests cannot RSVP for more than this. Override it per guest on the Crew tab.</div>
-        <label class="wiz-label">What it roughly costs guests (shown on Home)</label>${inp("wlCost", (TRIP.links || {}).cost, "e.g. Flights ~$450 · rooms $180/night · plan on ~$1,200")}
-        <label class="wiz-label">FAQ: one per line, format Question? = Answer</label>
-        <textarea id="wlFaq" rows="5" placeholder="Are kids welcome? = We love your kids, but this one's adults-only.&#10;Is there a shuttle? = Yes, from the room-block hotel, times posted here." style="width:100%;padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:13.5px;font-family:inherit;background:#fffdfa;color:var(--ink)">${esc(((TRIP.links || {}).faq || []).map((f) => `${f.q} = ${f.a}`).join("\n"))}</textarea>
-        <button class="btn primary" id="wlSave" style="width:100%;margin-top:14px">Save wedding info</button>
-        <div id="wlMsg" class="r-sub" style="margin-top:6px"></div>
-      </div>` : ""}
-
-      ${isWedding() || canFinalize() || !organisers().length ? `<div class="card">
-        <h3>${isWedding() ? "Hosts" : "Who's running this trip"}</h3>
-        <p class="section-sub" style="margin:2px 0 10px">${isWedding()
-          ? "Hosts can edit the schedule, links, and settings. Everyone else RSVPs and follows along."
-          : "Everyone can vote, add ideas and edit the plan. The organiser is the one who locks in the dates and the destination, so the trip cannot move because someone tapped the wrong button. Pick one or two."}</p>
+      ${canFinalize() || !organisers().length ? `<div class="card">
+        <h3>Who's running this trip</h3>
+        <p class="section-sub" style="margin:2px 0 10px">Everyone can vote, add ideas and edit the plan. The organiser is the one who locks in the dates and the destination, so the trip cannot move because someone tapped the wrong button. Pick one or two.</p>
         <div id="hostChips" style="display:flex;flex-wrap:wrap;gap:8px">
           ${(TRIP.travelers || []).map((t) => `<label class="split-chip"><input type="checkbox" data-host="${t.id}" ${(TRIP.hosts || []).includes(t.id) ? "checked" : ""} /><span class="avatar" style="background:${t.color}">${initials(t.name)}</span>${esc(t.name.split(" ")[0])}</label>`).join("")}
         </div>
-        <button class="btn primary" id="hostSave" style="width:100%;margin-top:12px">${isWedding() ? "Save hosts" : "Save organiser"}</button>
+        <button class="btn primary" id="hostSave" style="width:100%;margin-top:12px">Save organiser</button>
         <div id="hostMsg" class="r-sub" style="margin-top:6px"></div>
       </div>` : ""}
 
       <div class="card">
         <h3>Basics</h3>
         <label class="wiz-label">Trip name</label>${inp("stName", TRIP.name, "Trip name")}
-        ${isWedding() ? "" : `<label class="wiz-label">Kind of trip</label>
+        ${`<label class="wiz-label">Kind of trip</label>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px" id="stTypes">
           ${TRIP_TYPES.map((t) => `<button class="chip ${tripType() === t.id ? "active" : ""}" data-sttype="${t.id}">${t.emoji} ${t.label}</button>`).join("")}
         </div>`}
@@ -6645,31 +5547,7 @@
       </div>
 
       <div class="card">
-        <h3>${isWedding() ? "💍 This is set up as a wedding" : "🌍 This is set up as a group trip"}</h3>
-        <p class="section-sub" style="margin:4px 0 12px">${isWedding()
-          ? "Which is why it has RSVPs, a seating chart and a Day of run sheet. A group trip has none of that, and gets shared budgets, stay votes and an open plan instead."
-          : "Which is why anyone can edit and there are no RSVPs. A wedding gets guest RSVPs, a room block, a seating chart and a Day of run sheet, and only the hosts can edit."}</p>
-        <button class="btn ghost" id="stSwitchMode" style="width:100%">Switch to ${isWedding() ? "a group trip" : "a wedding"}</button>
-        <div id="stModeMsg" class="r-sub" style="margin-top:8px">Nothing is deleted. Switching back brings it all straight back.</div>
-      </div>
-
-      ${isWedding() ? `<div class="card">
-        <h3>👥 Guest list</h3>
-        <p class="section-sub" style="margin:2px 0 10px">Paste your list or upload the spreadsheet. One guest per line, or a CSV where the first column is the name. Guests then pick themselves from this list instead of typing their own name.</p>
-        <div class="expense-add">
-          <textarea id="glPaste" rows="5" placeholder="Maya Chen&#10;Jordan Blake&#10;Sam Ortiz&#10;..." style="width:100%;padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:14px;font-family:inherit;background:#fffdfa;color:var(--ink)"></textarea>
-          <div class="btn-row">
-            <label class="btn ghost" style="flex:1;text-align:center;cursor:pointer">Upload .csv
-              <input id="glFile" type="file" accept=".csv,.txt,text/csv,text/plain" style="display:none" /></label>
-            <button class="btn primary" id="glAdd" style="flex:2">Add to the guest list</button>
-          </div>
-        </div>
-        <div id="glMsg" class="r-sub" style="margin-top:8px"></div>
-        <p class="section-sub" style="margin:10px 0 0;font-size:11.5px">${(TRIP.travelers || []).length} on the list now. Adding again only brings in names that are not already there.</p>
-      </div>` : ""}
-
-      <div class="card">
-        <h3>${isWedding() ? "Everyone on the list" : "Travelers"}</h3>
+        <h3>${"Travelers"}</h3>
         <p class="section-sub" style="margin:2px 0 10px">Rename anyone, add newcomers, or remove someone.</p>
         <div id="stTravs">
           ${(TRIP.travelers || []).map((t, i) => `<div class="trav-row">
@@ -6774,28 +5652,9 @@
       $("#stTz").value = tzForCity(TRIP.destination);
       $("#stBasicsMsg").textContent = "Set. Tap Save basics to apply it for everyone.";
     });
-    const wls = $("#wlSave"); if (wls) wls.addEventListener("click", async () => {
-      const links = {
-        roomblock: $("#wlRoom").value.trim(), deadline: $("#wlDeadline").value.trim(),
-        registry: $("#wlReg").value.trim(), site: $("#wlSite").value.trim(),
-        rsvp_deadline: $("#wlRsvpBy").value.trim(), cost: $("#wlCost").value.trim(),
-        venue_name: $("#wlVenue").value.trim(), venue_address: $("#wlVenueAddr").value.trim(),
-        venue_link: $("#wlVenueLink").value.trim(),
-        allowance: parseInt($("#wlAllow").value, 10) || 2,
-      };
-      links.meals = $("#wlMeals").value.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 6);
-      links.faq = $("#wlFaq").value.split("\n").map((l) => {
-        const i = l.indexOf("=");
-        return i > 0 ? { q: l.slice(0, i).trim(), a: l.slice(i + 1).trim() } : null;
-      }).filter((f) => f && f.q && f.a).slice(0, 20);
-      // This form owns exactly these keys. Everything else in links is someone
-      // else's and must survive, which a wholesale write would not allow.
-      const ok = await saveLinks(links, Object.keys(links));
-      $("#wlMsg").textContent = ok ? "Saved ✓" : "Couldn't save. Try again.";
-    });
     const hs = $("#hostSave"); if (hs) hs.addEventListener("click", async () => {
       const hosts = $$("#hostChips [data-host]").filter((c) => c.checked).map((c) => c.dataset.host);
-      if (!hosts.length) { $("#hostMsg").textContent = isWedding() ? "Keep at least one host." : "Pick at least one organiser."; return; }
+      if (!hosts.length) { $("#hostMsg").textContent = "Pick at least one organiser."; return; }
       const ok = await Backend.updateTrip(TRIP_CODE, { hosts });
       $("#hostMsg").textContent = ok ? "Saved ✓" : "Couldn't save. Try again.";
       if (ok) { TRIP.hosts = hosts; renderDecisions(); }
@@ -6831,7 +5690,6 @@
 
     showBuild();
     const fu = $("#stForceUpdate"); if (fu) fu.addEventListener("click", forceUpdate);
-    const sm = $("#stSwitchMode"); if (sm) sm.addEventListener("click", switchMode);
 
     $("#stAddTrav").addEventListener("click", () => {
       TRIP.travelers = [...(TRIP.travelers || []), { id: "t" + Date.now().toString(36), name: "New traveler", color: PALETTE[(TRIP.travelers || []).length % PALETTE.length] }];
@@ -6908,20 +5766,12 @@
     stays: renderStays, flights: renderFlights, budget: renderBudget, vault: renderVault,
     photos: renderPhotos, notes: renderNotes, ideas: renderIdeas, packing: renderPacking, translate: renderTranslate, guide: renderGuide,
     settings: renderSettings, assistant: renderAssistant, announce: renderAnnounce, booking: renderBooking, groups: renderGroups, map: renderMap,
-    fares: renderFares, dayof: renderDayOf, seating: renderSeating, outfits: renderOutfits,
+    fares: renderFares, outfits: renderOutfits,
   };
-  /* Seating charts and a Day of run sheet are wedding furniture. On a group
-     trip they are noise at best, and a signal that the app has misread what
-     this trip is at worst. */
+  /* Two of the five slots in the bottom bar are fixed, and the rest of the
+     screens live in the More sheet. Outfits is the one that comes and goes. */
   function syncSheetItems() {
     if (!TRIP) return;
-    // Day of is the couple's working document, so it only appears for them.
-    const hostOnly = isWedding() && isHost();
-    const dayofTab = $("#sheetDayof");
-    if (dayofTab) dayofTab.hidden = !hostOnly;
-    const seatTab = $("#sheetSeating");
-    if (seatTab) seatTab.hidden = !hostOnly;
-    // Outfits is a group-trip thing. See the note on outfitsOn().
     const fitTab = $("#sheetOutfits");
     if (fitTab) fitTab.hidden = !outfitsOn();
   }
@@ -6966,11 +5816,7 @@
     });
     window.addEventListener("load", async () => {
       try {
-        // The landing lives at /weddings/ and /golf/ too, so the worker has to
-        // be registered from the root or those pages ask for a file that is
-        // not there and get a 404.
-        const dir = location.pathname.replace(/[^/]*$/, "");        // drop the filename
-        const root = dir.replace(/(weddings|golf)\/$/, "");          // then climb out
+        const root = location.pathname.replace(/[^/]*$/, "");       // drop the filename
         const reg = await navigator.serviceWorker.register(root + "sw.js", { scope: root });
         reg.update();
         if (reg.waiting) reg.waiting.postMessage("skip-waiting");

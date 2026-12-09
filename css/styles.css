@@ -4,6 +4,13 @@
    warm sand paper, a gold hairline. Serif display, glowing gradients.
    ========================================================================== */
 
+/* Anything marked hidden is hidden, full stop. The browser's own rule for the
+   attribute is a plain [hidden] { display: none }, so any class in here that
+   sets a display, and nearly all of them do, quietly beats it: a tab or a menu
+   row the code has switched off still sits there on screen, which is exactly
+   what happened to the screens this app used to hide. */
+[hidden] { display: none !important; }
+
 :root {
   /* Ink & paper */
   --ink: #241d33;
@@ -290,23 +297,12 @@ button { font-family: inherit; cursor: pointer; color: inherit; }
   opacity: .65; vertical-align: 1px; }
 .tl-note { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.5; }
 
-/* ---- Suggestions on a day ---------------------------------------------------
-   Visibly not the plan: no timeline rail, no times, a cooler ground. It is the
-   pile of things somebody fancied, sitting under the day it is about.
-   -------------------------------------------------------------------------- */
-.day-ideas { margin: 12px 0 4px; padding: 11px 12px; border-radius: var(--r);
-  background: #f6f4ef; border: 1px solid var(--line-2); }
-.day-idea { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; }
-.day-idea + .day-idea { border-top: 1px solid rgba(0,0,0,.06); }
-.day-idea-name { font-weight: 700; font-size: 13.5px; line-height: 1.4; }
-.day-idea-vote { flex: 0 0 auto; display: flex; align-items: center; gap: 4px;
-  border: 1px solid var(--line); background: #fffdfa; border-radius: 999px;
-  padding: 4px 9px; font-size: 13px; cursor: pointer; line-height: 1; }
-.day-idea-vote.voted { background: var(--sakura); border-color: var(--sakura-deep); }
-.day-idea-vote span { font-weight: 800; font-size: 12px; min-width: 6px; }
-.day-idea-acts { flex: 0 0 auto; display: flex; gap: 10px; align-items: center; }
-.day-ideas input { padding: 9px 11px; border: 1px solid var(--line);
-  border-radius: var(--r-sm); font-size: 14px; background: #fffdfa; color: var(--ink); }
+/* Dropping an idea onto a day, from the pool. A select rather than a button
+   per day: ten days of buttons under every idea is a wall. */
+.idea-onto { margin-top: 9px; }
+.idea-onto select { width: 100%; padding: 8px 10px; border: 1px solid var(--line);
+  border-radius: var(--r-sm); font-size: 13.5px; background: #fffdfa; color: var(--ink); }
+
 .tl-map { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: var(--ai-2);
   margin-top: 6px; text-decoration: none; letter-spacing: .3px; }
 
@@ -428,6 +424,15 @@ button { font-family: inherit; cursor: pointer; color: inherit; }
 .idea .i-main { flex: 1; min-width: 0; }
 .idea .i-title { font-weight: 700; font-size: 14px; }
 .idea .i-note { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+/* A pasted reel: the Watch button first, the video in its place once tapped. */
+.i-link { margin-top: 9px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.i-link .btn { padding: 7px 12px; font-size: 12px; width: auto; }
+.i-link a { font-size: 12px; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line); }
+.i-link .i-link-out { font-size: 11px; }
+.i-link[data-on] { display: block; }   /* the embed is not a row of controls */
+.i-embed { position: relative; width: 100%; height: 0; border-radius: var(--r-md);
+  overflow: hidden; background: #000; border: 1px solid var(--line); }
+.i-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .vote { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: none; }
 .vote button { border: 1px solid var(--line); background: #fffdfa; border-radius: 12px; width: 46px; height: 38px; font-size: 17px; transition: all .15s; }
 .vote button.voted { background: var(--vermilion); border-color: var(--vermilion); transform: scale(1.03); }
@@ -541,41 +546,7 @@ button { font-family: inherit; cursor: pointer; color: inherit; }
 
 
 /* ---- Landing mural: one continuous skyline of trip types ------------------- */
-/* city → sailboat → beach → wedding arch → golf green → ski peaks             */
-
-/* ---- Wedding theme: champagne & blush over deep plum ----------------------- */
-/* Applied to <body> the moment a wedding is opened (or picked in the wizard). */
-.theme-wedding {
-  --ai: #5a2743; --ai-2: #8a4a68; --ai-ink: #33142a;
-  --vermilion: #c05c74; --vermilion-2: #a4435c; --amber: #d9a75c;
-  --gold: #a8863a; --gold-soft: #e6c98a;
-  --sakura: #f3d3dd; --sakura-deep: #d898ab;
-  --g-dusk: linear-gradient(150deg, #6b2f4e 0%, #4a1e38 45%, #33142a 100%);
-  --g-sunset: linear-gradient(135deg, #d9a75c 0%, #c05c74 60%, #a4435c 100%);
-  --g-accent: linear-gradient(90deg, #c05c74, #d9a75c, #e6c98a);
-}
-.theme-wedding .topbar {
-  background:
-    radial-gradient(120% 160% at 92% -40%, rgba(192,92,116,.6), rgba(192,92,116,0) 55%),
-    var(--g-dusk);
-  background-color: var(--ai-ink);
-}
-.theme-wedding .hero {
-  background:
-    radial-gradient(90% 70% at 82% 88%, rgba(217,167,92,.4), rgba(217,167,92,0) 60%),
-    radial-gradient(120% 90% at 85% -25%, rgba(192,92,116,.55), rgba(192,92,116,0) 52%),
-    linear-gradient(168deg, #33142a 0%, #4a1e38 46%, #7a3352 78%, #b0526b 100%);
-}
-.theme-wedding .hero .sun {
-  background: radial-gradient(circle at 42% 38%, #ffe9c4, #e6c98a 58%, #d9a75c);
-  box-shadow: 0 0 44px 16px rgba(230,201,138,.45), 0 0 90px 40px rgba(192,92,116,.3);
-}
-.theme-wedding .ai-card {
-  background:
-    radial-gradient(110% 120% at 90% -20%, rgba(192,92,116,.45), rgba(192,92,116,0) 55%),
-    var(--g-dusk);
-  border-color: rgba(230,201,138,.5);
-}
+/* city → sailboat → beach → golf green → ski peaks                            */
 
 /* ---- Add-to-home-screen prompt -------------------------------------------- */
 .inst-steps { display: grid; gap: 10px; }
@@ -640,7 +611,7 @@ button { font-family: inherit; cursor: pointer; color: inherit; }
   background: rgba(255,255,255,.10); border: 1px solid rgba(246,241,232,.18); margin-bottom: 8px; }
 .seat input, .seat select { background: rgba(255,255,255,.94) !important; }
 
-/* The wedding path on the landing page, present without taking over */
+/* The closing note on the landing page, present without taking over */
 
 /* Pairings shown under a tee time or any event linked to a group set */
 .pairings { margin-top: 8px; padding: 9px 11px; border-radius: var(--r-sm);
@@ -979,7 +950,7 @@ button { font-family: inherit; cursor: pointer; color: inherit; }
 
 .lp-aside-link { display: inline-block; margin-top: 6px; font-weight: 700; font-size: 14.5px;
   color: var(--ai-2); text-decoration: none; border-bottom: 1px solid rgba(92,74,153,.3); padding-bottom: 2px; }
-/* A longer eyebrow ("SquadTrip for weddings") has to clear the sun. */
+/* A longer eyebrow has to clear the sun. */
 .lp-eyebrow { letter-spacing: 3.4px; max-width: 74%; }
 .lp-sun { top: 7%; right: 9%; width: 72px; height: 72px; }
 @media (min-width: 720px) {

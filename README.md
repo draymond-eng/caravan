@@ -14,21 +14,13 @@ GitHub Pages + Supabase. No build step - plain HTML/CSS/JS.
   name, and everything they do syncs live for the group
 - The code is the secret: anyone who has it can read/write that trip
 
-## Wedding mode 💍
+## The ideas board 💡
 
-Creating a trip offers two types: **Group trip** and **Destination wedding**.
-Wedding mode flips the model from all-peers to hosts-and-guests: the couple
-(+ planners) edit the schedule, links, and settings; guests add themselves
-from the invite code, RSVP with a party size, see dress codes, the room
-block, and the registry, and drop flight info for shuttle planning.
-
-Projects created before wedding mode need one migration (SQL Editor):
-
-```sql
-alter table public.trips add column if not exists mode  text  not null default 'trip';
-alter table public.trips add column if not exists hosts jsonb not null default '[]';
-alter table public.trips add column if not exists links jsonb not null default '{}';
-```
+Anyone on the trip posts what they want to do, sorted by touring, eating,
+drinking, shopping, doing or chilling. Paste an Instagram, TikTok or YouTube
+link and it plays on the card. Thumb up the ones you want, then drop any idea
+onto a day; the idea stays on the board, so the votes are not spent by
+agreeing. Days start as the city plus whatever travel is actually booked.
 
 ## One-time setup (own your own SquadTrip)
 1. **Fork/clone this repo** and enable GitHub Pages (Settings → Pages →
@@ -60,7 +52,7 @@ Costs a few cents per generation (Claude API usage); each trip is capped at
 - PWA: add-to-home-screen, offline shell, self-updating service worker
 
 ## Notes
-- Votes, RSVPs, expenses, photos, etc. are shared per-trip; packing and
+- Votes, ideas, expenses, photos, etc. are shared per-trip; packing and
   "who am I" are per-device.
 - This is a friends-and-family tool: there's no auth, so treat trip codes
   like you'd treat a private group-chat invite.

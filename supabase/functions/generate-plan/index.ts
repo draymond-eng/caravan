@@ -111,18 +111,8 @@ Deno.serve(async (req) => {
       const { count } = await supabase.from("days").select("id", { count: "exact", head: true }).eq("trip", trip.code);
       if ((count ?? 0) >= 2) return json({ error: "This trip already has a plan - delete the existing days first for a fresh AI draft." }, 409);
 
-      const isWedding = trip.mode === "wedding";
-      const plan = await askClaude(isWedding
-? `You are an expert destination-wedding planner. Draft the guest-facing schedule for a wedding weekend - a STARTING POINT the hosts will edit. Typical shape: arrival/settle-in day, welcome event, the ceremony + reception day, a recovery brunch / beach day, departures. Keep guest logistics realistic (travel time, downtime before the ceremony).
-
-Wedding: "${trip.name}" in ${trip.destination || "?"}
-Dates: ${trip.start_date} through ${trip.end_date} (inclusive; one entry for EVERY date)
-Roughly ${travelers}+ guests expected. Location(s): ${stopsTxt}
-
-Respond with ONLY valid JSON, no markdown fences:
-{"days":[{"date":"YYYY-MM-DD","stop":"<stop id or empty>","title":"...","summary":"one line","meetup":"key detail for the day, or empty","items":[{"time":"HH:MM or empty","type":"travel|sight|food|activity|rest|meet|tee","title":"...","where":"the kind of place this happens, e.g. Beach club, Ceremony venue, Hotel terrace","dress":"dress code for this event, e.g. Beach formal","note":"one practical sentence for guests"}]}]}
-Rules: never use an em dash ("\u2014") in any text; 2-4 items/day; give EVERY event a where and a dress, since wedding events move between places; use the given stop ids, not labels; keep exact venue names generic (e.g. "Ceremony venue, TBA") since the hosts will fill them in.`
-: `You are an expert travel planner. Build a realistic, well-paced draft itinerary for a group trip. It is a STARTING POINT the group will edit and vote on - favor famous-for-a-reason highlights, sensible geography (no backtracking), and realistic transit days.
+      const plan = await askClaude(
+`You are an expert travel planner. Build a realistic, well-paced draft itinerary for a group trip. It is a STARTING POINT the group will edit and vote on - favor famous-for-a-reason highlights, sensible geography (no backtracking), and realistic transit days.
 
 Trip: "${trip.name}" to ${trip.destination || "?"}
 Dates: ${trip.start_date} through ${trip.end_date} (inclusive; one entry for EVERY date)
@@ -175,8 +165,7 @@ Respond with ONLY valid JSON, no markdown fences:
  "decisions":[{"title":"a real either/or choice this group will face on this trip","note":"one line of context","options":["option 1","option 2","option 3 (optional)"]}],
  "ideas":[{"title":"a fun optional add-on","tag":"where/when","note":"one line"}]
 }
-Rules: 8-10 guide cards; 4-6 hoods per stop (use the given stop ids); 4-6 decisions; 5-8 ideas. Be specific to the destination and season, never generic. Never use an em dash ("\u2014") in any text.${kindNote ? "\n" + kindNote : ""}${trip.mode === "wedding" ? `
-This trip is a DESTINATION WEDDING: write guide cards for guests (getting there, weather for the dates, money, what to pack for the events); make hoods guest-lodging areas near the venue town; make decisions host-facing planning choices (e.g. welcome-dinner style, group excursion); make ideas optional guest activities around the wedding.` : ""}`);
+Rules: 8-10 guide cards; 4-6 hoods per stop (use the given stop ids); 4-6 decisions; 5-8 ideas. Be specific to the destination and season, never generic. Never use an em dash ("\u2014") in any text.${kindNote ? "\n" + kindNote : ""}`);
       if (!intel) return json({ error: LAST_AI_ERROR || "AI returned unreadable intel - try again." }, 502);
 
       const gRows: Array<Record<string, unknown>> = [];
@@ -210,7 +199,7 @@ This trip is a DESTINATION WEDDING: write guide cards for guests (getting there,
       const picks = await askClaude(
 `You are a well-traveled hotel scout. For each stop below, recommend exactly three real, well-regarded places to stay: one budget, one mid-range, one splurge. Favor places groups actually like: good location, space to gather, walkable to food and nightlife.
 
-Trip: "${trip.name}" to ${trip.destination || "?"}, ${trip.start_date} to ${trip.end_date}, about ${travelers} people${trip.mode === "wedding" ? " (a destination wedding, so guests want to be near the action)" : ""}.
+Trip: "${trip.name}" to ${trip.destination || "?"}, ${trip.start_date} to ${trip.end_date}, about ${travelers} people.
 Stops: ${stopsTxt}
 
 Respond with ONLY valid JSON, no markdown fences:
@@ -257,7 +246,7 @@ Rules: never use an em dash ("\u2014") in any text; exactly 3 per stop, one of e
         supabase.from("ideas").select("title,tag").eq("trip", trip.code),
       ]);
       const ctx = {
-        trip: { name: trip.name, destination: trip.destination, dates: `${trip.start_date} to ${trip.end_date}`, travelers, stops: trip.stops, currency: trip.currency, home_currency: trip.home_currency, mode: trip.mode || "trip", wedding_info: trip.mode === "wedding" ? (trip.links || {}) : undefined },
+        trip: { name: trip.name, destination: trip.destination, dates: `${trip.start_date} to ${trip.end_date}`, travelers, stops: trip.stops, currency: trip.currency, home_currency: trip.home_currency },
         itinerary: (days || []).map((d: Record<string, unknown>) => ({ date: d.date, stop: d.stop, title: d.title, summary: d.summary, items: (d.items as Array<Record<string, unknown>> || []).map((i) => `${i.time || ""} ${i.title}${i.where ? " @ " + i.where : ""}${i.dress ? " (" + i.dress + ")" : ""}`.trim()) })),
         open_votes: (decisions || []).map((d: Record<string, unknown>) => d.title),
         stay_submissions: stayOpts || [],

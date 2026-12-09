@@ -20,13 +20,13 @@ create table if not exists public.trips (
   stops         jsonb not null default '[]',  -- [{id,label,nights}]
   gen_count     int default 0,                -- AI generations used
   chat_count    int default 0,                -- AI assistant messages used
-  mode          text not null default 'trip', -- 'trip' | 'wedding'
-  hosts         jsonb not null default '[]',  -- traveler ids who can edit (wedding mode)
-  links         jsonb not null default '{}',  -- wedding links {roomblock,deadline,registry,site}
+  mode          text not null default 'trip', -- kept for older rows; always 'trip'
+  hosts         jsonb not null default '[]',  -- traveler ids who can lock the dates
+  links         jsonb not null default '{}',  -- odds and ends that would otherwise need a migration
   created_at    timestamptz default now()
 );
 
--- Migration for projects created before wedding mode (safe to re-run):
+-- For projects created before these columns existed (safe to re-run):
 alter table public.trips add column if not exists mode  text  not null default 'trip';
 alter table public.trips add column if not exists hosts jsonb not null default '[]';
 alter table public.trips add column if not exists links jsonb not null default '{}';
@@ -241,7 +241,7 @@ alter table public.stay_options add column if not exists booked  boolean default
 alter table public.stay_options add column if not exists address text default '';
 alter table public.stay_options add column if not exists conf    text default '';
 
--- Wedding lodging: room blocks are their own kind of stay row. Safe to re-run.
+-- A stay row can be a candidate to vote on or a held block. Safe to re-run.
 alter table public.stay_options add column if not exists kind     text default 'option'; -- option | block
 alter table public.stay_options add column if not exists rate     text default '';
 alter table public.stay_options add column if not exists deadline text default '';
@@ -304,24 +304,7 @@ do $$ begin
     using (trip = public.req_trip()) with check (trip = public.req_trip());
 exception when duplicate_object then null; end $$;
 
--- Wedding day-of operations: the run of show and the vendor list. Host-only in
--- the UI; kind separates them so one table serves both. Safe to re-run.
-create table if not exists public.wedding_ops (
-  id         uuid primary key default gen_random_uuid(),
-  trip       text not null references public.trips(code) on delete cascade,
-  kind       text not null default 'run',   -- 'run' = run of show, 'vendor'
-  time       text default '',               -- 'HH:MM' for run items
-  label      text not null default '',      -- what happens / vendor role
-  who        text default '',               -- who it involves / vendor name
-  phone      text default '',
-  note       text default '',
-  sort       int default 0,
-  created_at timestamptz default now()
-);
-create index if not exists wedding_ops_trip_idx on public.wedding_ops(trip, kind);
-
-alter table public.wedding_ops enable row level security;
-do $$ begin
-  create policy "trip scoped" on public.wedding_ops for all
-    using (trip = public.req_trip()) with check (trip = public.req_trip());
-exception when duplicate_object then null; end $$;
+-- The run-of-show table that served the wedding mode is gone. An existing
+-- project may still have public.wedding_ops; nothing reads it, and dropping it
+-- is left to you so no data disappears without you asking:
+--   drop table if exists public.wedding_ops;

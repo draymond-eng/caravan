@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
   <title>SquadTrip · plan trips together</title>
-  <meta name="description" content="SquadTrip: plan group trips together. Shared itinerary, votes, stays, budget splitting, photos and more, in one link with no accounts. Destination weddings too." />
+  <meta name="description" content="SquadTrip: plan group trips together. A shared itinerary, an ideas board, votes, stays, budget splitting, flights and photos, in one link with no accounts." />
   <meta name="theme-color" content="#241b45" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icon-512.png" />
@@ -57,10 +57,6 @@
         <section class="lp-shot">
           <div class="lp-strip" id="lpStrip">
             <figure class="lp-slide">
-              <div class="lp-phone"><img src="assets/app-wedding.jpg" width="585" height="1230" loading="lazy" alt="A guest's home screen showing what is next, where it is, the dress code and their table" /></div>
-              <figcaption><b>Everything a guest needs</b>What is next, where it is, what to wear, their table, their shuttle.</figcaption>
-            </figure>
-            <figure class="lp-slide">
               <div class="lp-phone"><img src="assets/app-live.jpg" width="585" height="1230" loading="lazy" alt="The home screen during the trip, showing the next event with directions" /></div>
               <figcaption><b>During the trip it changes</b>One card: the next thing, when it starts, and how to get there.</figcaption>
             </figure>
@@ -77,12 +73,8 @@
               <figcaption><b>Money that closes</b>Who owes who, worked out for you. Mark it paid and it disappears.</figcaption>
             </figure>
             <figure class="lp-slide">
-              <div class="lp-phone"><img src="assets/app-seating.jpg" width="585" height="1230" loading="lazy" alt="A wedding seating chart with meal counts per table" /></div>
-              <figcaption><b>Seating, from the yeses</b>Tables built from who accepted, plus-ones included, with the meal counts per table.</figcaption>
-            </figure>
-            <figure class="lp-slide">
-              <div class="lp-phone"><img src="assets/app-dayof.jpg" width="585" height="1230" loading="lazy" alt="A wedding run of show with times, and vendor phone numbers" /></div>
-              <figcaption><b>The day itself</b>A run of show and every vendor's number. Hosts only, guests never see it.</figcaption>
+              <div class="lp-phone"><img src="assets/app-ai.jpg" width="585" height="1230" loading="lazy" alt="The assistant answering a question about the trip's own plan" /></div>
+              <figcaption><b>An assistant that knows the trip</b>Ask it anything about your own plan. Send it a photo of a booking and it reads it.</figcaption>
             </figure>
           </div>
           <div class="lp-dots" id="lpDots" aria-hidden="true"></div>
@@ -102,17 +94,16 @@
           </dl>
         </section>
 
-        <section class="lp-sec lp-wed" id="wedCard">
+        <section class="lp-sec" id="asideCard">
           <div class="lp-rule" aria-hidden="true"></div>
-          <h2 class="lp-h2" id="asideTitle">Destination weddings</h2>
+          <h2 class="lp-h2" id="asideTitle">Any kind of trip</h2>
           <p class="lp-body" id="asideBody"></p>
-          <a class="lp-aside-link" id="asideLink" href="?for=weddings">See the wedding version &rsaquo;</a>
         </section>
 
         <section class="lp-sec lp-join" id="join">
           <div class="lp-rule" aria-hidden="true"></div>
           <h2 class="lp-h2">Got a code?</h2>
-          <p class="lp-body">Punch in the code your group or the hosts sent you.</p>
+          <p class="lp-body">Punch in the code whoever is organising sent you.</p>
           <div class="lp-joinrow">
             <input id="joinCode" placeholder="e.g. X7KQ2P" maxlength="8" autocapitalize="characters" aria-label="Trip code" />
             <button class="btn primary" id="joinBtn">Join</button>
@@ -123,8 +114,8 @@
         <section class="lp-sec" id="createCard">
           <div class="lp-rule" aria-hidden="true"></div>
           <h2 class="lp-h2">Or start one</h2>
-          <p class="lp-body">Any group trip, or a destination wedding. Name it, add your people, share the code.
-            About two minutes, and nobody needs an account.</p>
+          <p class="lp-body">Name it, add your people, share the code. About two minutes,
+            and nobody needs an account.</p>
           <button class="btn primary lp-wide" id="createBtn2">Create a trip</button>
         </section>
 
@@ -183,16 +174,14 @@
         <section class="screen" id="screen-groups"></section>
         <section class="screen" id="screen-map"></section>
         <section class="screen" id="screen-fares"></section>
-        <section class="screen" id="screen-dayof"></section>
-        <section class="screen" id="screen-seating"></section>
         <section class="screen" id="screen-outfits"></section>
       </main>
 
       <nav class="tabbar" id="tabbar">
         <button class="tab active" data-screen="home"><span class="ti"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg></span>Home</button>
         <button class="tab" data-screen="itinerary"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span>Plan</button>
-        <button class="tab" data-screen="decisions"><span class="ti"><svg viewBox="0 0 24 24"><path d="M7 13.5 10.5 17 17 8.5"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/></svg></span>Votes</button>
-        <button class="tab" data-screen="crew"><span class="ti"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><path d="M16 6.2a3 3 0 0 1 0 5.6M17 14.8c2.3.5 4 2.4 4 5.2"/></svg></span>Crew</button>
+        <button class="tab" id="tabIdeas" data-screen="ideas"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3Z"/><path d="M10 20h4"/></svg></span>Ideas</button>
+        <button class="tab" id="tabVotes" data-screen="decisions"><span class="ti"><svg viewBox="0 0 24 24"><path d="M7 13.5 10.5 17 17 8.5"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/></svg></span>Votes</button>
         <button class="tab" id="moreTab"><span class="ti"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span>More</button>
       </nav>
 
@@ -214,8 +203,7 @@
           <button class="sheet-item" data-screen="assistant"><span class="si">✨</span> Assistant</button>
           <button class="sheet-item" data-screen="announce"><span class="si">📣</span> Updates</button>
           <button class="sheet-item" data-screen="booking"><span class="si">📋</span> Booking</button>
-          <button class="sheet-item" id="sheetDayof" data-screen="dayof" hidden><span class="si">⏱️</span> Day of</button>
-          <button class="sheet-item" id="sheetSeating" data-screen="seating" hidden><span class="si">🪑</span> Seating</button>
+          <button class="sheet-item" data-screen="crew"><span class="si">👥</span> Crew</button>
           <button class="sheet-item" data-screen="groups"><span class="si">👥</span> Groups</button>
           <button class="sheet-item" data-screen="map"><span class="si">🗺️</span> Map</button>
           <button class="sheet-item" data-screen="stays"><span class="si">🏨</span> Stays</button>
@@ -225,7 +213,6 @@
           <button class="sheet-item" data-screen="vault"><span class="si">🔐</span> Vault</button>
           <button class="sheet-item" data-screen="photos"><span class="si">📸</span> Photos</button>
           <button class="sheet-item" data-screen="notes"><span class="si">📝</span> Notes</button>
-          <button class="sheet-item" data-screen="ideas"><span class="si">💡</span> Ideas</button>
           <button class="sheet-item" id="sheetOutfits" data-screen="outfits"><span class="si">👗</span> Outfits</button>
           <button class="sheet-item" data-screen="packing"><span class="si">🧳</span> Packing</button>
           <button class="sheet-item" data-screen="guide"><span class="si">📖</span> Guide</button>

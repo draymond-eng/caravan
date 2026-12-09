@@ -131,13 +131,42 @@
       d.setDate(d.getDate() + n);
       return d.toISOString().slice(0, 10);
     }
+    /* What kind of thing is this, for the ideas board. The seed's own event
+       type gets most of it; a handful read better from the name, because a
+       "food" event at Golden Gai is drinking and an "activity" at Kappabashi
+       is shopping. */
+    function cityName(id) {
+      var c = (S.cities || []).find(function (x) { return x.id === id; });
+      return c ? c.name : "";
+    }
+    function kindFor(it) {
+      var t = (it.title + " " + (it.note || "")).toLowerCase();
+      if (/golden gai|izakaya|bar |bars|sake|whisky|whiskey|cocktail|nightcap|brewery/.test(t)) return "drink";
+      if (/kappabashi|depachika|market|shopping|don quijote|uniqlo|kitchen town|vintage/.test(t)) return "shop";
+      if (it.type === "sight") return "tour";
+      if (it.type === "food") return "eat";
+      if (it.type === "rest") return "chill";
+      return "do";
+    }
+    // getting to and from places is the plan, not an idea
+    var LOGISTICS = { travel: 1 };
+
+    /* The written itinerary was a sample and reads as decided, so it does not
+       come across as one. The days do, because you need something to hang
+       things on: the date, the city, and the arrival and departure that are
+       actually booked. Everything else becomes an idea in the pool, sorted by
+       what kind of thing it is, for the group to place when they are ready. */
     function days(sm) {
       var n = shiftBy();
       return (S.days || []).map(function (d) {
         return {
-          date: moved(d.date, n), stop: sm[d.city] || "", title: d.title || "",
-          summary: d.summary || "", meetup: d.meetup || "",
-          items: (d.items || []).map(function (i) {
+          date: moved(d.date, n), stop: sm[d.city] || "",
+          /* "Old Tokyo" and a written-up summary are the proposal talking. The
+             city is the part that is actually settled, so that is the title,
+             and the day is otherwise blank for the group to fill. */
+          title: cityName(d.city) || d.title || "Day",
+          summary: "", meetup: "",
+          items: (d.items || []).filter(function (i) { return LOGISTICS[i.type]; }).map(function (i) {
             return {
               time: i.time || "", type: TYPES[i.type] ? i.type : "activity",
               title: i.title || "", note: i.note || "", where: "", dress: "", groupSet: "",
@@ -148,13 +177,26 @@
     }
     function ideas() {
       var out = (S.ideas || []).map(function (i) {
-        return { title: i.title, note: i.note || "", tag: i.city && i.city !== "any" ? i.city : "", author: "" };
+        var where = i.city && i.city !== "any" ? cityName(i.city) : "";
+        var note = [i.note || "", where ? "(" + where + ")" : ""].filter(Boolean).join(" ");
+        return { title: i.title, note: note, tag: kindFor({ title: i.title, note: i.note || "", type: "" }), author: "" };
+      });
+      // the sample itinerary, reopened as a pile of suggestions
+      var seen = {};
+      (S.days || []).forEach(function (d) {
+        (d.items || []).forEach(function (it) {
+          if (LOGISTICS[it.type]) return;
+          var key = String(it.title).toLowerCase();
+          if (!it.title || seen[key]) return;
+          seen[key] = 1;
+          out.push({ title: it.title, note: it.note || "", tag: kindFor(it), author: "" });
+        });
       });
       (S.dayTrips || []).forEach(function (name) {
-        out.push({ title: "Day trip: " + name, note: "", tag: "", author: "" });
+        out.push({ title: "Day trip: " + name, note: "", tag: "tour", author: "" });
       });
       if (S.music && S.music.spotifyUrl) {
-        out.push({ title: "The trip playlist", note: S.music.spotifyUrl, tag: "", author: "" });
+        out.push({ title: "The trip playlist", note: S.music.spotifyUrl, tag: "chill", author: "" });
       }
       return out;
     }
@@ -244,6 +286,81 @@
       "Where do we sleep: one place for six, or separate rooms?",
       "Roughly what are we each spending, all in?"];
 
+    /* An early import wrote the sample itinerary straight onto the days, so the
+       trip reads as a plan somebody already made. The same thing the import
+       now does up front can be done to a trip that already exists: lift the
+       written-up events off the days and into the pool, leave the city and the
+       booked travel behind, and sort the ideas by what kind of thing they are.
+
+       Narrow again. An event only moves if its title is one the sample itself
+       wrote, a day title and summary only clear if they match the sample word
+       for word, and an idea is only re-sorted if the import wrote it. Anything
+       the six have added since stays exactly where they put it. */
+    var low = function (s) { return String(s || "").trim().toLowerCase(); };
+    var SAMPLE = (function () {
+      var items = {}, dayTitles = {}, summaries = {}, meetups = {};
+      (S.days || []).forEach(function (d) {
+        if (d.title) dayTitles[low(d.title)] = 1;
+        if (d.summary) summaries[low(d.summary)] = 1;
+        if (d.meetup) meetups[low(d.meetup)] = 1;
+        (d.items || []).forEach(function (it) {
+          if (LOGISTICS[it.type] || !it.title) return;
+          items[low(it.title)] = 1;
+        });
+      });
+      return { items: items, dayTitles: dayTitles, summaries: summaries, meetups: meetups };
+    })();
+    var CITY_BY_ID = (function () {
+      var m = {};
+      (S.cities || []).forEach(function (c) { m[c.id] = c.name; });
+      return m;
+    })();
+    var KINDS = { tour: 1, eat: 1, drink: 1, shop: 1, do: 1, chill: 1 };
+
+    async function surveyShape(code) {
+      var dq = await client.from("days").select("*").eq("trip", code);
+      if (dq.error) throw dq.error;
+      var iq = await client.from("ideas").select("*").eq("trip", code);
+      if (iq.error) throw iq.error;
+      var labels = {};
+      stops().forEach(function (s) { labels[s.id] = s.label; });
+      var pool = {};
+      (iq.data || []).forEach(function (x) { pool[low(x.title)] = 1; });
+
+      var dayEdits = [], pulled = [];
+      (dq.data || []).sort(function (a, b) { return String(a.date).localeCompare(b.date); }).forEach(function (d) {
+        var keep = [], take = [];
+        (d.items || []).forEach(function (it) {
+          if (!LOGISTICS[it.type] && SAMPLE.items[low(it.title)]) take.push(it); else keep.push(it);
+        });
+        var title = SAMPLE.dayTitles[low(d.title)] && labels[d.stop] ? labels[d.stop] : (d.title || "");
+        var summary = SAMPLE.summaries[low(d.summary)] ? "" : (d.summary || "");
+        var meetup = SAMPLE.meetups[low(d.meetup)] ? "" : (d.meetup || "");
+        if (take.length || title !== (d.title || "") || summary !== (d.summary || "") || meetup !== (d.meetup || "")) {
+          dayEdits.push({ id: d.id, date: d.date, items: keep, title: title, summary: summary, meetup: meetup, moved: take.length });
+        }
+        take.forEach(function (it) {
+          var k = low(it.title);
+          if (pool[k]) return;
+          pool[k] = 1;
+          pulled.push({ title: it.title, note: it.note || "", tag: kindFor(it), author: "" });
+        });
+      });
+
+      // the import left its own ideas untagged or tagged by city; theirs it leaves alone
+      var retag = (iq.data || []).filter(function (x) {
+        return !KINDS[x.tag] && (!x.author || CITY_BY_ID[x.tag]);
+      }).map(function (x) {
+        var city = CITY_BY_ID[x.tag] || "";
+        return {
+          id: x.id,
+          tag: kindFor({ title: x.title, note: x.note || "", type: "" }),
+          note: city ? [x.note || "", "(" + city + ")"].filter(Boolean).join(" ") : (x.note || ""),
+        };
+      });
+      return { dayEdits: dayEdits, pulled: pulled, retag: retag };
+    }
+
     async function surveyRepair(code) {
       var d = await client.from("decisions").select("*").eq("trip", code);
       if (d.error) throw d.error;
@@ -254,15 +371,46 @@
       var have = {};
       (f.data || []).forEach(function (x) { have[x.traveler + "|" + x.dir] = 1; });
       var missing = flights().filter(function (x) { return !have[x.traveler + "|" + x.dir]; });
-      return { drop: mine, keep: theirs, addFlights: missing };
+      var shape = await surveyShape(code);
+      return { drop: mine, keep: theirs, addFlights: missing,
+               dayEdits: shape.dayEdits, pulled: shape.pulled, retag: shape.retag };
+    }
+    function repairNeeded(p) {
+      return p.drop.length + p.addFlights.length + p.dayEdits.length + p.pulled.length + p.retag.length;
     }
 
     async function runRepair(code) {
       var plan = await surveyRepair(code);
       logBox.innerHTML = "";
-      if (!plan.drop.length && !plan.addFlights.length) {
+      if (!repairNeeded(plan)) {
         say("Nothing to change. This trip is already up to date.", "ok");
         return;
+      }
+      if (plan.dayEdits.length) {
+        var n = plan.dayEdits.reduce(function (t, d) { return t + d.moved; }, 0);
+        say("Clearing the sample off the days…");
+        for (var e = 0; e < plan.dayEdits.length; e++) {
+          var ed = plan.dayEdits[e];
+          await did(client.from("days").update({
+            items: ed.items, title: ed.title, summary: ed.summary, meetup: ed.meetup,
+          }).eq("id", ed.id));
+        }
+        say("  ✓ " + plan.dayEdits.length + " days back to the city and the travel that is booked, " +
+            n + " event" + (n === 1 ? "" : "s") + " lifted off", "ok");
+      }
+      if (plan.pulled.length) {
+        say("Moving them into the ideas pool…");
+        var prows = plan.pulled.map(function (r) { var o = {}; for (var k in r) o[k] = r[k]; o.trip = code; return o; });
+        await did(client.from("ideas").insert(prows));
+        say("  ✓ " + prows.length + " ideas, each one sorted", "ok");
+      }
+      if (plan.retag.length) {
+        say("Sorting the ideas that were already there…");
+        for (var r = 0; r < plan.retag.length; r++) {
+          await did(client.from("ideas").update({ tag: plan.retag[r].tag, note: plan.retag[r].note })
+            .eq("id", plan.retag[r].id));
+        }
+        say("  ✓ " + plan.retag.length + " sorted by touring, eating, drinking and the rest", "ok");
       }
       if (plan.drop.length) {
         say("Removing " + plan.drop.length + " starter question" + (plan.drop.length === 1 ? "" : "s") + "\u2026");
@@ -317,14 +465,26 @@
         $("#go").style.opacity = done ? .5 : 1;
         if (done) {
           var plan = await surveyRepair(code);
-          var needs = plan.drop.length || plan.addFlights.length;
+          var needs = repairNeeded(plan);
+          var bits = [];
+          if (plan.dayEdits.length) {
+            var lifted = plan.dayEdits.reduce(function (t, x) { return t + x.moved; }, 0);
+            bits.push("takes the sample itinerary off <b>" + plan.dayEdits.length + "</b> day" +
+              (plan.dayEdits.length === 1 ? "" : "s") + ", leaving the city and the travel that is booked");
+            if (lifted) bits.push("moves those <b>" + lifted + "</b> event" + (lifted === 1 ? "" : "s") +
+              " into the ideas pool so the group can place them");
+          }
+          if (plan.retag.length) bits.push("sorts <b>" + plan.retag.length + "</b> existing idea" +
+            (plan.retag.length === 1 ? "" : "s") + " by touring, eating, drinking and the rest");
+          if (plan.drop.length) bits.push("removes <b>" + plan.drop.length + "</b> starter question" +
+            (plan.drop.length === 1 ? "" : "s"));
+          if (plan.addFlights.length) bits.push("adds <b>" + plan.addFlights.length + "</b> flight row" +
+            (plan.addFlights.length === 1 ? "" : "s"));
           $("#fix").style.display = needs ? "block" : "none";
           $("#fixWhy").style.display = "block";
           $("#fixWhy").innerHTML = needs
-            ? "This one was imported before the latest changes. Bringing it up to date removes <b>" +
-              plan.drop.length + "</b> starter question" + (plan.drop.length === 1 ? "" : "s") +
-              " and adds <b>" + plan.addFlights.length + "</b> flight row" + (plan.addFlights.length === 1 ? "" : "s") +
-              ". Nothing else is touched, and no day, idea or guide card is rewritten."
+            ? "This one was imported before the latest changes. Bringing it up to date " +
+              bits.join("; ") + ". Nothing anyone has added since is touched, and no guide card is rewritten."
             : "This trip is already up to date. Nothing to do.";
         } else {
           $("#fix").style.display = "none";
