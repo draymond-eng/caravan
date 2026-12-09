@@ -289,6 +289,24 @@ button { font-family: inherit; cursor: pointer; color: inherit; }
 .tl-rep { margin-left: 6px; font-size: 11px; font-weight: 700; color: var(--ink-2);
   opacity: .65; vertical-align: 1px; }
 .tl-note { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.5; }
+
+/* ---- Suggestions on a day ---------------------------------------------------
+   Visibly not the plan: no timeline rail, no times, a cooler ground. It is the
+   pile of things somebody fancied, sitting under the day it is about.
+   -------------------------------------------------------------------------- */
+.day-ideas { margin: 12px 0 4px; padding: 11px 12px; border-radius: var(--r);
+  background: #f6f4ef; border: 1px solid var(--line-2); }
+.day-idea { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; }
+.day-idea + .day-idea { border-top: 1px solid rgba(0,0,0,.06); }
+.day-idea-name { font-weight: 700; font-size: 13.5px; line-height: 1.4; }
+.day-idea-vote { flex: 0 0 auto; display: flex; align-items: center; gap: 4px;
+  border: 1px solid var(--line); background: #fffdfa; border-radius: 999px;
+  padding: 4px 9px; font-size: 13px; cursor: pointer; line-height: 1; }
+.day-idea-vote.voted { background: var(--sakura); border-color: var(--sakura-deep); }
+.day-idea-vote span { font-weight: 800; font-size: 12px; min-width: 6px; }
+.day-idea-acts { flex: 0 0 auto; display: flex; gap: 10px; align-items: center; }
+.day-ideas input { padding: 9px 11px; border: 1px solid var(--line);
+  border-radius: var(--r-sm); font-size: 14px; background: #fffdfa; color: var(--ink); }
 .tl-map { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: var(--ai-2);
   margin-top: 6px; text-decoration: none; letter-spacing: .3px; }
 

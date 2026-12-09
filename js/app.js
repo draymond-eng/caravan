@@ -2695,6 +2695,86 @@
     return out;
   };
 
+  /* ---- Suggestions for a day -------------------------------------------
+     Adding to the Plan writes straight onto the shared itinerary, which is a
+     big move when the whole thing is still a proposal: people hesitate, so
+     nothing gets suggested at all. This is the step before that. Anyone floats
+     something for a given day, everyone thumbs it, and only then does it
+     become the plan.
+
+     It rides on ideas, which already carry a title, a note, an author and a
+     thumbs-up tally with faces. The tag field is already labelled "Where /
+     when", so a day's date is exactly what it was for; it just never connected
+     to the calendar. No new table, and an idea tagged with a city still
+     behaves as it always did.
+     ---------------------------------------------------------------------- */
+  const dayIdeas = (d) => (state.ideas || [])
+    .filter((i) => String(i.tag || "").trim() === d.date)
+    .map((i) => ({ i, up: (tally("idea", i.id)["up"] || []) }))
+    .sort((a, b) => b.up.length - a.up.length || String(a.i.created_at).localeCompare(String(b.i.created_at)));
+
+  function dayIdeasBlock(d) {
+    const list = dayIdeas(d);
+    return `<div class="day-ideas">
+      <div class="r-sub" style="font-weight:800;margin-bottom:${list.length ? "8" : "6"}px">
+        \u{1F4A1} Suggested for this day${list.length ? ` · ${list.length}` : ""}</div>
+      ${list.map(({ i, up }) => {
+        const on = myVote("idea", i.id) === "up";
+        const who = byId(i.author);
+        return `<div class="day-idea">
+          <button class="day-idea-vote ${on ? "voted" : ""}" data-dayidea="${i.id}">\u{1F44D}<span>${up.length || ""}</span></button>
+          <div style="flex:1;min-width:0">
+            <div class="day-idea-name">${esc(i.title)}</div>
+            ${i.note ? `<div class="r-sub">${esc(i.note)}</div>` : ""}
+            ${up.length ? `<div class="tally" style="margin-top:5px">${voterChips(up)}</div>` : ""}
+          </div>
+          <div class="day-idea-acts">
+            <span class="tl-map" data-ideatoplan="${i.id}#${d.id}">Add to plan</span>
+            ${i.author === state.me ? `<span class="tl-map" style="color:var(--vermilion)" data-ideadrop="${i.id}">\u2715</span>` : ""}
+          </div>
+        </div>`;
+      }).join("")}
+      <div style="display:flex;gap:8px;margin-top:${list.length ? "10" : "0"}px">
+        <input data-dayidin="${d.id}" placeholder="Something we could do this day\u2026" style="flex:1" />
+        <button class="btn ghost" data-dayidadd="${d.id}" style="flex:0 0 auto">Suggest</button>
+      </div>
+      <div class="r-sub" data-dayidmsg="${d.id}" style="margin-top:6px"></div>
+    </div>`;
+  }
+
+  async function addDayIdea(dayId) {
+    const d = (state.days || []).find((x) => x.id === dayId); if (!d) return;
+    const box = $(`[data-dayidin="${dayId}"]`);
+    const say = (m) => { const el = $(`[data-dayidmsg="${dayId}"]`); if (el) el.textContent = m; };
+    const title = (box && box.value || "").trim();
+    if (!title) { say("Type what you fancy doing first."); if (box) box.focus(); return; }
+    if (!state.me) { openWho(); return; }
+    say("Adding\u2026");
+    const row = await Backend.insert("ideas", { trip: TRIP_CODE, title, tag: d.date, note: "", author: state.me });
+    if (!row) { say("Couldn't save that. Check you're online."); return; }
+    state.ideas.push(row);
+    renderDayList();
+  }
+
+  /* A suggestion with the most thumbs is still only a suggestion until someone
+     puts it on the day. Promoting keeps the idea where it is, so the tally and
+     who wanted it are not thrown away by the act of agreeing. */
+  async function ideaToPlan(key) {
+    const [ideaId, dayId] = key.split("#");
+    const d = (state.days || []).find((x) => x.id === dayId);
+    const idea = (state.ideas || []).find((x) => String(x.id) === String(ideaId));
+    if (!d || !idea) return;
+    const say = (m) => { const el = $(`[data-dayidmsg="${dayId}"]`); if (el) el.textContent = m; };
+    if ((d.items || []).some((x) => x.title === idea.title)) { say("That is already on this day."); return; }
+    const before = d.items || [];
+    d.items = [...before, { time: "", type: "activity", title: idea.title, note: idea.note || "",
+      where: "", dress: "", groupSet: "" }];
+    renderDayList();
+    const ok = await Backend.update("days", dayId, { items: d.items });
+    if (!ok) { d.items = before; renderDayList(); say("Couldn't save that. Check you're online."); return; }
+    say("Added to the plan. Set a time on it whenever.");
+  }
+
   function renderDayList() {
     const list = $("#dayList"); if (!list) return;
     if (!state.days.length) { list.innerHTML = emptyState("🗓️", "The plan is empty", isHost() ? "Add your first day below, or let ✨ AI draft the whole thing in about a minute. Everything stays editable." : "The " + (isWedding() ? "hosts haven't" : "group hasn't") + " added days yet. Check back soon."); return; }
@@ -2732,6 +2812,7 @@
           ${d.meetup ? `<div class="meetup">${isWedding() ? "👔" : "📍"} <span>${isWedding() ? esc(d.meetup) : "Meetup: " + esc(d.meetup)}</span></div>` : ""}
           <div class="timeline">${items || ""}</div>
           ${outfitLine(d)}
+          ${dayIdeasBlock(d)}
           ${commentBlock("day:" + d.id)}
           ${isHost() ? `<div class="expense-add" style="margin:10px 0 8px">
             <div style="display:flex;gap:8px">
@@ -2766,6 +2847,18 @@
     list.querySelectorAll("[data-rsvp]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); setVote("rsvp", b.dataset.rsvp, "in"); }));
 
     list.querySelectorAll("[data-rmitem]").forEach((b) => b.addEventListener("click", () => removeItem(b.dataset.rmitem)));
+    list.querySelectorAll("[data-dayidadd]").forEach((b) => b.addEventListener("click", () => addDayIdea(b.dataset.dayidadd)));
+    list.querySelectorAll("[data-dayidin]").forEach((i) => i.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); addDayIdea(i.dataset.dayidin); }
+    }));
+    list.querySelectorAll("[data-dayidea]").forEach((b) => b.addEventListener("click", () => setVote("idea", b.dataset.dayidea, "up")));
+    list.querySelectorAll("[data-ideatoplan]").forEach((b) => b.addEventListener("click", () => ideaToPlan(b.dataset.ideatoplan)));
+    list.querySelectorAll("[data-ideadrop]").forEach((b) => b.addEventListener("click", async () => {
+      const id = b.dataset.ideadrop;
+      state.ideas = (state.ideas || []).filter((x) => String(x.id) !== String(id));
+      renderDayList();
+      await Backend.remove("ideas", id);
+    }));
     list.querySelectorAll("[data-rmday]").forEach((b) => b.addEventListener("click", async () => {
       const row = state.days.find((x) => String(x.id) === String(b.dataset.rmday));
       if (!row) return;
