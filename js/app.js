@@ -4469,7 +4469,13 @@
         (back) => state.ideas.push(back));
     }));
     s.querySelectorAll("[data-idkind]").forEach((b) => b.addEventListener("click", () => { ideaKind = b.dataset.idkind; renderIdeas(); }));
-    s.querySelectorAll("[data-idnew]").forEach((b) => b.addEventListener("click", () => { ideaNewKind = b.dataset.idnew; renderIdeas(); }));
+    /* Picking a kind used to redraw the whole screen, which emptied the boxes:
+       type an idea, decide it is Eating, and your words were gone. Nothing on
+       screen needs redrawing for this except which chip looks picked. */
+    s.querySelectorAll("[data-idnew]").forEach((b) => b.addEventListener("click", () => {
+      ideaNewKind = b.dataset.idnew;
+      $$("#ideaKinds [data-idnew]").forEach((x) => x.classList.toggle("active", x === b));
+    }));
     s.querySelectorAll("[data-idday]").forEach((sel) => sel.addEventListener("change", async () => {
       const dayId = sel.value; if (!dayId) return;
       sel.value = "";
@@ -4487,17 +4493,58 @@
        to post: it becomes the note and the title says what it is. Say so as
        soon as the link lands, otherwise an empty title field looks like the
        app is about to refuse it. */
-    const hint = () => {
+    const hint = (msg) => {
       const el = $("#ideaHint"), t = $("#ideaTitle"), n = $("#ideaNote");
-      if (!el || !t || !n) return;
+      if (!el || !t || !n) return null;
       const L = linkInfo(t.value + " " + n.value);
+      if (msg != null) { el.textContent = msg; return L; }
       el.textContent = L && L.kind ? `${L.kind.emoji} ${L.kind.label} link spotted. Post it and it plays on the board.`
         : (L ? "Link spotted. It will show on the idea." : "");
+      return L;
     };
+    /* A pasted reel is a link and nothing else, so the board would fill up with
+       cards called "Instagram find". The function reads what the post itself
+       says and names the idea from it. It is a nicety, not a step: it fills the
+       boxes in and whoever pasted can change any of it, and if the post cannot
+       be read, or the function is not deployed, the paste carries on as it was
+       with the link alone. */
+    let readingUrl = "";
+    async function readLink(L) {
+      if (!L || !L.kind || L.url === readingUrl) return;
+      readingUrl = L.url;
+      const t = $("#ideaTitle"), n = $("#ideaNote");
+      const typed = (t.value || "").replace(L.url, "").trim();
+      if (typed) return;            // they have said what it is themselves
+      hint(`${L.kind.emoji} Reading the ${esc(L.kind.watch)}\u2026`);
+      let data = null;
+      try {
+        const cfg = window.CARAVAN_CONFIG;
+        const res = await fetch(`${cfg.url}/functions/v1/describe-link`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cfg.anonKey, "apikey": cfg.anonKey },
+          body: JSON.stringify({ code: TRIP_CODE, url: L.url }),
+        });
+        data = await res.json();
+      } catch (e) { /* offline, or the function is not deployed */ }
+      // they may have typed or pasted something else while it was reading
+      const still = linkInfo(($("#ideaTitle") || {}).value + " " + ($("#ideaNote") || {}).value);
+      if (!still || still.url !== L.url) return;
+      if (!data || !data.ok || !data.title) { hint(); return; }
+      const t2 = $("#ideaTitle"), n2 = $("#ideaNote");
+      if (!t2 || !n2) return;
+      if (!(t2.value || "").replace(L.url, "").trim()) t2.value = data.title;
+      if (!(n2.value || "").replace(L.url, "").trim()) n2.value = [data.note, L.url].filter(Boolean).join(" ").trim();
+      if (data.kind && IDEA_KINDS.some((k) => k.id === data.kind)) {
+        ideaNewKind = data.kind;
+        $$("#ideaKinds [data-idnew]").forEach((b) => b.classList.toggle("active", b.dataset.idnew === data.kind));
+      }
+      hint(`${L.kind.emoji} Read it off ${esc(data.platform || L.kind.label)}. Change any of it before you post.`);
+    }
+    const onType = () => { const L = hint(); readLink(L); };
     ["#ideaTitle", "#ideaNote"].forEach((sel) => {
       const el = $(sel); if (!el) return;
-      el.addEventListener("input", hint);
-      el.addEventListener("paste", () => setTimeout(hint, 0));
+      el.addEventListener("input", onType);
+      el.addEventListener("paste", () => setTimeout(onType, 0));
     });
     hint();
     const addBtn = $("#ideaAdd");
