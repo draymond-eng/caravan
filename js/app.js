@@ -382,9 +382,46 @@
      home-screen app, does not reliably show native datalist options, so we
      draw our own list and position it under the field. */
   let suggestBox = null, suggestFor = null;
-  function suggestSource(kind) {
+  function suggestSource(kind, input) {
     if (kind === "place") return knownPlaces();
+    if (kind === "stay") {
+      // what the group has already put up for this stop, first, so the
+      // duplicate is visible before it gets typed out
+      const stop = input && input.dataset.stopid;
+      const here = (state.stayOptions || []).filter((o) => o && (!stop || o.stop === stop)).map((o) => o.name);
+      return [...new Set(here.concat(knownPlaces()))].filter(Boolean);
+    }
     return (window.CITIES || []).map((x) => x.c);
+  }
+
+  /* A hotel name cannot come from a list we ship, so for stays the local
+     matches are shown at once and the wider world is asked a beat later.
+     Everything about it degrades quietly: no network, no extra names. */
+  const stayCache = new Map();
+  let stayTimer = null, stayAsked = "";
+  function askAboutStays(input) {
+    const S = window.STAY_SUGGEST;
+    if (!S) return;
+    const q = input.value.trim(), city = input.dataset.stopcity || (TRIP && TRIP.destination) || "";
+    if (!S.worthAsking(q)) return;
+    const key = S.cacheKey(q, city);
+    if (stayCache.has(key)) { showSuggest(input); return; }
+    clearTimeout(stayTimer);
+    stayTimer = setTimeout(async () => {
+      if (stayAsked === key) return;
+      stayAsked = key;
+      try {
+        const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=10&q="
+          + encodeURIComponent(q + " " + city);
+        const res = await fetch(url, { headers: { "Accept": "application/json" } });
+        if (!res.ok) throw new Error(res.status);
+        stayCache.set(key, S.fromGeocoder(await res.json()));
+      } catch (e) {
+        stayCache.set(key, []);        // asked and got nothing: do not ask again
+      }
+      // only redraw if they are still on the same field with the same text
+      if (suggestFor === input && input.value.trim() === q) showSuggest(input);
+    }, 400);
   }
   function hideSuggest() {
     if (suggestBox) suggestBox.style.display = "none";
@@ -393,8 +430,17 @@
   function showSuggest(input) {
     const kind = input.dataset.suggest;
     const q = input.value.trim().toLowerCase();
-    const pool = suggestSource(kind);
+    const pool = suggestSource(kind, input);
     let list;
+    if (kind === "stay") {
+      const S = window.STAY_SUGGEST;
+      const city = input.dataset.stopcity || (TRIP && TRIP.destination) || "";
+      const remote = (S && stayCache.get(S.cacheKey(input.value.trim(), city))) || [];
+      list = S ? S.merge(S.localMatches(q, pool), remote, 8) : pool.slice(0, 8);
+      if (!list.length) { hideSuggest(); return; }
+      paintSuggest(input, list);
+      return;
+    }
     if (!q) {
       list = pool.slice(0, 8);
     } else {
@@ -412,6 +458,9 @@
       list = aliased.concat(starts, has).filter((x, i, a) => a.indexOf(x) === i).slice(0, 8);
     }
     if (!list.length) { hideSuggest(); return; }
+    paintSuggest(input, list);
+  }
+  function paintSuggest(input, list) {
     if (!suggestBox) {
       suggestBox = document.createElement("div");
       suggestBox.className = "suggest";
@@ -442,7 +491,9 @@
     }
   }
   document.addEventListener("input", (e) => {
-    if (e.target.dataset && e.target.dataset.suggest) showSuggest(e.target);
+    if (!e.target.dataset || !e.target.dataset.suggest) return;
+    showSuggest(e.target);
+    if (e.target.dataset.suggest === "stay") askAboutStays(e.target);
   });
   document.addEventListener("focusin", (e) => {
     if (e.target.dataset && e.target.dataset.suggest) showSuggest(e.target);
@@ -460,11 +511,10 @@
   window.addEventListener("resize", hideSuggest);
 
   function knownPlaces() {
-    const L = TRIP.links || {};
+    // may be called before a trip has loaded, or on the landing page
     const set = new Set();
-    if (L.venue_name) set.add(L.venue_name);
-    state.stayOptions.forEach((o) => { if (o.name) set.add(o.name); });
-    state.days.forEach((d) => (d.items || []).forEach((i) => { if (i.where) set.add(i.where); }));
+    (state.stayOptions || []).forEach((o) => { if (o && o.name) set.add(o.name); });
+    (state.days || []).forEach((d) => (d.items || []).forEach((i) => { if (i && i.where) set.add(i.where); }));
     return [...set];
   }
   const placeListHTML = () => "";
@@ -3545,7 +3595,7 @@
       <h3>✓ Add the booked place in ${esc(st.label)}</h3>
       <p class="section-sub" style="margin:4px 0 10px">This settles the stop, so nobody has to submit or vote for it.</p>
       <div class="expense-add">
-        <input id="bkName" placeholder="Hotel / house name" />
+        <input id="bkName" data-suggest="stay" data-stopid="${esc(stopId)}" data-stopcity="${esc((stopById(stopId) || {}).label || "")}" autocomplete="off" placeholder="Start typing the hotel name" />
         <input id="bkAddr" placeholder="Address or neighborhood (optional)" />
         <input id="bkNote" placeholder="Anything the group should know (optional)" />
         <input id="bkLink" placeholder="Booking link (optional)" />
@@ -3576,7 +3626,7 @@
       <h3>🏨 Add a room block</h3>
       <p class="section-sub" style="margin:4px 0 10px">Add each hotel you've reserved rooms at. Guests book from here.</p>
       <div class="expense-add">
-        <input id="blName" placeholder="Hotel name" />
+        <input id="blName" data-suggest="stay" data-stopcity="${esc((TRIP && TRIP.destination) || "")}" autocomplete="off" placeholder="Start typing the hotel name" />
         <input id="blRate" placeholder="Rate, e.g. $189/night" />
         <input id="blDeadline" placeholder="Book-by date, e.g. Sep 1" />
         <input id="blAddr" placeholder="Address or distance from the venue (optional)" />
@@ -3701,7 +3751,7 @@
     $("#proposeForm").innerHTML = `<div class="card" style="border-color:var(--ai)">
       <h3>Submit a place in ${esc(st.label)}</h3>
       <div class="expense-add">
-        <input id="psName" placeholder="Hotel / house name" />
+        <input id="psName" data-suggest="stay" data-stopid="${esc(stopId)}" data-stopcity="${esc(st.label)}" autocomplete="off" placeholder="Start typing a hotel or house name" />
         <input id="psTag" placeholder="Neighborhood + vibe (optional)" />
         <input id="psNote" placeholder="Why it's good (optional)" />
         <input id="psLink" placeholder="Link (optional)" />
