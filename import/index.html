@@ -67,6 +67,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="../js/config.js"></script>
   <script src="japan-seed.js"></script>
+  <script src="booking-seed.js"></script>
   <script>
   (function () {
     "use strict";
@@ -372,11 +373,16 @@
       (f.data || []).forEach(function (x) { have[x.traveler + "|" + x.dir] = 1; });
       var missing = flights().filter(function (x) { return !have[x.traveler + "|" + x.dir]; });
       var shape = await surveyShape(code);
+      // the app builds a booking timeline from the dates; this adds the handful
+      // of things only someone who knows this trip would put on it
+      var booking = window.BOOKING_SEED.planBooking(trip.links || {});
       return { drop: mine, keep: theirs, addFlights: missing,
-               dayEdits: shape.dayEdits, pulled: shape.pulled, retag: shape.retag };
+               dayEdits: shape.dayEdits, pulled: shape.pulled, retag: shape.retag,
+               booking: booking };
     }
     function repairNeeded(p) {
-      return p.drop.length + p.addFlights.length + p.dayEdits.length + p.pulled.length + p.retag.length;
+      return p.drop.length + p.addFlights.length + p.dayEdits.length + p.pulled.length + p.retag.length
+             + p.booking.addItems.length + p.booking.hideIds.length;
     }
 
     async function runRepair(code) {
@@ -424,6 +430,21 @@
         var rows = plan.addFlights.map(function (r) { var o = {}; for (var k in r) o[k] = r[k]; o.trip = code; return o; });
         await did(client.from("flights").insert(rows));
         say("  \u2713 " + rows.length + " rows, UA 881 out and UA 882 back", "ok");
+      }
+      if (plan.booking.addItems.length || plan.booking.hideIds.length) {
+        say("Filling in the booking timeline\u2026");
+        /* links is shared, so this re-reads it immediately before writing
+           rather than trusting the copy fetched when Check was tapped. */
+        var fresh = await client.from("trips").select("links").eq("code", code).maybeSingle();
+        if (fresh.error) throw fresh.error;
+        var links = (fresh.data || {}).links || {};
+        var again = window.BOOKING_SEED.planBooking(links);
+        var merged = window.BOOKING_SEED.mergeBooking(links, again);
+        for (var k in merged) links[k] = merged[k];
+        await did(client.from("trips").update({ links: links }).eq("code", code));
+        say("  \u2713 " + again.addItems.length + " things to book added, " +
+            again.hideIds.length + " generic one" + (again.hideIds.length === 1 ? "" : "s") +
+            " hidden. The ryokan and Kyoto show as due now.", "ok");
       }
       say("");
       say("Done. Open the trip, it is current now.", "ok");
@@ -480,6 +501,14 @@
             (plan.drop.length === 1 ? "" : "s"));
           if (plan.addFlights.length) bits.push("adds <b>" + plan.addFlights.length + "</b> flight row" +
             (plan.addFlights.length === 1 ? "" : "s"));
+          if (plan.booking.addItems.length) bits.push("puts <b>" + plan.booking.addItems.length +
+            "</b> thing" + (plan.booking.addItems.length === 1 ? "" : "s") +
+            " on the booking timeline (" + plan.booking.addItems.slice(0, 3).map(function (i) {
+              return i.label.replace(/,.*$/, "");
+            }).join(", ") + (plan.booking.addItems.length > 3 ? " and more" : "") + ")");
+          if (plan.booking.hideIds.length) bits.push("hides <b>" + plan.booking.hideIds.length +
+            "</b> generic timeline item" + (plan.booking.hideIds.length === 1 ? "" : "s") +
+            " that is wrong for Japan, which one tap in Settings brings back");
           $("#fix").style.display = needs ? "block" : "none";
           $("#fixWhy").style.display = "block";
           $("#fixWhy").innerHTML = needs
