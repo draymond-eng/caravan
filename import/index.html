@@ -68,6 +68,7 @@
   <script src="../js/config.js"></script>
   <script src="japan-seed.js"></script>
   <script src="booking-seed.js"></script>
+  <script src="stays-seed.js"></script>
   <script>
   (function () {
     "use strict";
@@ -376,13 +377,17 @@
       // the app builds a booking timeline from the dates; this adds the handful
       // of things only someone who knows this trip would put on it
       var booking = window.BOOKING_SEED.planBooking(trip.links || {});
+      // places to stay, put up for the group to vote on
+      var so = await client.from("stay_options").select("stop,name").eq("trip", code);
+      if (so.error) throw so.error;
+      var stays = window.STAYS_SEED.planStays(so.data || []);
       return { drop: mine, keep: theirs, addFlights: missing,
                dayEdits: shape.dayEdits, pulled: shape.pulled, retag: shape.retag,
-               booking: booking };
+               booking: booking, stays: stays };
     }
     function repairNeeded(p) {
       return p.drop.length + p.addFlights.length + p.dayEdits.length + p.pulled.length + p.retag.length
-             + p.booking.addItems.length + p.booking.hideIds.length;
+             + p.booking.addItems.length + p.booking.hideIds.length + p.stays.length;
     }
 
     async function runRepair(code) {
@@ -430,6 +435,11 @@
         var rows = plan.addFlights.map(function (r) { var o = {}; for (var k in r) o[k] = r[k]; o.trip = code; return o; });
         await did(client.from("flights").insert(rows));
         say("  \u2713 " + rows.length + " rows, UA 881 out and UA 882 back", "ok");
+      }
+      if (plan.stays.length) {
+        say("Putting the places to stay up for a vote\u2026");
+        await did(client.from("stay_options").insert(window.STAYS_SEED.stayRows(plan.stays, code)));
+        say("  \u2713 " + plan.stays.length + " options across Tokyo, Hakone and Kyoto. Nobody's own suggestions were touched.", "ok");
       }
       if (plan.booking.addItems.length || plan.booking.hideIds.length) {
         say("Filling in the booking timeline\u2026");
@@ -506,6 +516,13 @@
             " on the booking timeline (" + plan.booking.addItems.slice(0, 3).map(function (i) {
               return i.label.replace(/,.*$/, "");
             }).join(", ") + (plan.booking.addItems.length > 3 ? " and more" : "") + ")");
+          if (plan.stays.length) {
+            var byStop = {};
+            plan.stays.forEach(function (x) { byStop[x.stop] = (byStop[x.stop] || 0) + 1; });
+            bits.push("puts <b>" + plan.stays.length + "</b> place" + (plan.stays.length === 1 ? "" : "s") +
+              " to stay on the Stays tab for the group to vote on (" +
+              Object.keys(byStop).map(function (k) { return byStop[k] + " in " + k.replace(/-\d+$/, ""); }).join(", ") + ")");
+          }
           if (plan.booking.hideIds.length) bits.push("hides <b>" + plan.booking.hideIds.length +
             "</b> generic timeline item" + (plan.booking.hideIds.length === 1 ? "" : "s") +
             " that is wrong for Japan, which one tap in Settings brings back");
