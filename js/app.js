@@ -784,6 +784,8 @@
       const go = e.target.closest("[data-go]");
       if (!go || !app.contains(go)) return;
       e.stopPropagation();
+      // a shortcut may name which part of the screen it means
+      if (go.dataset.nearkind) nearKind = go.dataset.nearkind;
       show(go.dataset.go);
     });
   }
@@ -1540,6 +1542,18 @@
     return cards.join("");
   }
 
+  /* On the day, the thing you want is never a menu. Three taps that each
+     land on the answer, and only while the trip is actually happening. */
+  function nearbyRowHTML() {
+    const N = window.NEARBY;
+    if (!N) return "";
+    return `<div class="near-row">
+      ${N.KINDS.map((k) => `<button class="near-quick" data-go="nearby" data-nearkind="${k.id}">
+        <span class="nq-emoji">${k.emoji}</span><span class="nq-label">${esc(k.label)}</span>
+      </button>`).join("")}
+    </div>`;
+  }
+
   function renderHome() {
     const s = $("#screen-home");
     const openCount = state.decisions.filter((d) => d.status !== "decided").length;
@@ -1562,6 +1576,7 @@
 
       ${phase === "live" || phase === "eve" ? `
         ${liveCard()}
+        ${nearbyRowHTML()}
         ${needsYou()}
         <div class="clocks" id="clocks"></div>`
       : phase === "after" ? `
@@ -6037,7 +6052,9 @@
     stays: renderStays, flights: renderFlights, budget: renderBudget, vault: renderVault,
     photos: renderPhotos, notes: renderNotes, ideas: renderIdeas, packing: renderPacking, translate: renderTranslate, guide: renderGuide,
     settings: renderSettings, assistant: renderAssistant, announce: renderAnnounce, booking: renderBooking, groups: renderGroups, map: renderMap,
-    fares: renderFares, outfits: renderOutfits, phrases: renderPhrases, nearby: () => renderNearby(),
+    fares: renderFares, outfits: renderOutfits, phrases: renderPhrases,
+    // opening it looks straight away: cached if we have it, otherwise it asks
+    nearby: () => { renderNearby(); findNearby(); },
   };
   /* Two of the five slots in the bottom bar are fixed, and the rest of the
      screens live in the More sheet. Outfits is the one that comes and goes. */
