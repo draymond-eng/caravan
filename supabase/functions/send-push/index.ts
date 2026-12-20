@@ -129,7 +129,11 @@ Deno.serve(async (req) => {
     if (!Deno.env.get("VAPID_PUBLIC") || !Deno.env.get("VAPID_PRIVATE"))
       return json({ error: "VAPID keys are not set in Edge Function secrets." }, 500);
 
-    const { code, title = "", body = "", author = "" } = await req.json();
+    /* silent: buzz the phones but do not post to Updates. Used by the app
+       when something happened that is worth a notification and is already
+       visible on its own screen, like a new question to vote on. Without it
+       every event would also file an announcement nobody wrote. */
+    const { code, title = "", body = "", author = "", silent = false } = await req.json();
     if (!code || typeof code !== "string") return json({ error: "Missing trip code" }, 400);
     if (!body.trim()) return json({ error: "Nothing to send" }, 400);
 
@@ -138,11 +142,14 @@ Deno.serve(async (req) => {
     if (!trip) return json({ error: "Trip not found" }, 404);
 
     // Record it so people who miss the notification still see it in the app
-    const saved = (await supabase.from("announcements").insert({
+    const saved = silent ? null : (await supabase.from("announcements").insert({
       trip: trip.code, title: String(title).slice(0, 120), body: String(body).slice(0, 600), author: String(author).slice(0, 60),
     }).select().single()).data;
 
-    const { data: subs } = await supabase.from("push_subs").select("*").eq("trip", trip.code);
+    const all = (await supabase.from("push_subs").select("*").eq("trip", trip.code)).data || [];
+    /* Nobody needs their own phone buzzing about the thing they just did, and
+       it is the quickest way to make people turn notifications back off. */
+    const subs = author ? all.filter((s) => String(s.voter || "") !== String(author)) : all;
     const payload = JSON.stringify({
       title: title ? `${trip.name}: ${title}`.slice(0, 90) : trip.name,
       body: String(body).slice(0, 300),

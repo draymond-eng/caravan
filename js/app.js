@@ -1221,6 +1221,22 @@
     for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
     return out;
   }
+  /* Buzz the trip about something that just happened. Silent, so it does not
+     also file an announcement nobody wrote, and never the person who did it.
+     Entirely best effort: if push is not deployed, or the phone is offline,
+     the thing itself has already been saved and the app shows it anyway. */
+  async function buzz(title, body) {
+    try {
+      const cfg = window.CARAVAN_CONFIG;
+      if (!cfg || !cfg.url) return;
+      await fetch(`${cfg.url}/functions/v1/send-push`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cfg.anonKey, "apikey": cfg.anonKey },
+        body: JSON.stringify({ code: TRIP_CODE, title, body, author: state.me || "", silent: true }),
+      });
+    } catch (e) { /* notifications are a courtesy, never a dependency */ }
+  }
+
   async function enablePush() {
     const cfg = window.CARAVAN_CONFIG || {};
     if (!pushSupported() || !cfg.vapidPublic) return { ok: false, msg: "This browser can't do notifications." };
@@ -3284,6 +3300,7 @@
     if (!ok) { say("Couldn't save that. Check you're online."); return; }
     const hadDates = datesKnown();
     TRIP.start_date = start; TRIP.end_date = end;
+    buzz("Dates are set", `${TRIP.name} is ${fmtRange(start, end)}. Book around it.`);
     $("#brandSub").textContent = fmtRange(start, end);
     say("Building the days…");
     const made = await fillDays(start, end);
@@ -3573,6 +3590,8 @@
       state.decisions.push(row);
       if (many) await setMulti(row.id, true);
       renderDecisions();
+      const who = (byId(state.me) || {}).name;
+      buzz("New question", `${who ? who.split(" ")[0] + " asked" : "Someone asked"}: ${title}`);
     }
   }
 
@@ -5879,6 +5898,16 @@
         <h3>📱 App on your phone</h3>
         <p class="section-sub" style="margin:2px 0 10px">Put SquadTrip on your home screen: opens in one tap, works without signal, and gets alerts when plans change.</p>
         <button class="btn ghost" id="stInstall" style="width:100%">Show me how</button>
+        ${/* the switch itself lives on Updates; nobody thinks to look there for
+             it, so say where it stands and offer the door. */ (() => {
+          const st = pushState();
+          const line = { on: "\u2713 Alerts are on for this phone", off: "Alerts are off for this phone",
+            blocked: "Alerts are blocked in your phone's settings",
+            unsupported: "This browser cannot do alerts",
+            unconfigured: "Alerts are not set up for this trip yet" }[st] || "";
+          return `<div class="r-sub" style="margin-top:12px;${st === "on" ? "color:var(--matcha);font-weight:800" : ""}">\u{1F514} ${esc(line)}</div>
+            ${st === "off" || st === "on" ? `<button class="btn ghost" data-go="announce" style="width:100%;margin-top:8px">${st === "on" ? "Change alert settings" : "Turn alerts on"}</button>` : ""}`;
+        })()}
       </div>
 
       <div class="card" style="border-color:var(--sakura-deep)">
