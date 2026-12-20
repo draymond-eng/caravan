@@ -118,7 +118,14 @@ async function pushOne(sub: { endpoint: string; p256dh: string; auth: string }, 
     },
     body,
   });
-  return res.status;
+  /* The refusal reason is in the body and it is the only thing that
+     distinguishes a key mismatch from a malformed payload. Reading it costs
+     one await and saves an afternoon. */
+  let detail = "";
+  if (res.status < 200 || res.status >= 300) {
+    try { detail = (await res.text()).slice(0, 200); } catch { /* nothing to add */ }
+  }
+  return { status: res.status, detail };
 }
 
 Deno.serve(async (req) => {
@@ -158,16 +165,27 @@ Deno.serve(async (req) => {
     });
 
     let sent = 0, dropped = 0;
+    /* Anything that is neither a success nor a dead subscription used to be
+       discarded, so "sent: 0" was all you ever got and the reason the phone
+       maker gave was thrown away. */
+    const failed: Array<{ status: number; detail: string }> = [];
     for (const s of subs || []) {
       try {
-        const status = await pushOne(s, payload);
+        const { status, detail } = await pushOne(s, payload);
         if (status === 404 || status === 410) { // subscription is dead, clean it up
           await supabase.from("push_subs").delete().eq("endpoint", s.endpoint);
           dropped++;
         } else if (status >= 200 && status < 300) sent++;
-      } catch (e) { console.error("push failed", e); }
+        else {
+          console.error("push refused", status, detail);
+          failed.push({ status, detail });
+        }
+      } catch (e) {
+        console.error("push failed", e);
+        failed.push({ status: 0, detail: String((e && (e as Error).message) || e).slice(0, 200) });
+      }
     }
-    return json({ ok: true, sent, dropped, announcement: saved });
+    return json({ ok: true, sent, dropped, subscriptions: (subs || []).length, failed, announcement: saved });
   } catch (e) {
     console.error(e);
     return json({ error: "Unexpected error." }, 500);
