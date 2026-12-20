@@ -31,6 +31,15 @@ function b64uToBytes(s: string): Uint8Array {
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
   return out;
 }
+/* A key copied out of a terminal and pasted into a web form arrives with a
+   trailing newline as often as not, and some generators pad with "=".
+   WebCrypto will not take either in a JWK field: it refuses the whole key
+   with "invalid b64 coordinate", which names the symptom and not the cause.
+   So normalise whatever was pasted before handing it over. */
+function b64uClean(s: string): string {
+  return String(s || "").trim().replace(/\s+/g, "")
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
 function bytesToB64u(b: Uint8Array): string {
   let s = "";
   for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
@@ -46,10 +55,18 @@ function cat(...arrs: Uint8Array[]): Uint8Array {
 
 /* ---- VAPID: signed JWT proving who is sending ----------------------------- */
 async function vapidHeader(endpoint: string): Promise<string> {
-  const pub = Deno.env.get("VAPID_PUBLIC")!;
-  const priv = Deno.env.get("VAPID_PRIVATE")!;
-  const subject = Deno.env.get("VAPID_SUBJECT") || "mailto:hello@joinsquadtrip.com";
+  const pub = b64uClean(Deno.env.get("VAPID_PUBLIC") || "");
+  const priv = b64uClean(Deno.env.get("VAPID_PRIVATE") || "");
+  const subject = (Deno.env.get("VAPID_SUBJECT") || "mailto:hello@joinsquadtrip.com").trim();
   const pubBytes = b64uToBytes(pub); // 65 bytes: 0x04 || x(32) || y(32)
+
+  /* Say which key is wrong and how, because "invalid b64 coordinate" from
+     deep inside WebCrypto sends you looking in the wrong place. */
+  if (pubBytes.length !== 65 || pubBytes[0] !== 4)
+    throw new Error(`VAPID_PUBLIC is not a P-256 public key: ${pubBytes.length} bytes, expected 65`);
+  const privBytes = b64uToBytes(priv);
+  if (privBytes.length !== 32)
+    throw new Error(`VAPID_PRIVATE is not a P-256 private key: ${privBytes.length} bytes, expected 32. Check the whole value was pasted, public and private not swapped.`);
 
   const jwk: JsonWebKey = {
     kty: "EC", crv: "P-256",
