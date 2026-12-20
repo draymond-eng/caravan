@@ -1251,25 +1251,55 @@
       setTimeout(() => maybeOfferInstall(true), 300);
       return { ok: false, msg: "On iPhone, alerts need SquadTrip on your home screen first. Here is how." };
     }
-    const perm = await Notification.requestPermission();
-    if (perm !== "granted") return { ok: false, msg: "Notifications are blocked. Turn them on in your phone's settings for SquadTrip." };
+    /* Turning alerts on is four steps across three systems, any of which can
+       hang rather than fail: the permission prompt, the service worker, the
+       phone maker's push service, and our own database. A spinner that says
+       "asking your phone" forever tells nobody anything, so each step names
+       itself and nothing is allowed to wait indefinitely. */
+    const step = (n) => { if (typeof onPushStep === "function") onPushStep(n); };
+    const limit = (p, secs, where) => Promise.race([
+      p,
+      new Promise((_, bad) => setTimeout(() => bad(new Error("timeout:" + where)), secs * 1000)),
+    ]);
     try {
-      const reg = await navigator.serviceWorker.ready;
-      let sub = await reg.pushManager.getSubscription();
-      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(cfg.vapidPublic) });
+      step("Asking your permission\u2026");
+      const perm = await limit(Notification.requestPermission(), 60, "permission");
+      if (perm !== "granted")
+        return { ok: false, msg: "You said no, or alerts are blocked. Turn them on for SquadTrip in your phone's Settings, then try again." };
+
+      step("Waking the app's background worker\u2026");
+      const reg = await limit(navigator.serviceWorker.ready, 15, "worker");
+
+      step("Registering with your phone's push service\u2026");
+      let sub = await limit(reg.pushManager.getSubscription(), 15, "lookup");
+      if (!sub) sub = await limit(reg.pushManager.subscribe({
+        userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(cfg.vapidPublic),
+      }), 30, "subscribe");
+
+      step("Saving it to the trip\u2026");
       const j = sub.toJSON();
-      const ok = await Backend.savePushSub({
+      const ok = await limit(Backend.savePushSub({
         endpoint: sub.endpoint, trip: TRIP_CODE, voter: state.me || "",
         p256dh: j.keys.p256dh, auth: j.keys.auth,
-      });
-      if (!ok) return { ok: false, msg: "Couldn't save your subscription. Is the push_subs table set up?" };
+      }), 20, "save");
+      if (!ok) return { ok: false, msg: "Your phone registered fine, but saving it to the trip was refused. The push_subs table is probably missing a write policy." };
+
       LS.set("pushOn", true);
       return { ok: true, msg: "Alerts are on for this phone." };
     } catch (e) {
-      console.warn(e);
-      return { ok: false, msg: "Couldn't turn on alerts on this device." };
+      console.warn("enablePush", e);
+      const m = String((e && e.message) || e);
+      // say which of the four it was, because the fix is different for each
+      if (m.indexOf("timeout:permission") === 0) return { ok: false, msg: "The permission prompt never got an answer. Try again and tap Allow." };
+      if (m.indexOf("timeout:worker") === 0) return { ok: false, msg: "The background worker never started. Close SquadTrip fully and reopen it from your home screen, then try again." };
+      if (m.indexOf("timeout:lookup") === 0 || m.indexOf("timeout:subscribe") === 0)
+        return { ok: false, msg: "Your phone's push service did not answer. This is usually signal. Try again on wifi." };
+      if (m.indexOf("timeout:save") === 0) return { ok: false, msg: "Registered with your phone, but the trip database did not answer in time. Check your connection and try again." };
+      return { ok: false, msg: "Couldn't turn alerts on: " + m.slice(0, 120) };
     }
   }
+  // set by the alerts screen so each step shows while it is happening
+  let onPushStep = null;
   async function disablePush() {
     try {
       const reg = await navigator.serviceWorker.ready;
@@ -1324,9 +1354,11 @@
       }).join("") : emptyState("📣", "No updates yet", isHost() ? "Post one above and it lands on everyone's phone. Great for time changes, shuttle info, or a last-minute plan." : "When the " + ("group") + " post something important, it shows up here and on your lock screen.")}`;
 
     const on = $("#pushOn"); if (on) on.addEventListener("click", async () => {
-      pushNote = "Asking your phone\u2026";
+      pushNote = "Starting\u2026";
       $("#pushMsg").textContent = pushNote;
+      onPushStep = (n) => { pushNote = n; const el = $("#pushMsg"); if (el) el.textContent = n; };
       const r = await enablePush();
+      onPushStep = null;
       pushNote = r.msg || "";
       renderAnnounce();
     });
