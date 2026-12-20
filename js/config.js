@@ -12,5 +12,5 @@
 window.CARAVAN_CONFIG = {
   url: "https://wkazcpezjughsggluafd.supabase.co",
   anonKey: "sb_publishable_Mcu1nZ6YTnjsq_fiFka4Iw_sLRcS08v",
-  vapidPublic: "BD3KWXDDa8bXvBMhTPUh-gH7Z3M6qHtSs-05x1qQ0PjMdShJOANVUtxDOzmsN3dBM0PH_7KUkK3wqjPK11W6aLY",
+  vapidPublic: "BK7pHQLPEX-OI4Rimgh7gEYPLzDP5zHXJ4au7aYmJhGTR-aFFWSo4_OxLDBwFhnM3d14HQN2loF1AzypHziWVXc",
 };
