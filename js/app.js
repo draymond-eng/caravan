@@ -1279,6 +1279,7 @@
     LS.set("pushOn", false);
   }
 
+  let pushNote = "";
   function renderAnnounce() {
     const s = $("#screen-announce");
     const st = pushState();
@@ -1300,7 +1301,7 @@
         <p class="section-sub" style="margin:2px 0 10px">Get a notification when plans change: times, locations, shuttles.
           ${!isStandalone() && /iPad|iPhone|iPod/.test(navigator.userAgent) ? "<b>On iPhone you must add SquadTrip to your home screen first.</b>" : ""}</p>
         ${toggle}
-        <div id="pushMsg" class="r-sub" style="margin-top:8px"></div>
+        <div id="pushMsg" class="r-sub" style="margin-top:8px">${esc(pushNote)}</div>
       </div>
 
       ${canPost ? `<div class="card">
@@ -1323,12 +1324,13 @@
       }).join("") : emptyState("📣", "No updates yet", isHost() ? "Post one above and it lands on everyone's phone. Great for time changes, shuttle info, or a last-minute plan." : "When the " + ("group") + " post something important, it shows up here and on your lock screen.")}`;
 
     const on = $("#pushOn"); if (on) on.addEventListener("click", async () => {
-      $("#pushMsg").textContent = "Asking your phone…";
+      pushNote = "Asking your phone\u2026";
+      $("#pushMsg").textContent = pushNote;
       const r = await enablePush();
-      $("#pushMsg").textContent = r.msg;
-      if (r.ok) renderAnnounce();
+      pushNote = r.msg || "";
+      renderAnnounce();
     });
-    const off = $("#pushOff"); if (off) off.addEventListener("click", async () => { await disablePush(); renderAnnounce(); });
+    const off = $("#pushOff"); if (off) off.addEventListener("click", async () => { pushNote = ""; await disablePush(); renderAnnounce(); });
     const send = $("#annSend"); if (send) send.addEventListener("click", sendAnnouncement);
     s.querySelectorAll("[data-anndel]").forEach((b) => b.addEventListener("click", async () => {
       state.announcements = state.announcements.filter((x) => x.id !== b.dataset.anndel); renderAnnounce();
