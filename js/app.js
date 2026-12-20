@@ -4692,6 +4692,97 @@
   const LANGS = [["ja", "Japanese"], ["es", "Spanish"], ["fr", "French"], ["it", "Italian"], ["de", "German"], ["pt", "Portuguese"], ["ko", "Korean"], ["zh", "Chinese"], ["th", "Thai"], ["vi", "Vietnamese"], ["el", "Greek"], ["tr", "Turkish"]];
   let trLang = null, trDir = "to";
   /* =========================================================================
+     NEARBY - toilets, water and a konbini, from OpenStreetMap.
+     The last answer for each place is kept, so standing in a station with no
+     signal still shows you what was there a minute ago.
+     ====================================================================== */
+  let nearKind = "toilets", nearAt = null, nearBusy = false, nearMsg = "";
+  const nearCache = () => LS.get("nearby", {});
+  function nearSave(key, rows) {
+    const all = nearCache();
+    all[key] = { at: Date.now(), rows: rows.slice(0, 20) };
+    const keys = Object.keys(all);
+    // keep the last handful, not a growing pile in storage
+    if (keys.length > 12) keys.slice(0, keys.length - 12).forEach((k) => delete all[k]);
+    LS.set("nearby", all);
+  }
+  function stopCentre() {
+    // no fix yet: start from whatever the trip knows, so the screen is useful
+    // before anybody grants location
+    const d = (state.days || []).find((x) => (x.items || []).some((i) => i.lat && i.lng));
+    if (d) { const i = d.items.find((x) => x.lat && x.lng); return { lat: i.lat, lon: i.lng, rough: true }; }
+    return null;
+  }
+  async function findNearby(force) {
+    const N = window.NEARBY;
+    if (!N || nearBusy) return;
+    const place = nearAt || stopCentre();
+    if (!place) { nearMsg = "Turn on location to see what is around you."; renderNearby(); return; }
+    const key = N.cacheKey(nearKind, place.lat, place.lon);
+    const hit = nearCache()[key];
+    if (hit && !force) { renderNearby(hit.rows, hit.at); return; }
+    nearBusy = true; nearMsg = "Looking\u2026"; renderNearby();
+    try {
+      const res = await fetch("https://overpass-api.de/api/interpreter", {
+        method: "POST", body: N.query(nearKind, place.lat, place.lon, 1200),
+      });
+      if (!res.ok) throw new Error(res.status);
+      const rows = N.parse(await res.json(), nearKind, place.lat, place.lon);
+      nearSave(key, rows);
+      nearBusy = false; nearMsg = rows.length ? "" : "Nothing mapped around here.";
+      renderNearby(rows, Date.now());
+    } catch (e) {
+      nearBusy = false;
+      nearMsg = hit ? "" : "Couldn't reach the map. This needs a connection the first time.";
+      renderNearby(hit ? hit.rows : [], hit ? hit.at : 0);
+    }
+  }
+  function askLocation() {
+    if (!navigator.geolocation) { nearMsg = "This phone will not share its location."; renderNearby(); return; }
+    nearMsg = "Finding you\u2026"; renderNearby();
+    navigator.geolocation.getCurrentPosition(
+      (pos) => { nearAt = { lat: pos.coords.latitude, lon: pos.coords.longitude }; nearMsg = ""; findNearby(); },
+      () => { nearMsg = "Location was turned down, so this is centred on the trip instead."; renderNearby(); },
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
+  }
+  function renderNearby(rows, when) {
+    const s = $("#screen-nearby");
+    const N = window.NEARBY;
+    if (!N) return;
+    const have = rows || [];
+    const stale = when && Date.now() - when > 10 * 60 * 1000;
+    s.innerHTML = `
+      <div class="section-title">Nearby</div>
+      <div class="section-sub">The three things you end up hunting for. Kept after the first look, so it still answers with no signal.</div>
+      <div class="filters">
+        ${N.KINDS.map((k) => `<button class="chip ${nearKind === k.id ? "active" : ""}" data-nk="${k.id}">${k.emoji} ${esc(k.label)}</button>`).join("")}
+      </div>
+      <div class="btn-row" style="margin-bottom:12px">
+        <button class="btn ${nearAt ? "ghost" : "primary"}" id="nearLoc" style="flex:2">\u{1F4CD} ${nearAt ? "Update my location" : "Use my location"}</button>
+        <button class="btn ghost" id="nearAgain" style="flex:1">Refresh</button>
+      </div>
+      ${nearMsg ? `<div class="r-sub" style="margin:0 2px 12px">${esc(nearMsg)}</div>` : ""}
+      ${when ? `<div class="r-sub" style="margin:0 2px 12px">${stale ? "Saved from earlier" : "Just looked"}${nearAt ? "" : ", centred on the trip rather than on you"}.</div>` : ""}
+      ${have.length ? have.slice(0, 15).map((r) => `<div class="card near">
+        <div class="near-top">
+          <div class="near-name">${esc(r.name)}</div>
+          <div class="near-dist">${esc(N.distance(r.metres))}<span>${esc(N.walkTime(r.metres))} walk</span></div>
+        </div>
+        ${[r.hours ? "\u{1F552} " + esc(r.hours) : "", r.fee ? "\u{1F4B4} costs something" : "",
+           r.step_free ? "\u267F step free" : "", r.baby ? "\u{1F476} baby change" : ""]
+          .filter(Boolean).join(" \u00b7 ") ? `<div class="near-tags">${[r.hours ? "\u{1F552} " + esc(r.hours) : "", r.fee ? "\u{1F4B4} costs something" : "", r.step_free ? "\u267F step free" : "", r.baby ? "\u{1F476} baby change" : ""].filter(Boolean).join(" \u00b7 ")}</div>` : ""}
+        <a class="tl-map" href="https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}" target="_blank" rel="noopener">\u{1F9ED} Take me there</a>
+      </div>`).join("")
+      : (nearBusy ? "" : emptyState(N.byId(nearKind).emoji, "Nothing yet",
+          "Tap <b>Use my location</b> and it will show what is mapped around you. The answer is kept for when the signal is not.", "", ""))}`;
+    s.querySelectorAll("[data-nk]").forEach((b) => b.addEventListener("click", () => {
+      nearKind = b.dataset.nk; nearMsg = ""; findNearby();
+    }));
+    $("#nearLoc").addEventListener("click", askLocation);
+    $("#nearAgain").addEventListener("click", () => findNearby(true));
+  }
+
+  /* =========================================================================
      PHRASES - the phrasebook, on a screen instead of buried in a guide card.
      Works with no signal, which is the whole point: Translate needs a
      connection and the moment you need a phrase is usually underground.
@@ -5946,7 +6037,7 @@
     stays: renderStays, flights: renderFlights, budget: renderBudget, vault: renderVault,
     photos: renderPhotos, notes: renderNotes, ideas: renderIdeas, packing: renderPacking, translate: renderTranslate, guide: renderGuide,
     settings: renderSettings, assistant: renderAssistant, announce: renderAnnounce, booking: renderBooking, groups: renderGroups, map: renderMap,
-    fares: renderFares, outfits: renderOutfits, phrases: renderPhrases,
+    fares: renderFares, outfits: renderOutfits, phrases: renderPhrases, nearby: () => renderNearby(),
   };
   /* Two of the five slots in the bottom bar are fixed, and the rest of the
      screens live in the More sheet. Outfits is the one that comes and goes. */
