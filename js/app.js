@@ -4691,6 +4691,89 @@
      ====================================================================== */
   const LANGS = [["ja", "Japanese"], ["es", "Spanish"], ["fr", "French"], ["it", "Italian"], ["de", "German"], ["pt", "Portuguese"], ["ko", "Korean"], ["zh", "Chinese"], ["th", "Thai"], ["vi", "Vietnamese"], ["el", "Greek"], ["tr", "Turkish"]];
   let trLang = null, trDir = "to";
+  /* =========================================================================
+     PHRASES - the phrasebook, on a screen instead of buried in a guide card.
+     Works with no signal, which is the whole point: Translate needs a
+     connection and the moment you need a phrase is usually underground.
+     ====================================================================== */
+  let phraseGroup = "";
+  function phraseList() { return state.guides.filter((g) => g.kind === "phrase"); }
+  function renderPhrases() {
+    const s = $("#screen-phrases");
+    const P = window.PHRASES;
+    const all = phraseList();
+    if (!P || !all.length) {
+      s.innerHTML = `<div class="section-title">Phrases</div>${emptyState("\u{1F5E3}\uFE0F", "No phrases yet",
+        "A handful of lines worth having when the signal goes. Add the first one below, or run the AI setup on the Plan tab.", "", "")}
+        ${phraseAddHTML()}`;
+      bindPhrases(s);
+      return;
+    }
+    const groups = P.groupsPresent(all);
+    if (phraseGroup && !groups.some((g) => g.id === phraseGroup)) phraseGroup = "";
+    const shown = P.inGroup(all, phraseGroup);
+    s.innerHTML = `
+      <div class="section-title">Phrases</div>
+      <div class="section-sub">Tap one to hear it, or hold the phone up and let them read it. Works with no signal.</div>
+      <div class="filters">
+        <button class="chip ${phraseGroup === "" ? "active" : ""}" data-pg="">All \u00b7 ${all.length}</button>
+        ${groups.map((g) => `<button class="chip ${phraseGroup === g.id ? "active" : ""}" data-pg="${g.id}">${g.emoji} ${esc(g.label)} \u00b7 ${g.n}</button>`).join("")}
+      </div>
+      ${shown.map((p) => `<div class="card phrase" data-say="${esc(p.body)}">
+        <div class="ph-en">${esc(p.title)}</div>
+        <div class="ph-jp">${esc(p.body)}</div>
+        ${p.base ? `<div class="ph-rom">${esc(p.base)}</div>` : ""}
+        <div class="ph-say">\u{1F50A} Say it</div>
+      </div>`).join("")}
+      ${phraseAddHTML()}`;
+    bindPhrases(s);
+  }
+  function phraseAddHTML() {
+    const P = window.PHRASES;
+    return `<div class="card">
+      <h3>\uFF0B Add a phrase</h3>
+      <p class="section-sub" style="margin:4px 0 10px">Anything you keep needing. It stays on the trip for everyone, offline.</p>
+      <div class="expense-add">
+        <input id="phEn" placeholder="In English, e.g. Could we have the bill?" />
+        <input id="phJp" placeholder="In ${esc(localLangName())}" />
+        <input id="phRom" placeholder="How to say it (optional)" />
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px" id="phGroups">
+          ${(P ? P.GROUPS : []).map((g) => `<button class="chip ${phraseNewGroup === g.id ? "active" : ""}" data-pgnew="${g.id}">${g.emoji} ${esc(g.label)}</button>`).join("")}
+        </div>
+        <button class="btn primary" id="phAdd">Add it</button>
+        <div id="phMsg" class="r-sub" style="margin-top:6px"></div>
+      </div>
+    </div>`;
+  }
+  let phraseNewGroup = "basics";
+  const localLangName = () => {
+    const hit = LANGS.find(([c]) => c === (trLang || LS.get("trLang", "ja")));
+    return hit ? hit[1] : "the local language";
+  };
+  function bindPhrases(s) {
+    s.querySelectorAll("[data-pg]").forEach((b) => b.addEventListener("click", () => {
+      phraseGroup = b.dataset.pg; renderPhrases();
+    }));
+    s.querySelectorAll("[data-pgnew]").forEach((b) => b.addEventListener("click", () => {
+      phraseNewGroup = b.dataset.pgnew;
+      $$("#phGroups [data-pgnew]").forEach((x) => x.classList.toggle("active", x === b));
+    }));
+    s.querySelectorAll("[data-say]").forEach((c) => c.addEventListener("click", () => {
+      speak(c.dataset.say, window.PHRASES.speechTag(trLang || LS.get("trLang", "ja")));
+    }));
+    const pa = $("#phAdd");
+    if (pa) pa.addEventListener("click", async () => {
+      const en = $("#phEn").value.trim(), jp = $("#phJp").value.trim();
+      if (!en || !jp) { $("#phMsg").textContent = "Both the English and the local line, please."; return; }
+      const row = await Backend.insert("guides", { trip: TRIP_CODE, kind: "phrase", stop: "", emoji: "",
+        title: en.slice(0, 140), body: jp.slice(0, 140), base: $("#phRom").value.trim().slice(0, 140),
+        tags: [phraseNewGroup] });
+      if (!row) { $("#phMsg").textContent = "Couldn't save it. It will sync when you're back online."; return; }
+      state.guides.push(row);
+      renderPhrases();
+    });
+  }
+
   function renderTranslate() {
     const s = $("#screen-translate");
     if (trLang == null) trLang = LS.get("trLang", "ja");
@@ -5863,7 +5946,7 @@
     stays: renderStays, flights: renderFlights, budget: renderBudget, vault: renderVault,
     photos: renderPhotos, notes: renderNotes, ideas: renderIdeas, packing: renderPacking, translate: renderTranslate, guide: renderGuide,
     settings: renderSettings, assistant: renderAssistant, announce: renderAnnounce, booking: renderBooking, groups: renderGroups, map: renderMap,
-    fares: renderFares, outfits: renderOutfits,
+    fares: renderFares, outfits: renderOutfits, phrases: renderPhrases,
   };
   /* Two of the five slots in the bottom bar are fixed, and the rest of the
      screens live in the More sheet. Outfits is the one that comes and goes. */

@@ -1198,3 +1198,11 @@ body[data-tod="night"] .topbar {
 .settled-row .si { font-size: 19px; line-height: 1.2; flex: 0 0 auto; }
 .settled-row .r-sub { display: block; margin-top: 2px; }
 .avail-set { border-color: var(--gold-soft); background: linear-gradient(180deg,#fffaf0,#fdf4e4); }
+
+/* ---- Phrases: made to be held up to somebody ----------------------------- */
+.phrase { cursor: pointer; transition: transform .12s; }
+.phrase:active { transform: scale(.99); }
+.phrase .ph-en { font-size: 13px; color: var(--ink-2); font-weight: 700; }
+.phrase .ph-jp { font-size: 25px; line-height: 1.35; font-weight: 700; margin: 5px 0 2px; }
+.phrase .ph-rom { font-size: 13px; color: var(--ink-3); font-style: italic; }
+.phrase .ph-say { font-size: 11.5px; font-weight: 800; color: var(--ai); letter-spacing: .3px; margin-top: 9px; }

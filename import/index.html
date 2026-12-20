@@ -69,6 +69,7 @@
   <script src="japan-seed.js"></script>
   <script src="booking-seed.js"></script>
   <script src="stays-seed.js"></script>
+  <script src="../js/phrases.js"></script>
   <script>
   (function () {
     "use strict";
@@ -381,13 +382,20 @@
       var so = await client.from("stay_options").select("stop,name").eq("trip", code);
       if (so.error) throw so.error;
       var stays = window.STAYS_SEED.planStays(so.data || []);
+      /* The phrasebook came over as one guide card, which is where a phrase
+         goes to be never read. Same words, on their own screen. */
+      var gq = await client.from("guides").select("id,kind,title,body").eq("trip", code);
+      if (gq.error) throw gq.error;
+      var card = (gq.data || []).find(function (g) { return g.kind === "guide" && /worth knowing/i.test(g.title || ""); });
+      var parsed = card ? window.PHRASES.parseCard(card.body) : [];
+      var phrases = window.PHRASES.planPhrases(gq.data || [], parsed);
       return { drop: mine, keep: theirs, addFlights: missing,
                dayEdits: shape.dayEdits, pulled: shape.pulled, retag: shape.retag,
-               booking: booking, stays: stays };
+               booking: booking, stays: stays, phrases: phrases, phraseCard: card || null };
     }
     function repairNeeded(p) {
       return p.drop.length + p.addFlights.length + p.dayEdits.length + p.pulled.length + p.retag.length
-             + p.booking.addItems.length + p.booking.hideIds.length + p.stays.length;
+             + p.booking.addItems.length + p.booking.hideIds.length + p.stays.length + p.phrases.length;
     }
 
     async function runRepair(code) {
@@ -435,6 +443,12 @@
         var rows = plan.addFlights.map(function (r) { var o = {}; for (var k in r) o[k] = r[k]; o.trip = code; return o; });
         await did(client.from("flights").insert(rows));
         say("  \u2713 " + rows.length + " rows, UA 881 out and UA 882 back", "ok");
+      }
+      if (plan.phrases.length) {
+        say("Moving the phrasebook onto its own screen\u2026");
+        await did(client.from("guides").insert(window.PHRASES.phraseRows(plan.phrases, code)));
+        if (plan.phraseCard) await did(client.from("guides").delete().eq("id", plan.phraseCard.id));
+        say("  \u2713 " + plan.phrases.length + " phrases, sorted by when you need them", "ok");
       }
       if (plan.stays.length) {
         say("Putting the places to stay up for a vote\u2026");
@@ -516,6 +530,8 @@
             " on the booking timeline (" + plan.booking.addItems.slice(0, 3).map(function (i) {
               return i.label.replace(/,.*$/, "");
             }).join(", ") + (plan.booking.addItems.length > 3 ? " and more" : "") + ")");
+          if (plan.phrases.length) bits.push("moves the <b>" + plan.phrases.length +
+            "</b> Japanese phrases out of the guide card and onto their own screen, where they work with no signal");
           if (plan.stays.length) {
             var byStop = {};
             plan.stays.forEach(function (x) { byStop[x.stop] = (byStop[x.stop] || 0) + 1; });
