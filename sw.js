@@ -1,6 +1,6 @@
 /* Caravan - service worker. App-shell caching so the app opens offline.
    Bump CACHE when you change core files. */
-const CACHE = "caravan-v103";
+const CACHE = "caravan-v104";
 const CORE = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const CORE = [
   "./js/stay-suggest.js",
   "./js/phrases.js",
   "./js/nearby.js",
+  "./js/install.js",
   "./js/app.js",
   "./js/config.js",
   "./js/backend.js",

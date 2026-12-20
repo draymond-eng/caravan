@@ -1139,28 +1139,34 @@
       });
       return;
     }
-    const ua = navigator.userAgent;
-    const iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    const steps = iOS
-      ? `<div class="inst-step"><span class="n">1</span><div>Tap the <b>Share</b> button <span class="inst-icon">􀈂</span> at the bottom of Safari</div></div>
-         <div class="inst-step"><span class="n">2</span><div>Scroll down and tap <b>Add to Home Screen</b></div></div>
-         <div class="inst-step"><span class="n">3</span><div>Tap <b>Add</b>. Done, it's on your phone</div></div>`
-      : deferredInstall
-        ? `<div class="inst-step"><span class="n">1</span><div>Tap <b>Install</b> below and confirm</div></div>
-           <div class="inst-step"><span class="n">2</span><div>SquadTrip lands on your home screen like any app</div></div>`
-        : `<div class="inst-step"><span class="n">1</span><div>Open your browser menu <b>⋮</b></div></div>
-           <div class="inst-step"><span class="n">2</span><div>Tap <b>Install app</b> or <b>Add to Home screen</b></div></div>`;
+    const I = window.INSTALL;
+    const env = I ? I.environment({
+      ua: navigator.userAgent, platform: navigator.platform,
+      maxTouchPoints: navigator.maxTouchPoints, standalone: navigator.standalone,
+      hasPrompt: !!deferredInstall,
+    }) : { mode: "desktop" };
+    const list = I ? I.steps(env.mode) : [];
+    const canCopy = I && I.needsBrowserFirst(env.mode);
     $("#installBody").innerHTML = `
       <div style="text-align:center;margin:2px 0 10px"><svg viewBox="0 0 100 74" width="64" height="47" aria-hidden="true"><g fill="#f3d3c4"><path d="M8 32 C8 20 16 15 23 15 C30 15 38 20 38 32 C38 44 23 60 23 60 C23 60 8 44 8 32 Z"/></g><circle cx="23" cy="31" r="6" fill="#241b45"/><g fill="#f09c4a"><path d="M34 22 C34 8 44 2 52 2 C60 2 70 8 70 22 C70 36 52 55 52 55 C52 55 34 36 34 22 Z"/></g><circle cx="52" cy="21" r="7" fill="#241b45"/><g fill="#e2593a"><path d="M66 32 C66 20 74 15 81 15 C88 15 96 20 96 32 C96 44 81 60 81 60 C81 60 66 44 66 32 Z"/></g><circle cx="81" cy="31" r="6" fill="#241b45"/></svg></div>
-      <h3 style="text-align:center;margin:0 0 6px">Put ${esc(TRIP.name)} on your home screen</h3>
-      <p class="section-sub" style="text-align:center;margin:0 0 16px;font-size:13.5px">One tap to open, works without signal, and you'll get alerts when plans change.</p>
-      <div class="inst-steps">${steps}</div>
+      <h3 style="text-align:center;margin:0 0 6px">${esc(I ? I.heading(env.mode) : "Put it on your home screen")}</h3>
+      <p class="section-sub" style="text-align:center;margin:0 0 16px;font-size:13.5px">${esc(I ? I.why(env.mode) : "")}</p>
+      <div class="inst-steps">${list.map((html, i) =>
+        `<div class="inst-step"><span class="n">${i + 1}</span><div>${html}</div></div>`).join("")}</div>
+      ${canCopy ? `<button class="btn ghost" id="instCopy" style="width:100%;margin-top:14px">\u{1F517} Copy the link so you can paste it into your browser</button>
+        <div id="instCopyMsg" class="r-sub" style="text-align:center;margin-top:6px"></div>` : ""}
       <div class="btn-row" style="margin-top:18px">
         <button class="btn ghost" id="instLater" style="flex:1">Later</button>
         ${deferredInstall ? `<button class="btn primary" id="instGo" style="flex:2">Install</button>`
                           : `<button class="btn primary" id="instGot" style="flex:2">Got it</button>`}
       </div>`;
     $("#installModal").classList.add("open");
+    const cp = $("#instCopy"); if (cp) cp.addEventListener("click", () => {
+      const url = tripUrl();
+      navigator.clipboard?.writeText(url)
+        .then(() => { $("#instCopyMsg").textContent = "Copied. Paste it into Safari or Chrome."; })
+        .catch(() => { $("#instCopyMsg").textContent = url; });
+    });
     $("#instLater").addEventListener("click", () => { LSG.set("installSnooze", Date.now() + 7 * 864e5); closeInstall(); });
     const got = $("#instGot"); if (got) got.addEventListener("click", () => { LSG.set("installSnooze", Date.now() + 2 * 864e5); closeInstall(); });
     const go = $("#instGo"); if (go) go.addEventListener("click", async () => {
@@ -1240,8 +1246,11 @@
   async function enablePush() {
     const cfg = window.CARAVAN_CONFIG || {};
     if (!pushSupported() || !cfg.vapidPublic) return { ok: false, msg: "This browser can't do notifications." };
-    if (!isStandalone() && /iPad|iPhone|iPod/.test(navigator.userAgent))
-      return { ok: false, msg: "On iPhone, add SquadTrip to your home screen first, then turn alerts on from there." };
+    if (!isStandalone() && /iPad|iPhone|iPod/.test(navigator.userAgent)) {
+      // a dead end here is why people give up, so open the walkthrough instead
+      setTimeout(() => maybeOfferInstall(true), 300);
+      return { ok: false, msg: "On iPhone, alerts need SquadTrip on your home screen first. Here is how." };
+    }
     const perm = await Notification.requestPermission();
     if (perm !== "granted") return { ok: false, msg: "Notifications are blocked. Turn them on in your phone's settings for SquadTrip." };
     try {

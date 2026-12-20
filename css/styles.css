@@ -1223,3 +1223,8 @@ body[data-tod="night"] .topbar {
 .near-quick:active { transform: scale(.97); }
 .near-quick .nq-emoji { font-size: 21px; line-height: 1; }
 .near-quick .nq-label { font-size: 11.5px; font-weight: 800; color: var(--ink-2); letter-spacing: .2px; }
+
+/* The share and menu glyphs in the install walkthrough, drawn rather than
+   borrowed from a font that only exists on Apple devices. */
+.inst-glyph { width: 17px; height: 17px; vertical-align: -3px; margin: 0 2px;
+  color: var(--ai); display: inline-block; }
