@@ -3677,6 +3677,7 @@
         <input id="bkNote" placeholder="Anything the group should know (optional)" />
         <input id="bkLink" placeholder="Booking link (optional)" />
         <input id="bkConf" placeholder="Confirmation number (optional)" />
+        <div class="r-sub" style="font-size:11px;margin:-2px 0 4px">Anyone with the trip code can read this one. Leave it out unless the whole group needs it.</div>
         <div class="btn-row">
           <button class="btn ghost" id="bkCancel" style="flex:1">Cancel</button>
           <button class="btn primary" id="bkSave" style="flex:2">Save as booked</button>
@@ -3743,6 +3744,15 @@
      theirs, so what matters is the link, the cut-off and who is still to do
      it. Who has booked rides in the votes table under its own kind, so this
      needed no new table. */
+  /* Deliberately a prompt and not an inline field: this screen rebuilds
+     itself every time the trip syncs, which would wipe a half-typed input. */
+  function askRef(id) {
+    const cur = LS.get("conf_" + id, "");
+    const v = prompt("Your reservation number for this hotel.\n\nIt is saved on this phone only. It is never sent to the trip, so nobody else can see it. Leave it empty to forget it.", cur);
+    if (v === null) return;
+    LS.set("conf_" + id, String(v).trim());
+    renderStays();
+  }
   function blockCard(b, st) {
     const done = (tally("booked", b.id)["yes"]) || [];
     const all = (TRIP.travelers || []);
@@ -3772,6 +3782,19 @@
         ${!left.length && all.length ? `<div class="r-sub" style="margin-top:6px;color:var(--matcha);font-weight:700">Everyone is booked.</div>` : ""}
       </div>
       <button class="btn ${iDid ? "ghost" : "primary"}" data-ibooked="${b.id}" style="width:100%;margin-top:12px">${iDid ? "✓ You've booked. Tap to undo" : "I booked mine"}</button>
+      ${iDid ? (() => {
+        /* A reservation number is the one thing here that lets a stranger act
+           on your booking, and the trip code is the only thing guarding this
+           data. So this never goes near the database: it is saved on this
+           phone, for the person standing at the desk in Hakone. */
+        const ref = LS.get("conf_" + b.id, "");
+        return `<div class="block-ref">
+          ${ref ? `<div class="ref-has">🔒 <span>Your reservation number <b>${esc(ref)}</b></span>
+                 <button type="button" class="stay-del" data-refedit="${b.id}">Change</button></div>`
+                : `<button type="button" class="ref-add" data-refedit="${b.id}">🔒 Keep your reservation number here</button>`}
+          <div class="r-sub" style="font-size:11px">On this phone only. It is never sent anywhere, and nobody else in the trip can see it.</div>
+        </div>`;
+      })() : ""}
     </div>`;
   }
   function renderStays() {
@@ -3883,7 +3906,14 @@
         },
         (back) => { state.stayOptions.push(back); });
     }));
-    s.querySelectorAll("[data-ibooked]").forEach((b) => b.addEventListener("click", () => setVote("booked", b.dataset.ibooked, "yes")));
+    s.querySelectorAll("[data-ibooked]").forEach((b) => b.addEventListener("click", async () => {
+      const id = b.dataset.ibooked;
+      const wasBooked = (tally("booked", id)["yes"] || []).includes(state.me);
+      await setVote("booked", id, "yes");
+      // just ticked themselves off and has nowhere to put the number yet
+      if (!wasBooked && !LS.get("conf_" + id, "")) askRef(id);
+    }));
+    s.querySelectorAll("[data-refedit]").forEach((b) => b.addEventListener("click", () => askRef(b.dataset.refedit)));
     s.querySelectorAll("[data-blockstop]").forEach((b) => b.addEventListener("click", () => openBlockForm(b.dataset.blockstop, "#proposeForm")));
     s.querySelectorAll("[data-blockdel]").forEach((b) => b.addEventListener("click", async () => {
       const id = b.dataset.blockdel;
