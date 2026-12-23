@@ -1867,11 +1867,25 @@
      trip quietly falls apart. Three states, not two: booked, not yet,
      and never answered. The last one is the group that needs a phone call.
      -------------------------------------------------------------------------- */
+  /* One "where you sleep" row across a three-city trip asks a question nobody
+     can answer: the stops are at different stages and some have nothing to
+     book yet. So lodging is asked per stop, named, and only where there is
+     actually a room to go and book. The vote id is the place's own id, which
+     is the same one the Stays card writes, so ticking it in either place
+     shows up in both. */
   function bookables() {
-    return [
+    const rows = [
       { id: "flight", emoji: "✈️", label: "Your flights", note: "So the group knows who is locked in.", link: "" },
-      { id: "stay", emoji: "🏨", label: "Where you sleep", note: "Whatever the group settled on.", link: "" },
     ];
+    (TRIP.stops || []).forEach((st) => {
+      // a booked place covers the whole group off one reservation, so there is
+      // nothing for anybody else to do; only a book-your-own place asks this
+      const place = state.stayOptions.find((o) => o.stop === st.id && o.kind === "block");
+      if (!place) return;
+      rows.push({ id: place.id, emoji: "🏨", label: `Your room in ${st.label}`,
+        note: place.name, link: place.link || "" });
+    });
+    return rows;
   }
   const bookedByMe = (id) => myVote("booked", id);
   // Everyone on the trip books for themselves.
@@ -1904,7 +1918,7 @@
             <button class="btn ${mine === "yes" ? "primary" : "ghost"}" data-bkd="${r.id}:yes" style="flex:1">${mine === "yes" ? "✓ Booked" : "Booked it"}</button>
             <button class="btn ${mine === "no" ? "primary" : "ghost"}" data-bkd="${r.id}:no" style="flex:1">${mine === "no" ? "✓ Not yet" : "Not yet"}</button>
           </div>
-          ${r.link && mine !== "yes" ? `<a class="tl-map" href="${esc(r.link)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px">Open the booking link ›</a>` : ""}
+          ${r.link && mine !== "yes" ? `<a class="tl-map" href="${esc(r.link)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px">Book it now ›</a>` : ""}
         </div>`;
       }).join("")}
     </div>`;
