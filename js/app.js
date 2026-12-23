@@ -3790,6 +3790,15 @@
         const picks = options.filter((o) => String(o.author || "").trim() && o.author !== "ai");
         const blocks = state.stayOptions.filter((p) => p.stop === st.id && p.kind === "block");
         const blockHTML = blocks.map((x) => blockCard(x, st)).join("");
+        /* A stop where one place is up and nobody has put anything else
+           forward is settled. An empty board and a submit button under it
+           only invite second-guessing of a decision already made, so the
+           suggesting side appears again the moment somebody does add one. */
+        if (blockHTML && !options.length) return `<div style="margin-bottom:28px">
+          <div style="display:flex;align-items:center;gap:9px;margin:0 2px 10px"><span class="${stopPillClass(st.id)}">${esc(st.label)}</span></div>
+          ${blockHTML}
+          <button class="btn ghost" data-proposestop="${st.id}" style="width:100%;opacity:.7;font-size:12.5px">Suggest somewhere else anyway</button>
+        </div>`;
         if (booked) return `<div style="margin-bottom:28px">
           <div style="display:flex;align-items:center;gap:9px;margin:0 2px 10px"><span class="${stopPillClass(st.id)}">${esc(st.label)}</span></div>
           ${blockHTML}${bookedCard(booked, "")}
