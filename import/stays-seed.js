@@ -55,15 +55,20 @@
 
   var norm = function (s) { return String(s || "").trim().toLowerCase(); };
 
-  /* Only what is not already up. Matched on name within the stop, so running
-     it twice adds nothing, and a place one of the six has already suggested
-     is left exactly as they wrote it. */
-  function planStays(existing) {
-    var have = {};
-    (existing || []).forEach(function (o) {
-      if (o && o.name) have[o.stop + "|" + norm(o.name)] = 1;
+  /* These nine were research, not suggestions, and the Stays board is for
+     what the group puts up themselves. So nothing is seeded any more; what is
+     left is the means to take back the ones that were.
+
+     Matched on name within the stop AND on an empty author, which is what
+     marks a row as ours. A place one of the seven has suggested has their id
+     on it and is never touched, even if they suggested the same hotel. */
+  function planUnseed(existing) {
+    var mine = {};
+    STAYS.forEach(function (s) { mine[s.stop + "|" + norm(s.name)] = 1; });
+    return (existing || []).filter(function (o) {
+      return o && o.name && !String(o.author || "").trim()
+        && mine[o.stop + "|" + norm(o.name)];
     });
-    return STAYS.filter(function (s) { return !have[s.stop + "|" + norm(s.name)]; });
   }
 
   /* The rows to insert. author is left empty on purpose: these are not any one
@@ -77,7 +82,7 @@
     });
   }
 
-  var api = { STAYS: STAYS, planStays: planStays, stayRows: stayRows };
+  var api = { STAYS: STAYS, planUnseed: planUnseed, stayRows: stayRows };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.STAYS_SEED = api;
 })(typeof window !== "undefined" ? window : globalThis);

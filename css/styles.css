@@ -348,6 +348,17 @@ button { font-family: inherit; cursor: pointer; color: inherit; }
 .stay-opt-main .tl-map { margin-top: 8px; }
 .stay-check { font-size: 20px; color: var(--ink-3); flex: none; margin-top: 2px; }
 .stay-opt.sel .stay-check { color: var(--ai); }
+/* Taking your own suggestion down sits OUTSIDE the vote button. Nested in it,
+   a tap near the edge was swallowed as a vote. */
+.stay-row { margin-bottom: 10px; }
+.stay-row .stay-opt.has-del { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.stay-mine { display: flex; justify-content: flex-end;
+  border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--r-lg) var(--r-lg);
+  background: var(--card); padding: 2px 8px 6px; }
+.stay-del { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .3px;
+  color: var(--vermilion); background: none; border: 0; cursor: pointer;
+  padding: 8px 10px; border-radius: 8px; min-height: 36px; }
+.stay-del:active { background: rgba(0,0,0,.05); }
 
 /* ---- CREW ---------------------------------------------------------------- */
 .pair-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg);

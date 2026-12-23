@@ -379,9 +379,10 @@
       // of things only someone who knows this trip would put on it
       var booking = window.BOOKING_SEED.planBooking(trip.links || {});
       // places to stay, put up for the group to vote on
-      var so = await client.from("stay_options").select("stop,name").eq("trip", code);
+      var so = await client.from("stay_options").select("id,stop,name,author").eq("trip", code);
       if (so.error) throw so.error;
-      var stays = window.STAYS_SEED.planStays(so.data || []);
+      // the nine we put up are not suggestions; take them back down
+      var stays = window.STAYS_SEED.planUnseed(so.data || []);
       /* The phrasebook came over as one guide card, which is where a phrase
          goes to be never read. Same words, on their own screen. */
       var gq = await client.from("guides").select("id,kind,title,body").eq("trip", code);
@@ -451,9 +452,11 @@
         say("  \u2713 " + plan.phrases.length + " phrases, sorted by when you need them", "ok");
       }
       if (plan.stays.length) {
-        say("Putting the places to stay up for a vote\u2026");
-        await did(client.from("stay_options").insert(window.STAYS_SEED.stayRows(plan.stays, code)));
-        say("  \u2713 " + plan.stays.length + " options across Tokyo, Hakone and Kyoto. Nobody's own suggestions were touched.", "ok");
+        say("Clearing the places nobody suggested\u2026");
+        for (var sx = 0; sx < plan.stays.length; sx++) {
+          await did(client.from("stay_options").delete().eq("id", plan.stays[sx].id));
+        }
+        say("  \u2713 " + plan.stays.length + " removed. Stays is now only what people put up themselves.", "ok");
       }
       if (plan.booking.addItems.length || plan.booking.hideIds.length) {
         say("Filling in the booking timeline\u2026");
@@ -532,13 +535,9 @@
             }).join(", ") + (plan.booking.addItems.length > 3 ? " and more" : "") + ")");
           if (plan.phrases.length) bits.push("moves the <b>" + plan.phrases.length +
             "</b> Japanese phrases out of the guide card and onto their own screen, where they work with no signal");
-          if (plan.stays.length) {
-            var byStop = {};
-            plan.stays.forEach(function (x) { byStop[x.stop] = (byStop[x.stop] || 0) + 1; });
-            bits.push("puts <b>" + plan.stays.length + "</b> place" + (plan.stays.length === 1 ? "" : "s") +
-              " to stay on the Stays tab for the group to vote on (" +
-              Object.keys(byStop).map(function (k) { return byStop[k] + " in " + k.replace(/-\d+$/, ""); }).join(", ") + ")");
-          }
+          if (plan.stays.length) bits.push("takes <b>" + plan.stays.length +
+            "</b> place" + (plan.stays.length === 1 ? "" : "s") +
+            " off the Stays tab that nobody suggested, leaving only what people put up themselves");
           if (plan.booking.hideIds.length) bits.push("hides <b>" + plan.booking.hideIds.length +
             "</b> generic timeline item" + (plan.booking.hideIds.length === 1 ? "" : "s") +
             " that is wrong for Japan, which one tap in Settings brings back");

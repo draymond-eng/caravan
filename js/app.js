@@ -3738,7 +3738,10 @@
         const counts = tally("stay", st.id);
         const options = state.stayOptions.filter((p) => p.stop === st.id && p.kind !== "block");
         const booked = options.find((o) => o.booked);
-        const myCount = options.filter((o) => o.author === state.me && !o.booked).length;
+        const myCount = options.filter((o) => String(o.author) === String(state.me) && !o.booked).length;
+        /* The group's picks are what people put up themselves. Anything with no
+           author behind it was seeded, not suggested, so it is not a pick. */
+        const picks = options.filter((o) => String(o.author || "").trim() && o.author !== "ai");
         if (booked) return `<div style="margin-bottom:28px">
           <div style="display:flex;align-items:center;gap:9px;margin:0 2px 10px"><span class="${stopPillClass(st.id)}">${esc(st.label)}</span></div>
           ${bookedCard(booked, "")}
@@ -3763,25 +3766,33 @@
               </div>
             </div>`).join("") + `<div class="check-cat" style="margin:16px 0 8px">The group's picks</div>`;
           })()}
-          ${options.filter((o) => o.author !== "ai").length ? options.filter((o) => o.author !== "ai").map((o) => {
+          ${picks.length ? picks.map((o) => {
             const voters = counts[o.id] || [];
             const sel = mine === o.id;
             const author = byId(o.author);
-            return `<button class="stay-opt ${sel ? "sel" : ""}" data-stay="${st.id}" data-opt="${o.id}">
-              <div class="stay-opt-main">
-                <div class="stay-opt-name">${esc(o.name)}</div>
-                <div class="stay-opt-tag">${esc(o.tag || "")}${author ? ` · by ${esc(author.name.split(" ")[0])}` : ""}</div>
-                ${o.note ? `<div class="stay-opt-note">${esc(o.note)}</div>` : ""}
-                <div style="display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap">
-                  ${o.link ? `<a class="tl-map" href="${esc(o.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🔗 Link</a>` : ""}
-                  <a class="tl-map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.name + " " + st.label)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 Map</a>
-                  ${o.author === state.me ? `<span class="tl-map" style="color:var(--vermilion)" data-staydel="${o.id}">Remove</span>` : ""}
+            const isMine = String(o.author) === String(state.me);
+            return `<div class="stay-row">
+              <button class="stay-opt ${sel ? "sel" : ""}${isMine || canFinalize() ? " has-del" : ""}" data-stay="${st.id}" data-opt="${o.id}">
+                <div class="stay-opt-main">
+                  <div class="stay-opt-name">${esc(o.name)}</div>
+                  <div class="stay-opt-tag">${esc(o.tag || "")}${author ? ` · by ${esc(author.name.split(" ")[0])}` : ""}</div>
+                  ${o.note ? `<div class="stay-opt-note">${esc(o.note)}</div>` : ""}
+                  <div style="display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap">
+                    ${o.link ? `<a class="tl-map" href="${esc(o.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🔗 Link</a>` : ""}
+                    <a class="tl-map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.name + " " + st.label)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 Map</a>
+                  </div>
+                  ${voters.length ? `<div class="tally" style="margin-top:8px">${voterChips(voters)}<span class="tally-n">${voters.length} vote${voters.length === 1 ? "" : "s"}</span></div>` : ""}
                 </div>
-                ${voters.length ? `<div class="tally" style="margin-top:8px">${voterChips(voters)}<span class="tally-n">${voters.length} vote${voters.length === 1 ? "" : "s"}</span></div>` : ""}
-              </div>
-              <div class="stay-check">${sel ? "◉" : "◯"}</div>
-            </button>`;
-          }).join("") : emptyState("🏨", `No submissions for ${esc(st.label)} yet`, "Everyone submits up to " + MAX_STAY + " places, then the group votes. Use the recommendations above as a starting point, or add your own find.")}
+                <div class="stay-check">${sel ? "◉" : "◯"}</div>
+              </button>
+              ${isMine || canFinalize()
+                /* Outside the vote button on purpose. Nested inside it, a tap
+                   near the edge counted as a vote instead, which is why taking
+                   your own suggestion back never seemed to work. */
+                ? `<div class="stay-mine"><button type="button" class="stay-del" data-staydel="${o.id}">${isMine ? "Take mine down" : "Take this down"}</button></div>`
+                : ""}
+            </div>`;
+          }).join("") : emptyState("🏨", `No suggestions for ${esc(st.label)} yet`, "Everyone puts up to " + MAX_STAY + " places forward, then the group votes. Add the first one.")}
           ${!options.some((o) => o.author === "ai") && isHost() ? `<button class="btn ghost" id="staysAI" data-stopfor="${st.id}" style="width:100%;margin-bottom:10px">✨ Suggest places at every price point</button><div id="staysAIMsg" class="r-sub" style="margin-bottom:10px"></div>` : ""}
           <div class="btn-row">
             ${myCount < MAX_STAY
@@ -3794,9 +3805,21 @@
       <div id="proposeForm"></div>`;
     s.querySelectorAll("[data-opt]").forEach((b) => b.addEventListener("click", () => setVote("stay", b.dataset.stay, b.dataset.opt)));
     s.querySelectorAll("[data-staydel]").forEach((b) => b.addEventListener("click", async (e) => {
-      e.stopPropagation();
-      state.stayOptions = state.stayOptions.filter((x) => x.id !== b.dataset.staydel); renderStays();
-      await Backend.remove("stay_options", b.dataset.staydel);
+      e.preventDefault(); e.stopPropagation();
+      const id = b.dataset.staydel;
+      const gone = state.stayOptions.find((x) => String(x.id) === String(id));
+      const votes = state.allVotes.filter((v) => v.kind === "stay" && String(v.choice) === String(id));
+      if (votes.length && !confirm(`"${gone ? gone.name : "That place"}" has ${votes.length} vote${votes.length === 1 ? "" : "s"} on it. Take it down anyway?`)) return;
+      // my own vote for it would otherwise sit there pointing at nothing
+      const myDead = votes.find((v) => String(v.voter) === String(state.me));
+      if (myDead) await Backend.castVote(TRIP_CODE, "stay", myDead.topic, null, state.me);
+      if (!gone) return;
+      await deleteWithUndo("stay_options", gone, gone.name,
+        () => {
+          state.allVotes = state.allVotes.filter((v) => !(v.kind === "stay" && String(v.choice) === String(id)));
+          state.stayOptions = state.stayOptions.filter((x) => String(x.id) !== String(id));
+        },
+        (back) => { state.stayOptions.push(back); });
     }));
     s.querySelectorAll("[data-proposestop]").forEach((b) => b.addEventListener("click", () => openProposeStay(b.dataset.proposestop)));
     s.querySelectorAll("[data-bookedstop]").forEach((b) => b.addEventListener("click", () => openBookedForm(b.dataset.bookedstop, "#proposeForm")));
@@ -4577,7 +4600,7 @@
               </select>
             </div>
             <div class="r-sub" data-idmsg="${i.id}" style="margin-top:4px"></div>` : ""}
-            ${i.author === state.me ? `<button class="btn danger" data-iddel="${i.id}" style="margin-top:8px">Remove</button>` : ""}
+            ${String(i.author || "") === String(state.me || "\u0000") ? `<button class="btn danger" data-iddel="${i.id}" style="margin-top:8px">Take mine down</button>` : ""}
             ${commentBlock("idea:" + i.id)}
           </div>
           <div class="vote"><button class="${on ? "voted" : ""}" data-idea="${i.id}">👍</button><span class="vcount">${voters.length || ""}</span></div>
