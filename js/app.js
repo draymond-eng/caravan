@@ -1578,7 +1578,7 @@
         const st = stopById(one.stop);
         const done = (tally("booked", one.id)["yes"]) || [];
         cards.unshift(actCard("amber", "Where we sleep", `Book your room at ${esc(one.name)}`,
-          `We're all staying here${st ? " in " + esc(st.label) : ""}. ${done.length} of ${(TRIP.travelers || []).length} have booked. Book yours, then tick it off.`,
+          `We're all staying here${st ? " in " + esc(st.label) : ""}. ${done.length} of ${(TRIP.travelers || []).length} booked so far. Book yours, then tick it off.`,
           "🏨 Go to Stays", "stays"));
       }
       /* Early on there is nothing to vote on and nothing to book, and the
