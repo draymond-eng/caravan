@@ -2554,7 +2554,7 @@
     };
     const L = TRIP.links || {};
     if (L.venue_name) push(L.venue_name, "The venue", "venue");
-    state.stayOptions.forEach((o) => { if (o.booked || o.kind === "block") push(o.name, o.kind === "block" ? "Room block" : "Where we sleep", "stay"); });
+    state.stayOptions.forEach((o) => { if (o.booked || o.kind === "block") push(o.name, o.kind === "block" ? "We're all staying here" : "Where we sleep", "stay"); });
     state.days.forEach((d) => (d.items || []).forEach((i) => {
       if (i.where) push(i.where, `${fmtDate(d.date).mon} ${fmtDate(d.date).day} · ${i.title}`, "event");
     }));
@@ -3696,22 +3696,26 @@
       if (row) { state.stayOptions.push(row); renderStays(); }
     });
   }
-  function openBlockForm(container, keep) {
+  /* One hotel, everyone books their own room. Different from "already booked",
+     which settles the stop for the whole group off one reservation. */
+  function openBlockForm(stopId, container, keep) {
     if (!state.me) { openWho(); return; }
-    if (!keep) stayForm = { kind: "block", container };
+    container = container || "#proposeForm";
+    if (!keep) stayForm = { kind: "block", stop: stopId, container };
+    const st = stopById(stopId) || { label: "" };
     $(container).innerHTML = `<div class="card" style="border-color:var(--ai)">
-      <h3>🏨 Add a room block</h3>
-      <p class="section-sub" style="margin:4px 0 10px">Add each hotel you've reserved rooms at. Guests book from here.</p>
+      <h3>🏨 We're all staying here</h3>
+      <p class="section-sub" style="margin:4px 0 10px">For one place in ${esc(st.label)} where everybody books their own room. The others get the link and tick themselves off as they book.</p>
       <div class="expense-add">
-        <input id="blName" data-suggest="stay" data-stopcity="${esc((TRIP && TRIP.destination) || "")}" autocomplete="off" placeholder="Start typing the hotel name" />
-        <input id="blRate" placeholder="Rate, e.g. $189/night" />
-        <input id="blDeadline" placeholder="Book-by date, e.g. Sep 1" />
-        <input id="blAddr" placeholder="Address or distance from the venue (optional)" />
-        <input id="blNote" placeholder="Anything else guests should know (optional)" />
-        <input id="blLink" placeholder="Booking link" />
+        <input id="blName" data-suggest="stay" data-stopid="${esc(stopId)}" data-stopcity="${esc(st.label)}" autocomplete="off" placeholder="Start typing the hotel name" />
+        <input id="blLink" placeholder="Booking link, so nobody has to hunt for it" />
+        <input id="blDeadline" placeholder="Book by, e.g. Mar 1 (optional)" />
+        <input id="blRate" placeholder="Rough rate a night (optional)" />
+        <input id="blAddr" placeholder="Address or nearest station (optional)" />
+        <input id="blNote" placeholder="Anything they should know, e.g. ask for a room with a view (optional)" />
         <div class="btn-row">
           <button class="btn ghost" id="blCancel" style="flex:1">Cancel</button>
-          <button class="btn primary" id="blSave" style="flex:2">Add block</button>
+          <button class="btn primary" id="blSave" style="flex:2">Put it up</button>
         </div>
       </div>
     </div>`;
@@ -3720,13 +3724,55 @@
       const name = $("#blName").value.trim();
       if (!name) { alert("Add the hotel name."); return; }
       const row = await Backend.insert("stay_options", {
-        trip: TRIP_CODE, stop: (TRIP.stops || [{ id: "" }])[0].id, kind: "block",
+        trip: TRIP_CODE, stop: stopId, kind: "block",
         name, rate: $("#blRate").value.trim(), deadline: $("#blDeadline").value.trim(),
         address: $("#blAddr").value.trim(), note: $("#blNote").value.trim(),
-        link: $("#blLink").value.trim(), tag: "Room block", booked: false, author: state.me,
+        link: $("#blLink").value.trim(), tag: "Everyone books their own", booked: false, author: state.me,
       });
-      if (row) { stayForm = null; state.stayOptions.push(row); renderStays(); }
+      if (!row) return;
+      stayForm = null;
+      state.stayOptions.push(row);
+      $(container).innerHTML = "";
+      // whoever puts it up has almost always booked already
+      await setVote("booked", row.id, "yes");
+      renderStays();
     });
+  }
+  /* One hotel, seven separate bookings. Not a vote and not a settled stop:
+     somebody has booked their own room and everyone else still has to book
+     theirs, so what matters is the link, the cut-off and who is still to do
+     it. Who has booked rides in the votes table under its own kind, so this
+     needed no new table. */
+  function blockCard(b, st) {
+    const done = (tally("booked", b.id)["yes"]) || [];
+    const all = (TRIP.travelers || []);
+    const left = all.filter((t) => !done.includes(t.id));
+    const iDid = done.includes(state.me);
+    const canDel = String(b.author || "") === String(state.me || "\u0000") || canFinalize();
+    return `<div class="card block-card">
+      <div class="block-top">
+        <div>
+          <div class="stay-opt-name">${esc(b.name)}</div>
+          <div class="stay-opt-tag">We're all staying here${st ? " · " + esc(st.label) : ""}</div>
+        </div>
+        ${b.rate ? `<div class="block-rate">${esc(b.rate)}</div>` : ""}
+      </div>
+      ${b.note ? `<div class="stay-opt-note">${esc(b.note)}</div>` : ""}
+      ${b.address ? `<div class="r-sub" style="margin-top:6px">${esc(b.address)}</div>` : ""}
+      ${b.deadline ? `<div class="block-by">📅 Book by ${esc(b.deadline)}</div>` : ""}
+      <div style="display:flex;align-items:center;gap:14px;margin-top:10px;flex-wrap:wrap">
+        ${b.link ? `<a class="tl-map" href="${esc(b.link)}" target="_blank" rel="noopener">🔗 Book your room</a>` : ""}
+        <a class="tl-map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name + " " + ((st || {}).label || ""))}" target="_blank" rel="noopener">📍 Map</a>
+        ${canDel ? `<button type="button" class="stay-del" data-blockdel="${b.id}" style="margin-left:auto">Take this down</button>` : ""}
+      </div>
+      <div class="block-who">
+        ${done.length ? `<div class="tally" style="margin:0">${voterChips(done)}<span class="tally-n">${done.length} of ${all.length} booked</span></div>`
+          : `<div class="r-sub">Nobody has booked yet.</div>`}
+        ${left.length && done.length ? `<div class="r-sub" style="margin-top:6px">Still to book: ${esc(left.map((t) => t.name.split(" ")[0]).join(", "))}</div>` : ""}
+        ${!left.length && all.length ? `<div class="r-sub" style="margin-top:6px;color:var(--matcha);font-weight:700">Everyone is booked.</div>` : ""}
+      </div>
+      <button class="btn ${iDid ? "ghost" : "primary"}" data-ibooked="${b.id}" style="width:100%;margin-top:12px">${iDid ? "✓ You've booked. Tap to undo" : "I booked mine"}</button>
+    </div>`;
   }
   function renderStays() {
     const s = $("#screen-stays");
@@ -3742,12 +3788,16 @@
         /* The group's picks are what people put up themselves. Anything with no
            author behind it was seeded, not suggested, so it is not a pick. */
         const picks = options.filter((o) => String(o.author || "").trim() && o.author !== "ai");
+        const blocks = state.stayOptions.filter((p) => p.stop === st.id && p.kind === "block");
+        const blockHTML = blocks.map((x) => blockCard(x, st)).join("");
         if (booked) return `<div style="margin-bottom:28px">
           <div style="display:flex;align-items:center;gap:9px;margin:0 2px 10px"><span class="${stopPillClass(st.id)}">${esc(st.label)}</span></div>
-          ${bookedCard(booked, "")}
+          ${blockHTML}${bookedCard(booked, "")}
         </div>`;
         return `<div style="margin-bottom:28px">
           <div style="display:flex;align-items:center;gap:9px;margin:0 2px 10px"><span class="${stopPillClass(st.id)}">${esc(st.label)}</span></div>
+          ${blockHTML}
+          ${blockHTML ? `<div class="check-cat" style="margin:18px 0 8px">If you'd rather stay somewhere else</div>` : ""}
           ${(() => { const hoods = state.guides.filter((g) => g.kind === "hood" && g.stop === st.id); return hoods.length ? `<div class="hood-scroll">${hoods.map((n) => `<div class="hood-card">
             <div class="hood-name">${esc(n.emoji || "📍")} ${esc(n.title)}</div>
             <div class="hood-tags">${(n.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
@@ -3793,16 +3843,19 @@
                 : ""}
             </div>`;
           }).join("") : emptyState("🏨", `No suggestions for ${esc(st.label)} yet`, "Everyone puts up to " + MAX_STAY + " places forward, then the group votes. Add the first one.")}
-          ${!options.some((o) => o.author === "ai") && isHost() ? `<button class="btn ghost" id="staysAI" data-stopfor="${st.id}" style="width:100%;margin-bottom:10px">✨ Suggest places at every price point</button><div id="staysAIMsg" class="r-sub" style="margin-bottom:10px"></div>` : ""}
           <div class="btn-row">
             ${myCount < MAX_STAY
               ? `<button class="btn ghost" data-proposestop="${st.id}" style="flex:2">+ Submit a place (${MAX_STAY - myCount} left)</button>`
               : `<div class="r-sub" style="flex:2;text-align:center;padding:8px">You've used your ${MAX_STAY} for ${esc(st.label)}.</div>`}
             <button class="btn ghost" data-bookedstop="${st.id}" style="flex:1">✓ Already booked</button>
           </div>
+          ${blocks.length ? "" : `<button class="btn ghost" data-blockstop="${st.id}" style="width:100%;margin-top:8px">🏨 We're all staying at one place</button>`}
         </div>`;
       }).join("")}
-      <div id="proposeForm"></div>`;
+      <div id="proposeForm"></div>
+      ${!state.stayOptions.some((o) => o.author === "ai") && canFinalize()
+        ? `<button class="btn ghost" id="staysAI" style="width:100%;margin-top:4px">✨ Suggest places at every price point</button>
+           <div id="staysAIMsg" class="r-sub" style="margin-top:8px"></div>` : ""}`;
     s.querySelectorAll("[data-opt]").forEach((b) => b.addEventListener("click", () => setVote("stay", b.dataset.stay, b.dataset.opt)));
     s.querySelectorAll("[data-staydel]").forEach((b) => b.addEventListener("click", async (e) => {
       e.preventDefault(); e.stopPropagation();
@@ -3821,6 +3874,20 @@
         },
         (back) => { state.stayOptions.push(back); });
     }));
+    s.querySelectorAll("[data-ibooked]").forEach((b) => b.addEventListener("click", () => setVote("booked", b.dataset.ibooked, "yes")));
+    s.querySelectorAll("[data-blockstop]").forEach((b) => b.addEventListener("click", () => openBlockForm(b.dataset.blockstop, "#proposeForm")));
+    s.querySelectorAll("[data-blockdel]").forEach((b) => b.addEventListener("click", async () => {
+      const id = b.dataset.blockdel;
+      const gone = state.stayOptions.find((x) => String(x.id) === String(id));
+      if (!gone) return;
+      if (!confirm(`Take "${gone.name}" down? Everyone's "I booked mine" goes with it.`)) return;
+      await deleteWithUndo("stay_options", gone, gone.name,
+        () => {
+          state.allVotes = state.allVotes.filter((v) => !(v.kind === "booked" && String(v.topic) === String(id)));
+          state.stayOptions = state.stayOptions.filter((x) => String(x.id) !== String(id));
+        },
+        (back) => { state.stayOptions.push(back); });
+    }));
     s.querySelectorAll("[data-proposestop]").forEach((b) => b.addEventListener("click", () => openProposeStay(b.dataset.proposestop)));
     s.querySelectorAll("[data-bookedstop]").forEach((b) => b.addEventListener("click", () => openBookedForm(b.dataset.bookedstop, "#proposeForm")));
     s.querySelectorAll("[data-unbook]").forEach((b) => b.addEventListener("click", async () => {
@@ -3833,7 +3900,7 @@
       try {
         if (stayForm.kind === "propose") openProposeStay(stayForm.stop, true);
         else if (stayForm.kind === "booked") openBookedForm(stayForm.stop, stayForm.container || "#proposeForm", true);
-        else if (stayForm.kind === "block") openBlockForm(stayForm.container || "#blockForm", true);
+        else if (stayForm.kind === "block") openBlockForm(stayForm.stop, stayForm.container || "#proposeForm", true);
       } catch (e) { console.warn("reopen form", e); }
     }
     const sai = $("#staysAI"); if (sai) sai.addEventListener("click", async () => {
