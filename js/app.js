@@ -1543,7 +1543,13 @@
     }
     // stops still waiting on a decision about where to sleep
     {
+      /* A stop with one place everybody is booking is sorted, even though no
+         vote was ever cast and no single reservation covers the group. Without
+         this, Hakone kept asking to be solved after it had been. */
+      const sorted = (st) => state.stayOptions.some((o) => o.stop === st.id
+        && (o.kind === "block" || o.booked));
       const unsettled = (TRIP.stops || []).filter((st) => {
+        if (sorted(st)) return false;
         const opts = state.stayOptions.filter((o) => o.stop === st.id && o.kind !== "block");
         return opts.length && !opts.some((o) => o.booked) && !myVote("stay", st.id);
       });
@@ -1556,12 +1562,24 @@
          trip with no accommodation anywhere told you it was all caught up.
          That is the emptiest a trip can be and the one thing most worth doing,
          and the first person through the door is exactly who should see it. */
-      const bare = (TRIP.stops || []).filter((st) =>
-        !state.stayOptions.some((o) => o.stop === st.id && o.kind !== "block"));
+      const bare = (TRIP.stops || []).filter((st) => !sorted(st)
+        && !state.stayOptions.some((o) => o.stop === st.id && o.kind !== "block"));
       if (bare.length) {
         cards.push(actCard("green", "Where we sleep", `Nowhere suggested yet for ${bare.map((x) => esc(x.label)).join(", ")}`,
           "Anyone can put places up and the group votes. Worth getting in early: the good places go first.",
           "🏨 Add a place", "stays"));
+      }
+      /* One place, a booking each, and yours is not made yet. That is the most
+         concrete thing anybody can be asked to do, so it outranks voting. */
+      const toBook = state.stayOptions.filter((o) => o.kind === "block"
+        && !((tally("booked", o.id)["yes"]) || []).includes(state.me));
+      if (toBook.length && state.me) {
+        const one = toBook[0];
+        const st = stopById(one.stop);
+        const done = (tally("booked", one.id)["yes"]) || [];
+        cards.unshift(actCard("amber", "Where we sleep", `Book your room at ${esc(one.name)}`,
+          `We're all staying here${st ? " in " + esc(st.label) : ""}. ${done.length} of ${(TRIP.travelers || []).length} have booked. Book yours, then tick it off.`,
+          "🏨 Go to Stays", "stays"));
       }
       /* Early on there is nothing to vote on and nothing to book, and the
          useful thing anyone can do is say what they want to do. Asking for it
